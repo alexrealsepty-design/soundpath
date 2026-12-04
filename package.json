@@ -1,0 +1,26 @@
+{
+  "name": "soundpath",
+  "version": "1.0.0",
+  "description": "SoundPath — приложение артиста",
+  "main": "main.js",
+  "author": "SoundPath",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "app.soundpath",
+    "productName": "SoundPath",
+    "files": ["main.js", "www/**"],
+    "win": { "target": ["nsis", "portable"] }
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}
