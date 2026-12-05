@@ -4,43 +4,270 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SoundPath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eaf2ff;--card:#fff;--tx:#0f1b33;--mu:#5b6b8c;--ac:#1d4ed8;--ac2:#0ea5e9;--bd:#d3e1fb;--ok:#10b981;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1224;--card:#111d38;--tx:#eaf1ff;--mu:#93a6cc;--bd:#22345d}}
+:root{--bg:#6a8bc0;--tx:#fff;--mu:#d6e2f2;--ac:#3f66b8;--ac2:#6f9dd6;--cy:#d4e6f8;--bd:#ffffff44;--e:cubic-bezier(.22,1,.36,1);
+--glass:linear-gradient(160deg,#f0f5fbe6,#d6e2f2cc);
+--noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+--noisew:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:820px;margin:0 auto;padding:16px 16px 130px}
-h1{font-size:22px;margin:4px 0 12px}h2{font-size:18px;margin:0 0 8px}
-nav{display:flex;gap:6px;margin-bottom:14px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:5}
-nav button{flex:1;padding:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font-weight:600;cursor:pointer}
-nav button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-color:transparent}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
-input,select{padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;max-width:100%}
-button.b{padding:9px 14px;border:0;border-radius:8px;background:var(--ac);color:#fff;font-weight:600;cursor:pointer}
-button.g{padding:6px 10px;border:1px solid var(--bd);border-radius:8px;background:none;color:var(--mu);cursor:pointer}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
-.mu{color:var(--mu);font-size:14px}
-.trk{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--bd)}
-.avg{font-weight:700;color:var(--ac);white-space:nowrap}
-.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2))}
-.big{font-size:56px;font-weight:800;background:linear-gradient(135deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
-.tag{font-size:12px;padding:2px 8px;border-radius:20px;background:var(--bd);color:var(--mu)}
-#pl{position:fixed;left:0;right:0;bottom:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd);z-index:9}
-label.g{display:inline-block}.cov{width:64px;height:64px;object-fit:cover;border-radius:10px;background:var(--bd);flex:none}
+body{background:radial-gradient(900px 600px at 12% -5%,#c3d6ee,transparent 62%),radial-gradient(900px 700px at 100% 45%,#7f9fd0,transparent 62%),radial-gradient(800px 600px at 25% 105%,#4560a0,transparent 66%),linear-gradient(160deg,#8aa8d2,#5f7fb3 60%,#4a6aa0);background-attachment:fixed;color:var(--tx);font:500 16px/1.5 Onest,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:91;background:radial-gradient(1.5px 1.5px at 18% 26%,#fff9,transparent),radial-gradient(1px 1px at 72% 64%,#fff8,transparent),radial-gradient(2px 2px at 40% 82%,#ffffffaa,transparent),radial-gradient(1px 1px at 88% 14%,#fff9,transparent),radial-gradient(1.5px 1.5px at 55% 40%,#fff7,transparent),radial-gradient(ellipse at center,transparent 50%,#1f335899 100%),var(--noisew);opacity:.55;animation:dust 40s linear infinite alternate}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;background:var(--noise);opacity:.3}
+.amb{position:fixed;inset:0;overflow:hidden;z-index:-1}
+.amb i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.6;animation:blob 30s ease-in-out infinite alternate}
+.amb i:nth-child(1){width:560px;height:560px;left:-120px;top:10%;background:#dbe7f5}.amb i:nth-child(2){width:480px;height:480px;right:-100px;top:-80px;background:#8fb6e3;animation-delay:-9s;animation-duration:36s}.amb i:nth-child(3){width:620px;height:620px;left:35%;bottom:-260px;background:#8f97d6;opacity:.5;animation-delay:-17s}
+.amb::after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,#ffffff33 48%,transparent 56%);filter:blur(24px);animation:sweep 22s linear infinite}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:22px 16px;border-right:1px solid var(--bd);background:#3f66b833;backdrop-filter:blur(26px);display:flex;flex-direction:column;gap:6px}
+#nav{display:contents}
+.brand{font:400 32px Unbounded,sans-serif;font-style:italic;margin:0 8px 22px;display:flex;gap:10px;align-items:center;letter-spacing:-.01em;text-shadow:0 2px 20px #2a427288}
+.logo{width:38px;height:38px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 24px #2a427266}.logo svg{stroke:#3f66b8}
+.av{width:42px;height:42px;border-radius:50%;background:#fff;color:#3f66b8;display:grid;place-items:center;font:400 22px Unbounded,sans-serif;flex:none;box-shadow:0 4px 18px #2a427255}.av.sm{width:34px;height:34px;font-size:18px}
+.nv{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:16px;border:0;background:none;color:#e3f0ff;font:600 15px Onest,sans-serif;cursor:pointer;text-align:left;transition:all .5s var(--e)}
+.nv:hover{background:#ffffff22;transform:translateX(3px)}.nv.on{color:#2f4f93;background:#ffffffdd;box-shadow:0 10px 30px -8px #2a427299}.nv.on svg{color:#3f66b8}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px;border-radius:18px;background:#ffffff1f;border:1px solid var(--bd)}
+main{padding:36px 40px 180px;max-width:1140px;width:100%}
+h1,h2,h3,.kv,.mv,.rn,.avn,.tt,.avg,.sc{font-family:Unbounded,sans-serif;font-weight:400}
+h1{font-size:64px;line-height:1;margin:0;letter-spacing:-.025em;color:#fff;text-shadow:0 4px 34px #2a427299}
+h2{font-size:34px;line-height:1.1;margin:10px 0 4px}h3{font-size:26px;margin:0 0 12px;letter-spacing:-.01em}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:30px}.hello{margin-bottom:30px}p{margin:6px 0 0}
+.mu{color:var(--mu);font-size:13.5px;font-weight:500}
+.card,.rel,.sheet,#pl{--tx:#22365c;--mu:#60799f;--cy:#3f66b8;--bd:#2a427226;color:var(--tx)}
+.card,.rel,.sheet{position:relative;background:var(--glass);backdrop-filter:blur(22px) saturate(1.3);border:1px solid #ffffffcc;box-shadow:0 30px 60px -26px #2a4272cc,inset 0 1px 0 #fff}
+.card::before,.rel::before,.sheet::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--noise),radial-gradient(circle at 12% 0,#ffffffaa,transparent 55%),radial-gradient(circle at 100% 100%,#3f66b833,transparent 60%);opacity:.5;pointer-events:none}
+.card>*,.rel>*,.sheet>*{position:relative}
+.card{padding:26px;margin-bottom:22px;border-radius:30px}
+input,select{padding:12px 16px;border:1px solid #2a42722e;border-radius:16px;background:#ffffffb8;color:#22365c;font:600 15px Onest,sans-serif;max-width:100%;transition:all .4s var(--e)}
+input:focus,select:focus{outline:0;border-color:#3f66b8;box-shadow:0 0 0 4px #3f66b833}input[type=file]{font-size:12.5px;color:#60799f;padding:9px}
+.b{background:linear-gradient(135deg,#3f66b8,#6f9dd6 70%,#9cc3ea);color:#fff;border:0;border-radius:999px;padding:13px 26px;font:700 15px Onest,sans-serif;cursor:pointer;box-shadow:0 12px 30px -8px #3f66b8cc,inset 0 1px 0 #ffffff66;transition:transform .5s var(--e),box-shadow .5s var(--e),filter .3s}
+.b:hover{transform:translateY(-3px);box-shadow:0 20px 40px -8px #3f66b8,inset 0 1px 0 #fff8;filter:brightness(1.08)}.b:active{transform:scale(.96)}
+.g{border:1px solid #2a427233;background:#ffffff80;color:#2f4f93;border-radius:999px;padding:7px 14px;font:700 13px Onest,sans-serif;cursor:pointer;display:inline-block;transition:all .4s var(--e)}.g:hover{background:#fff;border-color:#3f66b8}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}
+summary{font:400 28px Unbounded,sans-serif;cursor:pointer;list-style:none;font-style:italic}summary::-webkit-details-marker{display:none}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;overflow:hidden}
+.ringw{position:relative;width:190px;height:190px}.ring{width:100%;height:100%;transform:rotate(-90deg);filter:drop-shadow(0 4px 12px #3f66b866)}.r0{fill:none;stroke:#2a42721c;stroke-width:10}.rv{fill:none;stroke:url(#rg);stroke-width:10;stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:var(--o)}
+.rn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:76px;line-height:1}.rn small{font:700 12px Onest,sans-serif;color:var(--mu);margin-top:2px}
+.pill{font:800 11px Onest,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#3f66b8;background:#3f66b81a;border:1px solid #3f66b844;padding:5px 12px;border-radius:999px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.kpi{padding:20px 22px}.kv{font-size:54px;line-height:1.05}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.li{display:flex;gap:14px;align-items:center;padding:11px 8px;border-top:1px solid var(--bd);border-radius:12px;transition:background .4s var(--e)}.nm{flex:1;min-width:0}.lnk{cursor:pointer}.li.lnk:hover{background:#ffffff88}
+.rk{width:30px;height:30px;border-radius:50%;background:#3f66b81a;display:grid;place-items:center;font:400 17px Unbounded,sans-serif;color:#3f66b8;flex:none}.sc{font-size:24px;color:#3f66b8}
+.row2{display:flex;justify-content:space-between;margin-bottom:8px;font-weight:700}
+.bar{height:9px;background:#2a42721a;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#3f66b8,#6f9dd6,#9cc3ea);border-radius:8px;transform-origin:left}
+.tip{background:#ffffff90;border:1px solid #ffffffcc;padding:14px 18px;margin:10px 0;border-radius:18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step .n{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#3f66b8,#9cc3ea);color:#fff;display:grid;place-items:center;font:400 26px Unbounded,sans-serif;margin-bottom:14px;box-shadow:0 8px 22px -4px #3f66b8}.step p{margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:26px}
+.rel{border-radius:34px;padding:14px 14px 8px;transition:transform .7s var(--e),box-shadow .7s var(--e)}
+.rel:hover{transform:translateY(-8px);box-shadow:0 44px 70px -26px #2a4272,inset 0 1px 0 #fff}
+.cv{aspect-ratio:1/1;position:relative;display:grid;place-items:center;font:400 130px Unbounded,sans-serif;color:#ffffffdd;overflow:hidden;border-radius:26px;box-shadow:0 24px 44px -18px #2a4272}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8) contrast(1.05);transition:transform 1.2s var(--e)}.rel:hover .cv img{transform:scale(1.08)}
+.cv::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#2a4272cc,transparent 55%),linear-gradient(160deg,#2f6bd844,#9cc3ea22);pointer-events:none}
+.cv::before{content:"";position:absolute;inset:0;z-index:2;background:var(--noise);opacity:.45;pointer-events:none}
+.cv.big{font-size:200px;border-radius:34px;box-shadow:0 50px 80px -30px #2a4272}
+.stamp{position:absolute;left:14px;bottom:14px;z-index:3;background:#22365ccc;backdrop-filter:blur(12px);border:1px solid #ffffff44;padding:5px 15px;border-radius:999px;font:400 24px Unbounded,sans-serif;color:#fff}
+.rb{padding:16px 6px 6px}.rh{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}.rh h3{margin:0;font-size:34px;line-height:1.05}
+.trk{display:flex;align-items:center;gap:11px;padding:9px 8px;border-radius:18px;transition:background .4s var(--e)}.trk:hover{background:#ffffff88}
+.trk.playing{background:linear-gradient(90deg,#3f66b833,#ffffff00)}.trk.playing .nm{color:#3f66b8}.ix{width:18px;text-align:center;color:var(--mu);font-size:12px}
+.play{width:38px;height:38px;border-radius:50%;border:0;background:linear-gradient(135deg,#3f66b8,#6f9dd6);color:#fff;cursor:pointer;display:grid;place-items:center;font-size:12px;flex:none;box-shadow:0 8px 18px -4px #3f66b8;transition:transform .5s var(--e)}.play:hover{transform:scale(1.15)}
+.up{background:#2a427214;box-shadow:none;border:1px dashed #3f66b888;color:#60799f;font-size:20px}
+.avg{font-size:25px;min-width:44px;text-align:right}
+.sg{display:flex;gap:4px;align-items:flex-end;height:44px;flex:1}.sg.mini{height:26px;flex:0 0 78px;gap:2px}
+.s{flex:1;border:0;padding:0;min-width:0;height:calc(24% + var(--h)*8%);border-radius:8px 8px 4px 4px;background:#2a42721c;cursor:pointer;transform-origin:bottom;transition:transform .4s var(--e),background .4s}
+.sg.mini .s{cursor:default;border-radius:3px}
+.s.on{background:linear-gradient(to top,hsl(calc(224 - var(--h)*1.5) 80% calc(36% + var(--h)*2%)),hsl(calc(200 + var(--h)*1.5) 92% calc(52% + var(--h)*2.5%)));box-shadow:0 4px 12px -2px hsl(calc(215 + var(--h)) 90% 45%/.5);animation:fillup .7s calc(var(--h)*50ms) backwards cubic-bezier(.2,1.4,.4,1)}
+button.s:hover{transform:scaleY(1.14)}
+.mt{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.mv{font-size:60px;line-height:1}
+.chip{font:800 12px Onest,sans-serif;padding:4px 11px;border-radius:999px;background:#0f9d6f22;color:#0b7a55}.chip.down{background:#e11d4822;color:#b4234a}
+.spark{width:100%;height:76px;display:block;margin:12px 0;filter:drop-shadow(0 4px 8px #3f66b855)}
+#pl{position:fixed;left:256px;right:16px;bottom:16px;display:flex;gap:16px;align-items:center;padding:12px 20px;border-radius:26px;background:linear-gradient(160deg,#f0f5fbee,#d6e2f2dd);backdrop-filter:blur(28px);border:1px solid #fff;box-shadow:0 20px 50px -12px #2a4272cc;z-index:15;color-scheme:light}
+#pc{width:48px;height:48px;border-radius:14px;object-fit:cover;display:none}.pi{min-width:0;flex:0 0 210px}#pt{font:400 22px Unbounded,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}audio{flex:1;min-width:0;height:38px;border-radius:20px}
+#md{display:none;position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#8fb0dcee,#4a6aa0f2);overflow:auto;padding:36px 16px 70px;isolation:isolate}#md.on{display:block}
+#md::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(800px 600px at 30% 20%,#fff,transparent 70%),radial-gradient(600px 500px at 90% 90%,#d4e6f8,transparent 70%);opacity:calc(.1 + var(--lvl,0)*.45 + var(--pulse,0)*.5);transition:opacity .5s linear}
+.bgc{position:fixed;left:-10%;top:-10%;width:120%;height:120%;object-fit:cover;filter:blur(70px) saturate(1.6) brightness(1);z-index:-2;opacity:.75}
+.sheet{max-width:940px;margin:0 auto;padding:34px;border-radius:40px}
+.fresh .sheet{animation:up .9s var(--e)}
+.x{position:absolute;right:18px;top:16px;z-index:5;border:1px solid #2a427233;background:#ffffffaa;color:#2f4f93;width:42px;height:42px;border-radius:50%;font:700 16px Onest;cursor:pointer;transition:all .4s var(--e)}.x:hover{background:#fff;transform:rotate(90deg)}
+.mc{display:grid;grid-template-columns:minmax(0,370px) 1fr;gap:34px;align-items:center}
+.tag{font:800 11px Onest,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#3f66b8;background:#3f66b81a;border:1px solid #3f66b844;display:inline-block;padding:5px 12px;border-radius:999px}
+.tt{font-size:76px;line-height:.95;margin:16px 0 8px;letter-spacing:-.025em}
+.vz{width:100%;height:76px;display:block;margin-top:22px;filter:drop-shadow(0 6px 14px #3f66b877)}.pp{display:flex;gap:18px;align-items:center;margin-top:18px}.sp{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:60;animation:spark 1.1s cubic-bezier(.1,.8,.3,1) forwards}.rel.tl{transition:transform .15s}@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.bigplay{width:92px;height:92px;border-radius:50%;border:0;background:linear-gradient(135deg,#3f66b8,#6f9dd6 70%,#9cc3ea);color:#fff;font-size:30px;cursor:pointer;flex:none;box-shadow:0 18px 36px -8px #3f66b8,inset 0 1px 0 #fff8;transition:transform .5s var(--e)}.bigplay:hover{transform:scale(1.08)}.bigplay.on{animation:ping 1.8s infinite}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:7px;padding:0;background:#2a427226;border:0;border-radius:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#3f66b8;border:3px solid #fff;box-shadow:0 2px 10px #3f66b8;cursor:pointer}input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#3f66b8;border:3px solid #fff}
+.drop{display:inline-block;margin-top:20px;padding:20px 28px;border:1.5px dashed #3f66b899;border-radius:24px;font:700 15px Onest,sans-serif;cursor:pointer;transition:all .5s var(--e)}.drop:hover{background:#ffffffaa}
+.rate{display:grid;grid-template-columns:260px 1fr;gap:34px;margin-top:34px;padding-top:28px;border-top:1px solid var(--bd)}
+.avn{font-size:150px;line-height:.95;animation:pop .8s var(--e);background:linear-gradient(180deg,#2f4f93,#6f9dd6);-webkit-background-clip:text;background-clip:text;color:transparent}.avn small{font-size:32px}
+.vibe{font:400 40px Unbounded,sans-serif;font-style:italic;color:#3f66b8;display:inline-block;animation:pop .8s .1s backwards var(--e)}
+.wr{display:flex;gap:14px;align-items:flex-end;margin-bottom:18px}.wn{width:92px;font-weight:800;overflow:hidden;text-overflow:ellipsis;padding-bottom:6px}
+.wr .sg{height:66px}.wv{font:400 38px Unbounded,sans-serif;width:46px;text-align:right}.nav2{display:flex;justify-content:space-between;margin-top:20px}
+@keyframes rise{from{opacity:0;transform:translateY(26px);filter:blur(8px)}}@keyframes grow{from{transform:scaleX(0)}}@keyframes ringin{from{stroke-dashoffset:314.16}}
+@keyframes up{from{opacity:0;transform:translateY(70px) scale(.96);filter:blur(12px)}}@keyframes pop{from{transform:scale(.7);opacity:0;filter:blur(10px)}}@keyframes ping{50%{box-shadow:0 18px 36px -8px #3f66b8,0 0 0 18px #3f66b822}}
+@keyframes fillup{from{transform:scaleY(.15);opacity:.3}}@keyframes blob{to{transform:translate(120px,-80px) scale(1.2)}}@keyframes dust{to{background-position:30px 40px,-20px 30px,40px -20px,-30px -30px,10px 10px,0 0,60px 40px}}@keyframes sweep{from{transform:translateX(-60%)}to{transform:translateX(60%)}}
+#app.in>:not(.grid){animation:rise .9s backwards var(--e)}
+#app.in>:nth-child(2){animation-delay:.1s}#app.in>:nth-child(3){animation-delay:.2s}#app.in>:nth-child(4){animation-delay:.3s}#app.in>:nth-child(5){animation-delay:.4s}
+.in .grid>.rel{animation:rise .9s backwards var(--e)}.in .grid>.rel:nth-child(2){animation-delay:.12s}.in .grid>.rel:nth-child(3){animation-delay:.24s}.in .grid>.rel:nth-child(n+4){animation-delay:.36s}
+.in .rv{animation:ringin 1.8s .2s backwards var(--e)}.in .bar i{animation:grow 1.4s .2s backwards var(--e)}
+@media(max-width:860px){.app{display:block}aside{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--bd);z-index:20;background:#4a6aa0ee}
+.brand,.me{display:none}.nv{flex:1;flex-direction:column;gap:3px;font-size:11px;padding:8px 2px;align-items:center;justify-content:center;border-radius:14px}.nv:hover{transform:none}
+main{padding:20px 14px 220px}#pl{left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom,0px));padding:9px 12px;gap:10px}.pi{flex:0 0 90px}
+.hero{grid-template-columns:1fr;text-align:center;justify-items:center}.kpis{grid-template-columns:1fr 1fr}.cols,.steps,.mc,.rate{grid-template-columns:1fr}h1{font-size:44px}.tt{font-size:52px}.avn{font-size:110px}.sheet{padding:22px 16px;border-radius:30px}.cv.big{font-size:140px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+:root{--glass:linear-gradient(160deg,#f2f6fbb0,#d9e4f3a0)}
+body::after{opacity:.2}body::before{opacity:.38}
+.card,.rel,.sheet{border-color:#ffffff66;box-shadow:0 26px 50px -32px #1f3358aa,inset 0 1px 0 #ffffff88}
+.card::before,.rel::before,.sheet::before{opacity:.28}
+.rel:hover{box-shadow:0 36px 60px -32px #1f3358bb,inset 0 1px 0 #ffffff99}
+.b{box-shadow:0 10px 24px -14px #3f66b8aa,inset 0 1px 0 #ffffff55}.b:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.play,.bigplay,.logo,.av{box-shadow:0 8px 18px -10px #3f66b8aa}
+h1{text-shadow:0 4px 40px #2a427255}.ring,.spark{filter:drop-shadow(0 3px 8px #3f66b844)}
+.s.on{box-shadow:none;background:linear-gradient(to top,hsl(calc(222 - var(--h)) 42% calc(46% + var(--h)*2%)),hsl(calc(206 + var(--h)) 52% calc(62% + var(--h)*2%)))}
+.vz{opacity:.8;filter:blur(.5px)}.stamp{background:#22365cb3}.nv.on{background:#ffffffb8;box-shadow:0 8px 24px -14px #22365c88}
+.cv::after{background:linear-gradient(to top,#22365c99,transparent 60%)}.cv img{filter:saturate(.65) contrast(.95)}
+.amb::after{opacity:.45}.sp{opacity:.85;filter:blur(1px)}
+#app.in>:not(.grid),.in .grid>.rel{animation-duration:1.2s}.in .rv{animation-duration:2.2s}
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(4px)}}
+@keyframes pop{from{transform:scale(.9);opacity:0;filter:blur(5px)}}
+@keyframes up{from{opacity:0;transform:translateY(34px);filter:blur(6px)}}
+@keyframes fillup{from{transform:scaleY(.45);opacity:.5}}
+@keyframes ping{50%{box-shadow:0 12px 26px -10px #3f66b8,0 0 0 12px #3f66b820}}
+
+:root{--bg:#000309;--tx:#e6f1ff;--mu:#86a2cf;--cy:#7cc4ff;--bd:#8fc2ff24;--glass:linear-gradient(160deg,#0f2b6a70,#040c24b0);color-scheme:dark}
+body{background:radial-gradient(700px 480px at 88% -6%,#6fb8ff77,transparent 62%),radial-gradient(900px 650px at 8% 0,#123a8c,transparent 64%),radial-gradient(800px 650px at 100% 55%,#0a2a6e,transparent 62%),linear-gradient(180deg,#030914,#000308);background-attachment:fixed}
+body::before{background:radial-gradient(1.5px 1.5px at 18% 26%,#9fd4ff88,transparent),radial-gradient(1px 1px at 72% 64%,#9fd4ff77,transparent),radial-gradient(2px 2px at 40% 82%,#9fd4ff55,transparent),radial-gradient(1px 1px at 88% 14%,#9fd4ff77,transparent),radial-gradient(1.5px 1.5px at 55% 40%,#9fd4ff66,transparent),radial-gradient(ellipse at center,transparent 45%,#000000cc 100%),var(--noisew);opacity:.3}
+body::after{opacity:.25}
+.amb i:nth-child(1){background:#0b3a9a}.amb i:nth-child(2){background:#2f8fff;opacity:.35}.amb i:nth-child(3){background:#16256e;opacity:.6}
+.amb::after{background:linear-gradient(115deg,transparent 40%,#7cc4ff22 48%,transparent 56%)}
+.card,.rel,.sheet,#pl{--tx:#e6f1ff;--mu:#86a2cf;--cy:#7cc4ff;--bd:#8fc2ff24;color:var(--tx)}
+.card,.rel,.sheet{border-color:#8fc2ff2e;box-shadow:0 30px 60px -30px #000,inset 0 1px 0 #8fc2ff30}
+.card::before,.rel::before,.sheet::before{background:radial-gradient(circle at 12% 0,#7cc4ff22,transparent 55%),radial-gradient(circle at 100% 100%,#00000088,transparent 60%);opacity:1}
+.rel:hover{box-shadow:0 40px 70px -30px #1e4fd0aa,inset 0 1px 0 #8fc2ff45}
+aside{background:#02081a99;border-right-color:#8fc2ff1f}.brand{color:#fff}.me{background:#8fc2ff0f}
+.nv{color:#9bb7e0}.nv:hover{background:#8fc2ff14;color:#fff}.nv.on{background:linear-gradient(135deg,#bfe4ff,#5aaeff);color:#021030;box-shadow:0 10px 30px -12px #5aaeff}.nv.on svg{color:#021030}
+.logo,.av{background:linear-gradient(135deg,#bfe4ff,#4a9bff);color:#021030;box-shadow:0 6px 20px -8px #4a9bff}.logo svg{stroke:#021030}
+h1{color:#fff;text-shadow:0 0 40px #4a9bff77}
+input,select{background:#02081a99;color:#e6f1ff;border-color:#8fc2ff30}input:focus,select:focus{border-color:#7cc4ff;box-shadow:0 0 0 4px #7cc4ff22}input[type=file]{color:#86a2cf}
+.b{background:linear-gradient(135deg,#bfe4ff,#5aaeff 70%,#3a86f0);color:#021030;box-shadow:0 10px 28px -12px #5aaeffcc,inset 0 1px 0 #fff9}.b:hover{filter:brightness(1.06)}
+.g{background:#8fc2ff14;color:#cfe6ff;border-color:#8fc2ff33}.g:hover{background:#8fc2ff26;border-color:#7cc4ff}
+.pill,.tag{color:#9fd4ff;background:#7cc4ff18;border-color:#7cc4ff44}.rk{background:#7cc4ff1f;color:#9fd4ff}.sc{color:#9fd4ff}
+.bar{background:#8fc2ff1c}.bar i{background:linear-gradient(90deg,#1e4fd0,#5aaeff,#bfe4ff)}.tip{background:#8fc2ff10;border-color:#8fc2ff26}
+.li.lnk:hover,.trk:hover{background:#8fc2ff14}.trk.playing{background:linear-gradient(90deg,#4a9bff33,transparent)}.trk.playing .nm{color:#9fd4ff}
+.play,.bigplay{background:linear-gradient(135deg,#bfe4ff,#4a9bff);color:#021030;box-shadow:0 8px 20px -8px #4a9bff}.up{background:#8fc2ff12;border-color:#8fc2ff55;color:#86a2cf;box-shadow:none}
+.step .n{background:linear-gradient(135deg,#bfe4ff,#4a9bff);color:#021030}
+.s{background:#8fc2ff1c}.s.on{background:linear-gradient(to top,hsl(calc(222 - var(--h)) 70% calc(34% + var(--h)*2.5%)),hsl(calc(204 + var(--h)) 90% calc(58% + var(--h)*3%)));box-shadow:0 0 12px hsl(205 90% 60%/.35)}
+.chip{background:#34d3991f;color:#6ee7b7}.chip.down{background:#f871711f;color:#fca5a5}
+#rg stop:first-child{stop-color:#2b6fe0}#rg stop:last-child{stop-color:#bfe4ff}.r0{stroke:#8fc2ff1c}.ring{filter:drop-shadow(0 0 12px #5aaeff77)}
+#sg stop{stop-color:#4a9bff}.spark polyline{stroke:#9fd4ff}.spark{filter:drop-shadow(0 0 8px #4a9bff66)}
+.cv::after{background:linear-gradient(to top,#000000cc,transparent 60%),linear-gradient(160deg,#1e4fd044,#7cc4ff22)}.cv img{filter:saturate(.8) contrast(1.05)}
+.stamp{background:#000a;color:#bfe4ff;border-color:#8fc2ff44}
+#pl{background:linear-gradient(160deg,#0b1f4acc,#02081acc);border:1px solid #8fc2ff30;box-shadow:0 20px 50px -12px #000;color-scheme:dark}
+#md{background:linear-gradient(160deg,#04122dee,#000308f5)}
+#md::before{background:radial-gradient(800px 600px at 30% 20%,#4a9bff,transparent 70%),radial-gradient(600px 500px at 90% 90%,#9fd4ff,transparent 70%);opacity:calc(.06 + var(--lvl,0)*.3 + var(--pulse,0)*.4)}
+.bgc{filter:blur(70px) saturate(1.3) brightness(.55);opacity:.8}.sheet{background:linear-gradient(160deg,#0b244f66,#02081acc)}
+.x{background:#8fc2ff1a;color:#e6f1ff;border-color:#8fc2ff33}.x:hover{background:#8fc2ff33}.drop{border-color:#8fc2ff77}.drop:hover{background:#8fc2ff18}
+input[type=range]{background:#8fc2ff30}input[type=range]::-webkit-slider-thumb{background:#bfe4ff;border:3px solid #02081a;box-shadow:0 0 12px #5aaeff}input[type=range]::-moz-range-thumb{background:#bfe4ff;border:3px solid #02081a}
+.avn{background:linear-gradient(180deg,#fff,#7cc4ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px #1e4fd0)}
+.vibe{color:#9fd4ff;text-shadow:0 0 20px #4a9bff}.tt{text-shadow:0 0 36px #1e4fd0}.vz{opacity:.9}
+h1,h2,h3,.kv,.mv,.rn,.avn,.tt,.avg,.sc{font-weight:500;letter-spacing:-.02em}
+h1{font-size:44px;line-height:1.1}h2{font-size:24px;line-height:1.2}h3{font-size:18px}.kv{font-size:38px}.mv{font-size:42px}.rn{font-size:54px}.avn{font-size:100px}.tt{font-size:46px;line-height:1.05}.avg,.sc{font-size:17px}.wv{font-size:26px}.stamp{font-size:16px}.rh h3{font-size:22px}
+.brand{font-size:22px;font-style:normal;font-weight:600}summary{font-size:19px;font-style:normal;font-weight:500}.vibe{font-size:26px;font-style:normal;font-weight:500}.cv{font-size:96px}.cv.big{font-size:150px}
+.rk,.step .n,.av,#pt,.wv{font-family:Unbounded,sans-serif}.rk{font-size:13px}.step .n{font-size:18px}.av{font-size:15px}.av.sm{font-size:13px}#pt{font-size:15px;font-weight:500}
+@media(max-width:860px){aside{background:#02081af2}h1{font-size:30px}.tt{font-size:30px}.avn{font-size:72px}.rn{font-size:44px}.cv.big{font-size:110px}.kv{font-size:30px}}
+.yr{font:600 88px/1 Unbounded,sans-serif;letter-spacing:-.05em;background:linear-gradient(180deg,#fff,#7cc4ff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:10px;filter:drop-shadow(0 0 28px #1e4fd0)}
+.hero2{text-align:center;padding:40px 20px;background-image:radial-gradient(500px 220px at 50% 0,#4a9bff44,transparent 70%)}.rankt{font:600 40px/1.15 Unbounded,sans-serif;margin:10px 0;background:linear-gradient(180deg,#fff,#9fd4ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px #1e4fd0)}
+.gi{background:none;border:0;border-bottom:1px dashed var(--bd);border-radius:0;padding:2px 0;font-size:13px;width:130px;color:var(--cy)}
+.tli{display:flex;gap:16px;padding:11px 0;border-top:1px solid var(--bd)}.tli b{color:var(--cy);min-width:84px;font-size:13px;flex:none}
+.awg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-bottom:10px}
+.aw{position:relative;padding:16px;border:1px solid var(--bd);border-radius:22px;background:#8fc2ff0f;transition:transform .5s var(--e)}.aw:hover{transform:translateY(-4px)}.aw .ai{font-size:34px;margin-bottom:6px}.aw.lock{opacity:.4;filter:grayscale(1)}.aw .x2{position:absolute;right:10px;top:10px;padding:2px 8px}
+.joke{font:500 20px/1.4 Unbounded,sans-serif}
+@media(max-width:860px){.yr{font-size:58px}.rankt{font-size:28px}}
+.tier{display:inline-block;font:700 11px Onest,sans-serif;color:#021030;padding:3px 10px;border-radius:999px;margin-bottom:8px}.aw .bar{margin-top:10px}.aw b{display:block}
+#st{display:none;position:fixed;inset:0;z-index:80;background:#000;user-select:none;touch-action:manipulation}#st.on{display:flex;justify-content:center}
+.sw{position:relative;width:100%;max-width:520px;height:100%;overflow:hidden}
+.sbars{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:14px;right:64px;display:flex;gap:5px;z-index:5}
+.sbars i{flex:1;height:4px;border-radius:4px;background:#ffffff44;overflow:hidden}.sbars i b{display:block;height:100%;width:0;background:#fff}.sbars i.done b{width:100%}
+.sbars i.cur b{animation:sfill var(--dur,7s) linear forwards}.hold .sbars i.cur b{animation-play-state:paused}
+.sx{position:absolute;right:12px;top:calc(4px + env(safe-area-inset-top,0px));z-index:6;border:0;background:#ffffff22;color:#fff;width:38px;height:38px;border-radius:50%;font:600 15px Onest;cursor:pointer;backdrop-filter:blur(8px)}
+.sl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:90px 30px 60px;color:#fff;overflow:hidden}
+.sl>*{position:relative;z-index:2;animation:srise .9s backwards cubic-bezier(.22,1,.36,1)}.sl>:nth-child(2){animation-delay:.12s}.sl>:nth-child(3){animation-delay:.24s}.sl>:nth-child(4){animation-delay:.36s}.sl>:nth-child(5){animation-delay:.48s}.sl>:nth-child(6){animation-delay:.6s}
+.sl::before,.sl::after{content:"";position:absolute;border-radius:50%;filter:blur(46px);z-index:1;animation:orb 9s ease-in-out infinite alternate}
+.sl::before{width:480px;height:480px;right:-200px;top:-140px}.sl::after{width:380px;height:380px;left:-160px;bottom:-140px;animation-delay:-4s}
+.t0{background:linear-gradient(160deg,#000308,#0a2a6e)}.t0::before{background:#2f8fff77}.t0::after{background:#0b3a9a88}
+.t1{background:linear-gradient(160deg,#0a2a6e,#2f8fff)}.t1::before{background:#bfe4ff66}.t1::after{background:#000a}
+.t2{background:linear-gradient(160deg,#bfe4ff,#6fb8ff);color:#021030}.t2::before{background:#ffffffaa}.t2::after{background:#2f8fff66}
+.t3{background:linear-gradient(160deg,#02081a,#16256e)}.t3::before{background:#7cc4ff44}.t3::after{background:#2f8fff55}
+.t4{background:linear-gradient(160deg,#2f8fff,#9fd4ff);color:#021030}.t4::before{background:#fff9}.t4::after{background:#0a2a6e66}
+.sk{font:700 13px Onest,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.sh{font:600 clamp(70px,24vw,130px)/.95 Unbounded,sans-serif;letter-spacing:-.06em}.sh2{font:600 clamp(32px,10vw,54px)/1.05 Unbounded,sans-serif;letter-spacing:-.04em;overflow-wrap:anywhere}
+.sm{font:600 clamp(24px,7vw,36px)/1.15 Unbounded,sans-serif;letter-spacing:-.03em}.sp2{font:500 18px/1.4 Onest,sans-serif;opacity:.85;margin:0}.vb{color:inherit;opacity:.9;font-style:normal}
+.srow{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid #ffffff33;animation:srise .8s backwards cubic-bezier(.22,1,.36,1)!important;font:500 18px/1.3 Onest,sans-serif}.srow b{font:600 14px Unbounded,sans-serif;min-width:88px;flex:none;opacity:.9}
+.srow2{animation:srise .8s backwards;font:600 16px Onest,sans-serif}.sb{height:12px;border-radius:12px;background:#ffffff33;margin-top:6px;overflow:hidden}.sb i{display:block;height:100%;background:currentColor;border-radius:12px;transform-origin:left;animation:grow 1.4s .5s backwards cubic-bezier(.22,1,.36,1)}
+.disc{width:180px;height:180px;border-radius:50%;background:repeating-radial-gradient(circle,#000 0 3px,#0a1a40 3px 6px);box-shadow:0 0 0 6px #ffffff22,0 30px 60px -20px #000;animation:spin 6s linear infinite!important;position:relative}.disc::after{content:"";position:absolute;inset:36%;border-radius:50%;background:linear-gradient(135deg,#bfe4ff,#4a9bff)}
+.crown{font-size:90px;animation:pop .9s .2s backwards cubic-bezier(.2,1.6,.4,1)!important}
+@keyframes sfill{to{width:100%}}@keyframes srise{from{opacity:0;transform:translateY(34px);filter:blur(8px)}}@keyframes orb{to{transform:translate(60px,70px) scale(1.15)}}@keyframes spin{to{transform:rotate(360deg)}}
+.stbox{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px;padding:12px 16px;border:1px dashed var(--bd);border-radius:18px}.chk{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600}.chk input{width:18px;height:18px;padding:0;accent-color:#5aaeff}.cue{width:76px;text-align:center;padding:8px}.toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#000d;color:#fff;border:1px solid #8fc2ff44;padding:10px 20px;border-radius:999px;z-index:120;animation:srise .5s;font-weight:600}
+
+/* чёрный + синий, без шума, плавнее */
+:root{--bg:#000;--glass:linear-gradient(160deg,#0a1d4c70,#01040d);--bd:#8fc2ff1a;--mu:#7f9bc7}
+body{background:radial-gradient(ellipse at 50% 50%,transparent 55%,#000000aa 100%),radial-gradient(900px 620px at 88% -8%,#0c3485aa,transparent 66%),radial-gradient(800px 620px at -5% 108%,#082a6a77,transparent 66%),#000;background-attachment:fixed}
+body::before,body::after{display:none}
+.amb i{filter:blur(130px);opacity:.28}.amb i:nth-child(1){background:#0a3a9a}.amb i:nth-child(2){background:#1456c8;opacity:.22}.amb i:nth-child(3){background:#0b1f6e;opacity:.4}.amb::after{display:none}
+aside{background:#00020acc}.me{background:#8fc2ff0a}
+.card,.rel,.sheet{border-color:#8fc2ff1f;box-shadow:0 30px 70px -34px #000,inset 0 1px 0 #8fc2ff22}
+.card::before,.rel::before,.sheet::before{background:radial-gradient(circle at 12% 0,#4a9bff1c,transparent 55%)}
+.rel:hover{box-shadow:0 40px 80px -34px #1456c8aa,inset 0 1px 0 #8fc2ff33}
+.cv::before{display:none}.cv img{filter:none}
+.cv::after{background:linear-gradient(to top,#000000b0,transparent 40%)}
+.cv,.cv.big{box-shadow:0 26px 54px -26px #000}
+#pl{background:linear-gradient(160deg,#071a44dd,#010612ee)}
+#md{background:#000}#md::before{opacity:calc(.05 + var(--lvl,0)*.22 + var(--pulse,0)*.3)}.bgc{filter:blur(80px) saturate(1.2) brightness(.4);opacity:.7}
+.sheet{background:linear-gradient(160deg,#071a4455,#010612ee)}
+.t0{background:linear-gradient(160deg,#000,#07215a)}.t3{background:linear-gradient(160deg,#000,#0a1a4a)}
+.t1{background:linear-gradient(160deg,#020a24,#0d3b9e)}.t2{background:linear-gradient(160deg,#04143a,#1f63d0);color:#fff}.t4{background:linear-gradient(160deg,#010818,#1457c4);color:#fff}
+.t2::before,.t4::before{background:#4a9bff55}.t2::after,.t4::after{background:#0a2a7a88}.sl::before,.sl::after{filter:blur(70px)}
+.s.on{box-shadow:none}.stamp{background:#000b}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}@keyframes pop{from{transform:scale(.92);opacity:0}}@keyframes up{from{opacity:0;transform:translateY(40px)}}@keyframes srise{from{opacity:0;transform:translateY(26px)}}
+.card,.rel,.nv,.b,.g,.play,.bigplay,.trk,.li,.aw,.s{transition-duration:.8s}
+#app.in>:not(.grid){animation-duration:1.1s}.in .grid>.rel{animation-duration:1.1s}
+
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+.card::before,.rel::before,.sheet::before{background:radial-gradient(440px circle at var(--mx,30%) var(--my,0%),#4a9bff33,transparent 55%),radial-gradient(circle at 12% 0,#4a9bff14,transparent 55%)}
+.hero::after,.hero2::after,.strk::after,.daily::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),transparent 0 62%,#4a9bff 80%,#fff 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinb 6s linear infinite;pointer-events:none}
+@keyframes spinb{to{--a:360deg}}
+.marq{overflow:hidden;white-space:nowrap;margin:-8px -40px 26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marq span{display:inline-block;font:600 84px/1 Unbounded,sans-serif;color:transparent;-webkit-text-stroke:1px #4a9bff88;letter-spacing:-.03em;animation:mq2 46s linear infinite}@keyframes mq2{to{transform:translateX(-50%)}}
+.flame{font-size:70px;line-height:1;filter:hue-rotate(195deg) saturate(1.5) drop-shadow(0 0 22px #4a9bff);animation:flick 1.8s ease-in-out infinite;transform-origin:50% 90%}.flame.sm{font-size:44px}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-2deg)}35%{transform:scale(1.08,1.14) rotate(2deg)}70%{transform:scale(.96,1.05) rotate(-1deg)}}
+.strk{text-align:center;padding:34px 20px}.sn{font:600 96px/1 Unbounded,sans-serif;letter-spacing:-.05em;background:linear-gradient(180deg,#fff,#7cc4ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px #1456c8)}
+.daily{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.dn{font:600 20px Unbounded,sans-serif;margin-top:2px}.dots{display:flex;gap:7px;margin-top:10px}.dots i{width:14px;height:14px;border-radius:50%;background:#8fc2ff22}.dots i.on{background:#7cc4ff;box-shadow:0 0 12px #4a9bff}
+.capsule{position:relative;margin-bottom:22px;padding:46px 20px;border-radius:34px;text-align:center;cursor:pointer;background:radial-gradient(circle at 50% 0,#1456c866,#01040d 70%);border:1px solid #8fc2ff33;animation:wob 4s ease-in-out infinite;overflow:hidden;transition:transform .8s cubic-bezier(.22,1,.36,1)}.capsule:hover{transform:scale(1.02)}
+.capsule b{display:block;font:600 22px Unbounded,sans-serif;margin-bottom:6px}.orb2{width:96px;height:96px;border-radius:50%;margin:0 auto 18px;background:radial-gradient(circle at 35% 30%,#fff,#7cc4ff 32%,#1456c8 68%,#000);box-shadow:0 0 70px #4a9bff;animation:pulse2 2.2s ease-in-out infinite}
+@keyframes pulse2{50%{transform:scale(1.12);box-shadow:0 0 110px #7cc4ff}}@keyframes wob{50%{transform:translateY(-6px) rotate(.4deg)}}
+.hint{padding:36px 30px;border-radius:34px;margin-bottom:22px;background:linear-gradient(160deg,#0f2f78aa,#01040d);border:1px solid #8fc2ff44;box-shadow:0 0 70px -12px #1456c8}.hint p{font:500 24px/1.4 Onest,sans-serif;margin:16px 0}
+.hint.flip{animation:flipin 1.2s cubic-bezier(.2,1.2,.3,1)}@keyframes flipin{from{transform:perspective(900px) rotateY(90deg) scale(.7);opacity:0}}
+.hc{display:inline-block;font:700 12px Onest,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9fd4ff;background:#7cc4ff18;border:1px solid #7cc4ff44;padding:5px 14px;border-radius:999px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.cal i{aspect-ratio:1;border-radius:11px;background:#8fc2ff12;animation:calin .7s calc(var(--i)*20ms) backwards cubic-bezier(.2,1.4,.4,1)}.cal i.on{background:linear-gradient(135deg,#bfe4ff,#4a9bff);box-shadow:0 0 14px #4a9bff88}.cal i.td{outline:2px solid #7cc4ff;outline-offset:2px}@keyframes calin{from{transform:scale(.2);opacity:0}}
+.msr{display:flex;gap:10px;flex-wrap:wrap}.ms{padding:12px 18px;border-radius:18px;border:1px solid var(--bd);opacity:.4;text-align:center;min-width:84px;transition:all .8s}.ms.got{opacity:1;background:linear-gradient(135deg,#1456c866,#4a9bff22);box-shadow:0 0 26px -6px #4a9bff}.ms b{display:block;font:600 24px Unbounded,sans-serif}
+.coll{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.ch{padding:16px 18px;border-radius:22px;background:#8fc2ff0d;border:1px solid var(--bd);animation:rise .8s calc(var(--i)*60ms) backwards cubic-bezier(.22,1,.36,1)}.ch p{margin:8px 0 0;font-weight:600}
+@media(max-width:860px){.marq span{font-size:52px}.marq{margin:-6px -14px 20px}.sn{font-size:72px}.nv{font-size:10px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>🎤 SoundPath</h1>
-<nav id="nav"></nav>
-<div id="app"></div>
-<div id="pl"><div id="pt" class="mu">Выбери трек и нажми ▶</div><audio id="pa" controls style="width:100%"></audio></div>
-</div>
+<svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="5"/></filter></svg>
+<div class="amb"><i></i><i></i><i></i></div>
+<div class="app"><aside><div class="brand"><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 3v18M16 8v8M20 11v2"/></svg></div>SoundPath</div><nav id="nav"></nav><div class="me" id="me"></div></aside><main id="app"></main></div>
+<div id="md"></div>
+<div id="st"></div>
+<div id="pl"><img id="pc" alt=""><div class="pi"><div id="pt">Ничего не играет</div><div class="mu" id="ps">Выбери трек в «Релизах»</div></div><audio id="pa" controls></audio></div>
 <script>
 const KEY='artist-app-v1';
-let S={releases:[],metrics:[],raters:['Друг 1'],artist:'Артист'};
+let S={releases:[],metrics:[],raters:['Друг 1'],artist:'Артист',awards:[],daily:{days:[],coll:[]},lang:'ru'};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
-let tab='rel',rater=S.raters[0]||'';
+let LANG=S.lang||'ru';
+let tab='rel',rater=S.raters[0]||'',fx=true,wy=new Date().getFullYear(),cur=null,curR=null,op=null,prevAvg=null,fresh=false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -53,88 +280,576 @@ const $=id=>document.getElementById(id);
 function score(){
   const ps=S.metrics.filter(m=>m.goal>0&&m.vals.length).map(m=>Math.min(m.vals[m.vals.length-1].v/m.goal,1));
   const ra=avg(S.releases.map(relAvg).filter(x=>x!==null));
-  let p=avg(ps);
+  const p=avg(ps);
   if(p===null&&ra===null)return null;
   if(p===null)return Math.round(ra*10);
   if(ra===null)return Math.round(p*100);
   return Math.round(p*70+ra*3);
 }
 function verdict(s){
-  if(s===null)return['Пока нет данных','Добавь релизы, оценки и свои цифры — и я оценю твой путь.'];
-  if(s<25)return['🌱 Начало пути','Ты только стартуешь — это нормально. Главное регулярность.'];
-  if(s<50)return['🚶 Набираешь ход','Первые результаты есть, продолжай выпускать музыку.'];
-  if(s<75)return['🚀 Уверенный рост','Цифры и оценки слушателей растут — ты на верном пути.'];
-  return['🏆 Ты на пике','Цели почти достигнуты и треки нравятся людям. Время ставить новые цели!'];
+  if(s===null)return['Пока нет данных','Добавь релизы, оценки и свои цифры, и я оценю твой путь.'];
+  if(s<25)return['🌱 Начало пути','Ты только стартуешь, и это нормально. Главное — регулярность.'];
+  if(s<50)return['🚶 Набираешь ход','Первые результаты уже есть. Продолжай выпускать музыку.'];
+  if(s<75)return['🚀 Уверенный рост','Цифры и оценки слушателей растут. Ты на верном пути.'];
+  return['🏆 Ты на пике','Цели почти достигнуты, и треки нравятся людям. Пора ставить новые цели!'];
 }
 function advice(){
-  const w=S.metrics.filter(m=>m.goal>0&&m.vals.length).map(m=>({n:m.name,p:m.vals[m.vals.length-1].v/m.goal})).sort((a,b)=>a.p-b.p)[0];
   const out=[];
-  if(w&&w.p<1)out.push('Слабее всего: «'+esc(w.n)+'» ('+Math.round(w.p*100)+'% от цели). Сфокусируйся на нём.');
+  const w=S.metrics.filter(m=>m.goal>0&&m.vals.length).map(m=>({n:m.name,p:m.vals[m.vals.length-1].v/m.goal})).sort((a,b)=>a.p-b.p)[0];
+  if(w&&w.p<1)out.push('Слабее всего: «'+esc(w.n)+'», выполнено '+Math.round(w.p*100)+'% цели. Сфокусируйся на нём.');
   const all=[];S.releases.forEach(r=>r.tracks.forEach(t=>{const a=trAvg(t);if(a!==null)all.push({n:t.name,a})}));
   all.sort((a,b)=>b.a-a.a);
-  if(all.length)out.push('Любимый трек слушателей: «'+esc(all[0].n)+'» ('+all[0].a.toFixed(1)+'/10) — продвигай его.');
-  S.metrics.forEach(m=>{if(m.vals.length>1){const d=m.vals[m.vals.length-1].v-m.vals[m.vals.length-2].v;out.push('«'+esc(m.name)+'»: '+(d>=0?'рост +':'падение ')+d)}});
+  if(all.length)out.push('Любимый трек слушателей: «'+esc(all[0].n)+'», рейтинг '+all[0].a.toFixed(1)+' из 10. Продвигай его.');
+  S.metrics.forEach(m=>{if(m.vals.length>1){const d=m.vals[m.vals.length-1].v-m.vals[m.vals.length-2].v;out.push('«'+esc(m.name)+'»: '+(d>=0?'рост на ':'падение на ')+Math.abs(d))}});
   return out;
 }
 
+const ic={home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',rel:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',st:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',dy:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',wr:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
+const I=n=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[n]}</svg>`;
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%60;return 205+h};
+const ph=t=>{const x=hue(t);return `background:linear-gradient(135deg,hsl(${x} 75% 40%),hsl(${x+35} 80% 55%))`};
 function render(){
-  $('nav').innerHTML=[['rel','💿 Релизы'],['st','📊 Статистика'],['path','🧭 Мой путь']].map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${l}</button>`).join('');
-  $('app').innerHTML=tab==='rel'?relView():tab==='st'?stView():pathView();hydrate();
+  $('nav').innerHTML=[['home','Главная'],['rel','Релизы'],['st','Статистика'],['dy','Стрик'],['wr','Итоги'],['me','Профиль']].map(([k,l])=>`<button class="nv ${tab===k?'on':''}" onclick="go('${k}')">${I(k)}<span>${l}</span></button>`).join('');
+  $('me').innerHTML=`<div class="av">${esc((S.artist[0]||'A').toUpperCase())}</div><div><b>${esc(S.artist)}</b><div class="mu">артист</div></div>`;
+  $('app').className=fx?'in':'';
+  $('app').innerHTML=({home:homeView,rel:relView,st:stView,dy:dyView,wr:wrView,me:meView})[tab]();
+  hydrate();if(fx)count();fx=false;justGot=false;if(op)renderModal();
 }
-
+const go=k=>{tab=k;fx=true;render();scrollTo(0,0)};
+function homeView(){
+  const s=score(),[t,d]=verdict(s),rels=S.releases,trs=rels.reduce((a,r)=>a+r.tracks.length,0),av=avg(rels.map(relAvg).filter(x=>x!==null));
+  if(!rels.length&&!S.metrics.length)return `<div class="hello"><h1>Добро пожаловать, ${esc(S.artist)} 👋</h1><p class="mu">SoundPath показывает, насколько успешен твой путь артиста. Начни с трёх шагов:</p></div>
+  <div class="steps">${[['1','Загрузи релиз','Добавь сингл, EP или альбом с обложкой и треками.','rel','Создать релиз'],['2','Собери оценки','Друзья и слушатели ставят трекам оценки от 1 до 10.','rel','К релизам'],['3','Следи за цифрами','Прослушивания, подписчики, доход — с целями.','st','Добавить цифры']].map(x=>`<div class="card step"><div class="n">${x[0]}</div><h3>${x[1]}</h3><p class="mu">${x[2]}</p><button class="b" onclick="go('${x[3]}')">${x[4]}</button></div>`).join('')}</div>`;
+  const top=[];rels.forEach(r=>r.tracks.forEach(x=>{const a=trAvg(x);if(a!==null)top.push({n:x.name,r:r.title,a,rid:r.id,tid:x.id})}));top.sort((a,b)=>b.a-a.a);
+  const gl=S.metrics.filter(m=>m.goal>0),ad=advice();
+  return `<div class="hello"><h1>Привет, ${esc(S.artist)}</h1><p class="mu">Вот как идёт твой путь</p></div>${marq()}${dailyMini()}
+  <div class="card hero"><div class="ringw"><svg class="ring" viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f66b8"/><stop offset="1" stop-color="#8fbbe6"/></linearGradient></defs><circle cx="60" cy="60" r="50" class="r0"/><circle cx="60" cy="60" r="50" class="rv" style="--o:${314.16*(1-(s||0)/100)}"/></svg><div class="rn"><span class="cnt" data-v="${s===null?'':s}">${s===null?'—':s}</span><small>из 100</small></div></div>
+  <div><span class="pill">Оценка пути</span><h2>${t}</h2><p class="mu">${d}</p></div></div>
+  <div class="kpis">${[['Релизы',rels.length,0],['Треки',trs,0],['Средний рейтинг',av===null?'':av,1],['Слушатели',S.raters.length,0]].map(k=>`<div class="card kpi"><div class="mu">${k[0]}</div><div class="kv"><span class="cnt" data-v="${k[1]}" data-d="${k[2]}">${k[1]===''?'—':k[1]}</span></div></div>`).join('')}</div>
+  <div class="cols"><div class="card"><h3>Лучшие треки</h3>${top.length?top.slice(0,5).map((x,i)=>`<div class="li lnk" onclick="openT('${x.rid}','${x.tid}')"><span class="rk">${i+1}</span><div class="nm">${esc(x.n)}<div class="mu">${esc(x.r)}</div></div><b class="sc">★ ${x.a.toFixed(1)}</b></div>`).join(''):'<p class="mu">Пока нет оценок. Попроси друзей оценить твои треки.</p>'}</div>
+  <div class="card"><h3>Цели</h3>${gl.length?gl.map(m=>{const l=m.vals.length?m.vals[m.vals.length-1].v:0,p=Math.min(l/m.goal,1)*100;return `<div style="margin:12px 0"><div class="row2"><span>${esc(m.name)}</span><b>${Math.round(p)}%</b></div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join(''):'<p class="mu">Добавь цели во вкладке «Статистика».</p>'}</div></div>
+  <div class="card"><h3>Советы</h3>${ad.length?ad.map(a=>`<div class="tip">${a}</div>`).join(''):'<p class="mu">Советы появятся, когда будет больше данных.</p>'}</div>`;
+}
 function relView(){
-  let h=`<div class="card"><h2>Новый релиз</h2>
-  <div class="row"><input id="rt" placeholder="Название"><select id="rk"><option>Сингл</option><option>EP</option><option>Альбом</option></select></div>
-  <div class="row"><input id="rtr" placeholder="Названия треков через запятую (необязательно)" style="flex:1;min-width:200px"></div>
-  <div class="row"><label class="mu">🖼 Обложка <input id="rc" type="file" accept="image/*"></label></div>
-  <div class="row"><label class="mu">🎵 Аудиофайлы (можно несколько) <input id="ra" type="file" accept="audio/*" multiple></label></div>
-  <div class="row"><button class="b" onclick="addRel()">Добавить релиз</button></div></div>
-  <div class="card"><h2>Кто оценивает</h2><div class="row"><select id="rsel" onchange="rater=this.value">${S.raters.map(r=>`<option ${r===rater?'selected':''}>${esc(r)}</option>`).join('')}</select>
-  <input id="rn" placeholder="Новый слушатель"><button class="g" onclick="addRater()">+ Добавить</button></div>
-  <div class="mu">Выбери слушателя и ставь оценки 1–10 за него. Средняя считается по всем.</div></div>`;
-  if(!S.releases.length)h+='<div class="mu">Пока нет релизов.</div>';
+  let h=`<div class="head"><div><h1>Релизы</h1><p class="mu">Загружай музыку и собирай оценки</p></div></div>
+  <details class="card" ${S.releases.length?'':'open'}><summary>＋ Новый релиз</summary>
+  <div class="row"><input id="rt" placeholder="Название релиза" style="flex:1;min-width:180px"><select id="rk"><option>Сингл</option><option>EP</option><option>Альбом</option></select></div>
+  <div class="row"><input id="rtr" placeholder="Названия треков через запятую (необязательно)" style="flex:1;min-width:200px"></div><div class="row"><input id="rg" list="gl" placeholder="Жанр (рэп, поп, рок…)" style="flex:1;min-width:180px"><label class="mu">Дата релиза <input id="rd" type="date"></label></div><datalist id="gl">${GENRES.map(g=>`<option>${g}</option>`).join('')}</datalist>
+  <div class="row"><label class="mu">Обложка<br><input id="rc" type="file" accept="image/*"></label><label class="mu">Аудиофайлы (можно несколько)<br><input id="ra" type="file" accept="audio/*" multiple></label></div>
+  <div class="row"><button class="b" onclick="addRel()">Создать релиз</button></div></details><div class="grid">`;
   S.releases.forEach(r=>{
-    h+=`<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div class="row" style="flex-wrap:nowrap">${r.cover?`<img class="cov" data-f="c:${r.id}" alt="">`:`<div class="cov" style="display:flex;align-items:center;justify-content:center;font-size:28px">💿</div>`}<div><b>${esc(r.title)}</b> <span class="tag">${esc(r.type)}</span><div><label class="g" style="font-size:12px">🖼 Обложка<input type="file" accept="image/*" hidden onchange="upCover('${r.id}',this.files[0])"></label></div></div></div><div style="text-align:right"><span class="avg">★ ${fmt(relAvg(r))}</span> <button class="g" onclick="delRel('${r.id}')">✕</button></div></div>`;
-    r.tracks.forEach(t=>{
-      const my=(t.ratings||{})[rater]||'';
-      h+=`<div class="trk"><div>${esc(t.name)}<div class="mu">оценок: ${Object.keys(t.ratings||{}).length}</div><div class="row" style="margin:4px 0 0">${t.audio?`<button class="g" onclick="play('${r.id}','${t.id}')">▶ Слушать</button>`:''}<label class="g">${t.audio?'Заменить файл':'🎵 Загрузить аудио'}<input type="file" accept="audio/*" hidden onchange="upAudio('${r.id}','${t.id}',this.files[0])"></label></div></div>
-      <div class="row" style="margin:0"><input type="number" min="1" max="10" step="0.5" value="${my}" placeholder="1-10" style="width:76px" onchange="rate('${r.id}','${t.id}',this.value)"><span class="avg">★ ${fmt(trAvg(t))}</span></div></div>`;
+    h+=`<div class="rel"><div class="cv" style="${r.cover?'':ph(r.title)}">${r.cover?`<img data-f="c:${r.id}" alt="">`:esc((r.title[0]||'♪').toUpperCase())}<b class="stamp">★ ${fmt(relAvg(r))}</b></div>
+    <div class="rb"><div class="rh"><div><h3>${esc(r.title)}</h3><div class="mu">${esc(r.type)} · ${r.tracks.length} тр. · ${new Date(r.d||Date.now()).getFullYear()}</div><input class="gi" list="gl" value="${esc(r.genre||'')}" placeholder="+ жанр" onchange="setGenre('${r.id}',this.value)"></div><div class="row" style="margin:0;flex-wrap:nowrap"><label class="g">Обложка<input type="file" accept="image/*" hidden onchange="upCover('${r.id}',this.files[0])"></label><button class="g" onclick="delRel('${r.id}')">✕</button></div></div>`;
+    r.tracks.forEach((t,j)=>{
+      const a=trAvg(t),rd=a===null?0:Math.round(a);
+      h+=`<div class="trk${t.id===cur?' playing':''}"><span class="ix">${j+1}</span>${t.audio?`<button class="play" onclick="play('${r.id}','${t.id}')">▶</button>`:`<span class="play up lnk" onclick="openT('${r.id}','${t.id}')">+</span>`}
+      <div class="nm lnk" onclick="openT('${r.id}','${t.id}')">${esc(t.name)}<div class="mu">${Object.keys(t.ratings||{}).length} оценок · открыть</div></div>
+      <div class="sg mini">${Array.from({length:10},(_,i)=>`<i class="s${rd>=i+1?' on':''}" style="--h:${i}"></i>`).join('')}</div><span class="avg">${fmt(a)}</span></div>`;
     });
-    h+='</div>';
+    h+='</div></div>';
   });
-  return h;
+  return h+'</div>'+(S.releases.length?'':'<p class="mu" style="text-align:center;padding:24px">Пока нет релизов. Создай первый выше.</p>');
 }
+function spark(v){if(v.length<2)return '<p class="mu" style="margin:14px 0">График появится после двух записей</p>';const mx=Math.max(...v),mn=Math.min(...v),r=mx-mn||1,l=v.map((x,i)=>(i/(v.length-1)*300)+','+(64-(x-mn)/r*54)).join(' ');return `<svg class="spark" viewBox="0 0 300 70" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f66b8" stop-opacity=".45"/><stop offset="1" stop-color="#3f66b8" stop-opacity="0"/></linearGradient></defs><polygon points="0,70 ${l} 300,70" fill="url(#sg)"/><polyline points="${l}" fill="none" stroke="#8fbbe6" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`}
 function stView(){
-  let h=`<div class="card"><h2>Новая метрика</h2><div class="row"><input id="mn" placeholder="Напр. Прослушивания" style="flex:1;min-width:160px"><input id="mg" type="number" placeholder="Цель" style="width:110px"><button class="b" onclick="addMetric()">Добавить</button></div></div>`;
-  if(!S.metrics.length)h+='<div class="mu">Добавь метрики: прослушивания, подписчики, доход, концерты…</div>';
+  let h=`<div class="head"><div><h1>Статистика</h1><p class="mu">Следи за цифрами и целями</p></div></div>
+  <div class="card"><h3>Новая цифра</h3><div class="row" style="margin:0"><input id="mn" placeholder="Например: прослушивания" style="flex:1;min-width:170px"><input id="mg" type="number" placeholder="Цель" style="width:120px"><button class="b" onclick="addMetric()">Добавить</button></div></div>`;
+  if(!S.metrics.length)h+='<p class="mu" style="text-align:center;padding:24px">Добавь цифры: прослушивания, подписчики, доход, концерты…</p>';
   S.metrics.forEach(m=>{
-    const last=m.vals.length?m.vals[m.vals.length-1].v:0,p=m.goal>0?Math.min(last/m.goal,1):0;
-    h+=`<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(m.name)}</b><button class="g" onclick="delMetric('${m.id}')">✕</button></div>
-    <div class="mu">Сейчас ${last} из ${m.goal||'—'} (${Math.round(p*100)}%)</div><div class="bar"><i style="width:${p*100}%"></i></div>
-    <div class="row"><input id="v${m.id}" type="number" placeholder="Новое значение" style="width:150px"><button class="b" onclick="addVal('${m.id}')">Записать</button></div>
-    <div class="mu">${m.vals.slice(-6).map(v=>v.d+': '+v.v).join(' · ')}</div></div>`;
+    const vs=m.vals.map(x=>x.v),last=vs.length?vs[vs.length-1]:0,p=m.goal>0?Math.min(last/m.goal,1)*100:0,dl=vs.length>1?last-vs[vs.length-2]:null;
+    h+=`<div class="card"><div class="mt"><div><div class="mu">${esc(m.name)}</div><div class="mv"><span class="cnt" data-v="${last}">${last}</span></div></div><div style="text-align:right">${dl===null?'':`<span class="chip ${dl>=0?'up':'down'}">${dl>=0?'▲':'▼'} ${Math.abs(dl)}</span>`}<div><button class="g" style="margin-top:8px" onclick="delMetric('${m.id}')">✕</button></div></div></div>
+    ${spark(vs)}<div class="row2 mu"><span>Цель: ${m.goal||'—'}</span><b>${Math.round(p)}%</b></div><div class="bar"><i style="width:${p}%"></i></div>
+    <div class="row"><input id="v${m.id}" type="number" placeholder="Новое значение" style="width:170px"><button class="b" onclick="addVal('${m.id}')">Записать</button></div></div>`;
   });
   return h;
 }
-function pathView(){
-  const s=score(),[t,d]=verdict(s),ad=advice();
-  return `<div class="card" style="text-align:center"><div class="big">${s===null?'—':s}</div><div class="mu">из 100</div><h2 style="margin-top:10px">${t}</h2><div>${d}</div></div>
-  <div class="card"><h2>Подсказки</h2>${ad.length?ad.map(a=>'<div style="margin:6px 0">• '+a+'</div>').join(''):'<div class="mu">Пока нечего подсказать.</div>'}</div>
-  <div class="card mu">Оценка = 70% прогресс к целям из «Статистики» + 30% средний рейтинг релизов.</div>
-  <div class="row"><button class="g" onclick="exp()">⬇ Экспорт данных</button></div>`;
+function meView(){return `<div class="head"><div><h1>Профиль</h1><p class="mu">Имя артиста и слушатели</p></div></div>
+<div class="card"><h3>Артист</h3><div class="row" style="margin:0"><input id="an" value="${esc(S.artist)}" style="flex:1;min-width:180px"><button class="b" onclick="setArtist()">Сохранить</button></div></div>
+<div class="card"><h3>Слушатели, которые ставят оценки</h3>${S.raters.map(r=>`<div class="li"><div class="av sm">${esc(r[0].toUpperCase())}</div><div class="nm">${esc(r)}</div>${S.raters.length>1?`<button class="g" data-n="${esc(r)}" onclick="delRater(this.dataset.n)">Убрать</button>`:''}</div>`).join('')}<div class="row"><input id="rn" placeholder="Имя нового слушателя" style="flex:1;min-width:180px"><button class="b" onclick="addRater()">Добавить</button></div></div>
+<div class="card"><h3>Язык</h3><div class="row" style="margin:0">${[["ru","Русский"],["en","English"],["uk","Українська"]].map(([k,n])=>`<button class="${LANG===k?'b':'g'}" onclick="setLang('${k}')">${n}</button>`).join('')}</div></div><div class="card"><h3>Данные</h3><p class="mu" style="margin-bottom:12px">Всё хранится на этом устройстве.</p><button class="g" onclick="exp()">Экспорт данных</button></div>`}
+function setArtist(){S.artist=$('an').value.trim()||'Артист';save();render()}
+function delRater(n){S.raters=S.raters.filter(x=>x!==n);if(rater===n)rater=S.raters[0];save();render()}
+function count(r){(r||document).querySelectorAll('.cnt').forEach(el=>{const v=parseFloat(el.dataset.v);if(isNaN(v))return;const d=+el.dataset.d||0,t0=performance.now();(function f(n){const k=Math.min((n-t0)/900,1);el.textContent=(v*(1-Math.pow(1-k,3))).toFixed(d);if(k<1)requestAnimationFrame(f)})(t0)})}
+const GENRES=['Рэп / хип-хоп','Поп','Рок','Инди','Электроника','Хаус','Техно','Drum&Bass','Фонк','Метал','Панк','R&B','Джаз','Классика','Фолк','Шансон','Лоу-фай','Эмбиент'];
+const JOKES=['Трек готов на 90%. Осталось ещё 90%.','Микс «ещё чуть-чуть» длился ровно до дедлайна.','Лучшая рифма года — «релиз» и «перенёс».','Папка «финал_финал_правка3» — это тоже творчество.','Вдохновение пришло в 3 ночи. Как всегда, не вовремя.','Если трек никому не нравится, он просто опередил время.','Главное — не лайки, а рейтинг от мамы.','Друзья честно поставили 10. Пока ты стоял рядом.','Куплет писал три часа, припев — три минуты. Классика.','Басы не слышны только соседям — они просто молчат.','Ты не прокрастинируешь, ты «ждёшь музу».','Звук в наушниках — шедевр. В колонках — «ну такое».','Самая сложная часть трека — придумать ему название.','Каждый артист знает: сведение — это когда уже поздно.','Папка «идеи» растёт, а «готовое» делает вид, что всё нормально.','Ты не опаздываешь с релизом, у тебя «тизерная фаза».','Когда трек зашёл, это талант. Когда не зашёл — «слушатели не доросли».','Лучший звукорежиссёр — тот, кто сказал «нормально звучит».','Три аккорда и правда: хватит на целый альбом.','Идея для хита пришла в душе. Записать было нечем.','Хороший припев — это когда его напевает сосед снизу.','Автотюн не виноват. Ты просто не любишь репетировать.','Твой плейлист «на потом» уже старше твоей карьеры.','Релиз без оценки друга — как концерт без зрителей.','Ты точно знаешь, что «последняя правка» не последняя.','Если ты слышишь свой трек в голове, это уже успех.','Дедлайн — лучший продюсер, но платит плохо.','Вдохновение любит приходить, когда ноутбук уже закрыт.','Не бойся пауз: в музыке они тоже ноты.','Каждая нота когда-то была черновиком.'];
+const QUIP={'Рэп / хип-хоп':'Рифмы работают, а «бит» — это не только про сердце.','Поп':'Припев застрял даже у тебя самого.','Рок':'Гитара расстроилась, а ты — нет.','Инди':'Ты слишком уникален для алгоритмов, и это нормально.','Электроника':'Один синт — и половина года пропала.','Хаус':'Четыре четверти и ни одной причины остановиться.','Техно':'Бит не бьётся — он гипнотизирует.','Drum&Bass':'Сердце бьётся на 174 удара. Это нормально.','Фонк':'Бас с кованым ботинком. Соседи уже в курсе.','Метал':'Громко. Тяжело. С любовью.','Панк':'Три аккорда и никаких извинений.','R&B':'Мягкий голос, смелые чувства.','Джаз':'Ты играешь не то, что написано, и это правильно.','Классика':'Ты пишешь для вечности. Алгоритмы подождут.','Фолк':'Корни слышны, и им это нравится.','Шансон':'Душа нараспашку, история с продолжением.','Лоу-фай':'Шум дождя в миксе — это не баг, а фича.','Эмбиент':'Ты умеешь звучать тишиной.'};
+const PRED=['В следующем году первым выйдет тот трек, который ты давно «дорабатываешь».','Тебя ждёт неожиданный фит. Держи телефон рядом.','Один из твоих старых треков вдруг станет любимым у слушателей.','Ты наконец допишешь альбом. Или хотя бы EP. Или сингл. Но точно что-то выпустишь.','Новая цель в «Статистике» станет реальностью быстрее, чем ты думаешь.','Появится новый жанр, который ты попробуешь «просто ради интереса».','Ты поставишь кому-то «10» и сделаешь его день.','Лучшая идея придёт в самый неудобный момент. Записывай голосовые.','Обложка следующего релиза будет самой смелой.','Друзья начнут узнавать твои треки по первому звуку.','Ты выпустишь больше, чем в этом году, и никто не удивится.','Главное событие года случится на ровном месте. Будь готов.'];
+const TIPS2=['Записывай идеи сразу: голосовые заметки спасают хиты.','Показывай черновики друзьям до релиза, а не после.','Делай обложку так же тщательно, как трек: её видят первой.','Выпускай по расписанию: слушатели любят предсказуемость.','Проси слушателей сказать, какой трек их зацепил, и делай больше такого.','Не удаляй старые демо: из них часто растут новые треки.','Раз в месяц слушай свой каталог целиком и записывай, что хочется улучшить.','Ставь цели в цифрах: их проще проверять.','Пробуй новый жанр хотя бы в одном треке в год.','Отдыхай между релизами: свежие уши слышат больше.','Делись процессом: слушатели любят видеть, как рождается трек.','Записывай в статистику цифры каждый месяц: тренд важнее отдельных чисел.'];
+const yr=r=>new Date(r.d||Date.now()).getFullYear();
+const vy=v=>+String(v.d).slice(-4);
+let jk=0;
+const rankOf=(rc,trs,av)=>rc===0?'Автор в тени':av!==null&&av>=9.5?'Король жанра':av!==null&&av>=9?'Легенда района':av!==null&&av>=8?'Любимец публики':rc>=10?'Конвейер хитов':rc>=7?'Продюсер самого себя':rc>=5?'Трудоголик студии':rc>=3?'Серийный релизер':trs>=12?'Альбомный затворник':trs>=8?'Многоплановый автор':av!==null&&av>=7?'Народный артист':rc>=2?'Набирающий обороты':'Восходящая звезда';
+function setGenre(id,v){S.releases.find(r=>r.id===id).genre=v.trim();save()}
+function setYear(d){wy+=d;fx=true;render()}
+const TIERS=['','Бронза','Серебро','Золото','Платина'],TCOL=['#5b6b8c','#d08a4a','#c8d2e6','#f2c94c','#9fd4ff'];
+const PLM={'релиз':{en:['release','releases'],uk:['реліз','релізи','релізів']},'трек':{en:['track','tracks'],uk:['трек','треки','треків']},'оценка':{en:['rating','ratings'],uk:['оцінка','оцінки','оцінок']},'оценку':{en:['rating','ratings'],uk:['оцінку','оцінки','оцінок']},'запись':{en:['entry','entries'],uk:['запис','записи','записів']},'день':{en:['day','days'],uk:['день','дні','днів']},'дня':{en:['day','days'],uk:['день','дні','днів']},'прогулку':{en:['walk','walks'],uk:['прогулянку','прогулянки','прогулянок']},'слушателя':{en:['listener','listeners'],uk:['слухач','слухачі','слухачів']}};
+const pl=(n,a,b,c)=>{const f=LANG!=='ru'&&PLM[a]&&PLM[a][LANG];if(f){if(LANG==='en')return n===1?f[0]:f[1];const x=Math.abs(n)%100,y=x%10;return x>10&&x<20?f[2]:y>1&&y<5?f[1]:y===1?f[0]:f[2]}n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m>1&&m<5?b:m===1?a:c};
+function achs(){
+  const R=S.releases,T=R.reduce((a,r)=>a+r.tracks.length,0),rt=[];R.forEach(r=>r.tracks.forEach(t=>Object.values(t.ratings||{}).forEach(v=>rt.push(v))));
+  const best=Math.max(0,...R.map(r=>relAvg(r)||0)),gset=new Set(R.map(r=>r.genre).filter(Boolean)).size;
+  const goals=S.metrics.filter(m=>m.goal>0&&m.vals.length&&m.vals[m.vals.length-1].v>=m.goal).length,ent=S.metrics.reduce((a,m)=>a+m.vals.length,0);
+  const TR=R.flatMap(r=>r.tracks),ta=TR.map(t=>trAvg(t)).filter(x=>x!==null),bt=Math.max(0,...ta),mv=Math.max(0,...TR.map(t=>Object.keys(t.ratings||{}).length)),mo=new Set(R.map(r=>{const q=new Date(r.d||Date.now());return q.getFullYear()+'-'+q.getMonth()})).size;
+  const L=[['🎤','Релизер','Выпущено релизов',R.length,[1,3,7,15]],['🎼','Каталог','Треков в каталоге',T,[3,10,25,60]],['📚','Альбомщик','Выпущено альбомов',R.filter(r=>r.type==='Альбом').length,[1,2,4,8]],['👂','Слух народа','Получено оценок',rt.length,[5,25,100,300]],['⭐','Десяточник','Оценок «10»',rt.filter(v=>v===10).length,[1,5,15,40]],['🔥','Любимец публики','Лучший рейтинг релиза',+best.toFixed(1),[6,7.5,8.5,9.5]],['🤝','Команда','Слушателей в команде',S.raters.length,[2,3,5,10]],['🎯','Целеустремлённый','Достигнуто целей',goals,[1,2,4,8]],['📈','Дисциплина','Записей в статистике',ent,[3,10,30,100]],['🌍','Универсал','Разных жанров',gset,[2,3,5,8]],['🏆','Хит','Лучший трек (рейтинг)',+bt.toFixed(1),[7,8,9,10]],['🗓','Стабильность','Месяцев с релизами',mo,[1,3,6,12]],['💬','Публика в сборе','Оценок у одного трека',mv,[2,3,5,8]],['🧩','Много цифр','Отслеживаемых показателей',S.metrics.length,[1,2,4,8]],['🎚','Перфекционист','Треков с рейтингом 8+',ta.filter(x=>x>=8).length,[1,3,8,20]],['🖼','Оформитель','Релизов с обложкой',R.filter(r=>r.cover).length,[1,3,7,15]],['🎧','Звучит!','Треков с аудио',TR.filter(t=>t.audio).length,[1,5,15,40]],['🧭','Путь','Оценка пути (из 100)',score()||0,[25,50,75,90]],['⚡','Стрик','Рекорд дней подряд',bestStreak(),[3,7,30,100]]];
+  return L.map(([i,n,d,v,th])=>{let lv=0;th.forEach((x,k)=>{if(v>=x)lv=k+1});return{i,n,d,v,lv,next:lv<4?th[lv]:null}})
 }
-
+const achCard=a=>`<div class="aw${a.lv?'':' lock'}"><div class="ai">${a.i}</div><span class="tier" style="background:${TCOL[a.lv]}">${a.lv?TIERS[a.lv]+' · ур. '+a.lv:'не открыто'}</span><b>${a.n}</b><div class="mu">${a.d}: ${a.v}${a.next!==null?' / '+a.next:' · максимум'}</div><div class="bar"><i style="width:${a.next===null?100:Math.min(a.v/a.next*100,100)}%"></i></div></div>`;
+function wrData(){
+  const rels=S.releases.filter(r=>yr(r)===wy),trs=rels.reduce((a,r)=>a+r.tracks.length,0),rts=[],tops=[];
+  rels.forEach(r=>r.tracks.forEach(t=>{Object.values(t.ratings||{}).forEach(v=>rts.push(v));const a=trAvg(t);if(a!==null)tops.push({n:t.name,r:r.title,a,rid:r.id,tid:t.id,au:!!t.audio})}));
+  tops.sort((a,b)=>b.a-a.a);
+  const gc={};rels.forEach(r=>{if(r.genre)gc[r.genre]=(gc[r.genre]||0)+r.tracks.length});
+  const gs=Object.entries(gc).sort((a,b)=>b[1]-a[1]),br=rels.map(r=>({r,a:relAvg(r)})).filter(x=>x.a!==null).sort((a,b)=>b.a-a.a)[0];
+  const av=avg(rts),mets=S.metrics.map(m=>({m,v:m.vals.filter(x=>vy(x)===wy)})).filter(x=>x.v.length);
+  const tl=rels.slice().sort((a,b)=>(a.d||0)-(b.d||0)).map(r=>({l:new Date(r.d||Date.now()).toLocaleDateString(LOCL[LANG],{day:'numeric',month:'short'}),t:`Выпустил «${esc(r.title)}»: ${esc(r.type.toLowerCase())}${r.genre?', '+esc(r.genre):''}`}));
+  mets.forEach(x=>tl.push({l:'Цифры',t:`Вёл «${esc(x.m.name)}»: ${x.v.length} ${pl(x.v.length,'запись','записи','записей')}`}));
+  if(rts.length)tl.push({l:'Оценки',t:`Собрал ${rts.length} ${pl(rts.length,'оценку','оценки','оценок')}`});
+  const tips=[];
+  if(!rels.length)tips.push('Релизов в этом году нет. Выпусти хотя бы сингл: ритм важнее идеала.');else if(rels.length<4)tips.push('Выпускай чаще: один релиз раз в 1–2 месяца держит слушателей рядом.');
+  if(av!==null&&av<7)tips.push('Оценки ниже 7. Спроси друзей, что не зашло, и усиль это.');
+  if(gs.length>3)tips.push('Жанров много. Попробуй выбрать один фирменный звук.');
+  if(!mets.length)tips.push('Цифры не записывались, а без них путь не виден. Добавь замеры в «Статистике».');
+  tips.push('Поставь цель на следующий год и запиши её в «Статистику».');
+  return{rels,trs,rts,tops,gs,br,av,mets,tl,tips,rank:rankOf(rels.length,trs,av),tg:gs.length?gs[0][0]:null,topA:tops.find(x=>x.au)}
+}
+function wrView(){
+  const d=wrData(),A=achs(),un=A.reduce((s,a)=>s+a.lv,0);
+  return `<div class="head"><div><span class="pill">Итоги года</span><div class="yr">${wy}</div></div><div class="row" style="margin:0"><button class="g" onclick="setYear(-1)">← ${wy-1}</button><button class="g" onclick="setYear(1)">${wy+1} →</button></div></div>
+  <div class="card hero2"><div class="mu">Твой ${wy} в историях</div><h2 class="rankt">${esc(d.rank)}</h2><p class="mu" style="margin-bottom:22px">${d.rels.length} ${pl(d.rels.length,'релиз','релиза','релизов')} · ${d.trs} ${pl(d.trs,'трек','трека','треков')} · ${d.rts.length} ${pl(d.rts.length,'оценка','оценки','оценок')}</p><button class="b" onclick="openStory()">▶ Смотреть итоги</button></div>
+  ${stCard()}<div class="card"><h3>Достижения и уровни</h3><p class="mu" style="margin:0 0 14px">Открыто уровней: ${un} из ${A.length*4}. Достижения открываются сами, пока ты делаешь музыку.</p><div class="awg">${A.map(achCard).join('')}</div></div>`;
+}
+function slidesBase(d){
+  const a=esc(S.artist),L=[],row=(l,t,i)=>`<div class="srow" style="animation-delay:${.35+i*.25}s"><b>${l}</b><span>${t}</span></div>`;
+  L.push({t:'t0',h:`<div class="sk">SoundPath · Итоги</div><div class="sh">${wy}</div><div class="sm">Каким был твой год, ${a}?</div><p class="sp2">Нажимай справа, чтобы листать, слева — назад. Удерживай, чтобы поставить на паузу.</p>`});
+  L.push({t:'t1',h:`<div class="sk">Релизы</div><div class="sm">${d.rels.length?'В этом году ты выпустил':'В этом году релизов не было'}</div><div class="sh"><span class="cnt" data-v="${d.rels.length}">0</span></div><div class="sm">${d.rels.length?pl(d.rels.length,'релиз','релиза','релизов')+' и '+d.trs+' '+pl(d.trs,'трек','трека','треков'):'Но всё впереди'}</div>`});
+  if(d.tl.length)L.push({t:'t3',dur:9,h:`<div class="sk">Что ты делал</div><div class="sm">Твой год в событиях</div>${d.tl.slice(0,6).map((x,i)=>row(x.l,x.t,i)).join('')}`});
+  if(d.tg){const mx=d.gs[0][1];L.push({t:'t4',h:`<div class="sk">Жанр года</div><div class="sh2">${esc(d.tg)}</div><p class="sp2">${QUIP[d.tg]||'Это был твой звук в этом году.'}</p>${d.gs.slice(0,3).map(([g,n],i)=>`<div class="srow2" style="animation-delay:${.4+i*.2}s"><span>${esc(g)}</span><div class="sb"><i style="width:${n/mx*100}%"></i></div></div>`).join('')}`})}
+  if(d.tops.length){const t=d.tops[0];L.push({t:'t0',h:`<div class="sk">Трек года</div><div class="disc"></div><div class="sh2">${esc(t.n)}</div><div class="sm">★ ${t.a.toFixed(1)}</div><p class="sp2">Больше всех понравился слушателям · ${esc(t.r)}</p>`})}
+  if(d.rts.length)L.push({t:'t1',h:`<div class="sk">Слушатели</div><div class="sm">Тебе поставили</div><div class="sh"><span class="cnt" data-v="${d.rts.length}">0</span></div><div class="sm">${pl(d.rts.length,'оценку','оценки','оценок')}, в среднем ${d.av.toFixed(1)}</div><div class="sh2 vb">${vibe(d.av)}</div>`});
+  if(d.br)L.push({t:'t2',h:`<div class="sk">Лучший релиз</div><div class="sh2">${esc(d.br.r.title)}</div><div class="sm">★ ${d.br.a.toFixed(1)}</div><p class="sp2">${esc(d.br.r.type)}${d.br.r.genre?' · '+esc(d.br.r.genre):''}</p>`});
+  if(d.mets.length)L.push({t:'t3',h:`<div class="sk">Цифры</div><div class="sm">Как росли твои показатели</div>${d.mets.slice(0,3).map((x,i)=>{const f=x.v[0].v,l=x.v[x.v.length-1].v,df=l-f;return row('«'+esc(x.m.name)+'»',f+' → '+l+(x.v.length>1?' ('+(df>=0?'+':'')+df+')':''),i)}).join('')}`});
+  L.push({t:'t2',h:`<div class="sk">Звание года</div><div class="crown">👑</div><div class="sm">Тебе присваивается звание</div><div class="sh2">${esc(d.rank)}</div>`});
+  const top=achs().filter(x=>x.lv).sort((x,y)=>y.lv-x.lv).slice(0,3);
+  L.push({t:'t0',dur:8,h:`<div class="sk">Достижения</div><div class="sm">${top.length?'Твои лучшие уровни':'Достижения ещё впереди'}</div>${top.length?top.map((x,i)=>row(x.i+' '+x.n,TIERS[x.lv]+', уровень '+x.lv,i)).join(''):'<p class="sp2">Выпусти релиз и собери оценки, и первое достижение откроется.</p>'}`});
+  L.push({t:'t4',h:`<div class="sk">Совет на следующий год</div>${d.tips.slice(0,3).map(x=>`<div class="sm" style="font-size:clamp(20px,5.5vw,28px)">${x}</div>`).join('')}`});
+  L.push({t:'t3',h:`<div class="sk">Шутка года</div><div class="sm">${JOKES[(wy+d.rels.length+d.trs)%JOKES.length]}</div>`});
+  L.push({t:'t1',dur:9999,h:`<div class="sk">Это всё</div><div class="sh2">Спасибо за год, ${a}</div><p class="sp2">Ставь новые цели, и в следующем году итоги будут ещё лучше.</p><div class="row"><button class="b" onclick="storyGo(0)">Смотреть заново</button><button class="g" style="color:#fff;border-color:#fff8" onclick="closeStory()">Закрыть</button></div>`});
+  return L
+}
+function titlesSlide(d){const rc=d.rels.length,av=d.av,g=d.gs.length;
+  const a=rc>=10?'Конвейер хитов':rc>=5?'Трудоголик студии':rc>=3?'Серийный релизер':rc>=1?'Восходящая звезда':'Автор в тени',b=av===null?'Загадка для слушателей':av>=9?'Легенда района':av>=8?'Любимец публики':av>=7?'Народный артист':av>=5?'Свой среди своих':'Автор с потенциалом',c=g===0?'Без ярлыков':g===1?'Верный жанру':g===2?'Двойной агент':'Хамелеон';
+  return{t:'t4',h:`<div class="sk">Твои звания</div><div class="sm">Сразу три</div>${[['Темп',a],['Публика',b],['Стиль',c]].map((x,i)=>`<div class="srow" style="animation-delay:${.35+i*.25}s"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}`}}
+function extraSlides(d){
+  const X=[],rels=d.rels,row=(l,t,i)=>`<div class="srow" style="animation-delay:${.35+i*.25}s"><b>${l}</b><span>${t}</span></div>`;
+  const sp=t=>{const v=Object.values(t.ratings||{});return v.length>1?{n:v.length,lo:Math.min(...v),hi:Math.max(...v)}:null};
+  if(d.tops.length>1)X.push({t:'t3',h:`<div class="sk">Хит-парад</div><div class="sm">Твои лучшие треки</div>${d.tops.slice(0,3).map((x,i)=>row('№'+(i+1),esc(x.n)+' · ★ '+x.a.toFixed(1),i)).join('')}`});
+  const all=[];rels.forEach(r=>r.tracks.forEach(t=>{const s=sp(t);if(s)all.push({t,s})}));
+  const dis=all.filter(x=>x.s.hi-x.s.lo>=3).sort((x,y)=>(y.s.hi-y.s.lo)-(x.s.hi-x.s.lo))[0];
+  if(dis)X.push({t:'t1',h:`<div class="sk">Спорный трек</div><div class="sm">Мнения разделились</div><div class="sh2">${esc(dis.t.name)}</div><p class="sp2">Оценки от ${dis.s.lo} до ${dis.s.hi}. Этот трек точно никого не оставил равнодушным.</p>`});
+  const uni=all.find(x=>x.s.hi===x.s.lo);
+  if(uni)X.push({t:'t2',h:`<div class="sk">Единодушие</div><div class="sm">Все сошлись во мнении</div><div class="sh2">${esc(uni.t.name)}</div><p class="sp2">Оценка ${uni.s.hi} от всех ${uni.s.n} ${pl(uni.s.n,'слушателя','слушателей','слушателей')}. Редкий случай.</p>`});
+  const rs={};rels.forEach(r=>r.tracks.forEach(t=>Object.entries(t.ratings||{}).forEach(([w,v])=>{(rs[w]=rs[w]||[]).push(v)})));
+  const ra=Object.entries(rs).map(([w,v])=>({w,n:v.length,a:avg(v)}));
+  if(ra.length>1){const g=ra.slice().sort((x,y)=>y.a-x.a)[0],s=ra.slice().sort((x,y)=>x.a-y.a)[0];if(g.w!==s.w&&g.a!==s.a)X.push({t:'t4',h:`<div class="sk">Слушатели</div><div class="sm">Самый щедрый слушатель</div><div class="sh2">${esc(g.w)}</div><p class="sp2">В среднем ставит ${g.a.toFixed(1)}. А самый строгий — ${esc(s.w)} (${s.a.toFixed(1)}).</p>`})}
+  if(ra.length){const m=ra.slice().sort((x,y)=>y.n-x.n)[0];X.push({t:'t0',h:`<div class="sk">Самый верный</div><div class="sm">Больше всех оценок поставил(а)</div><div class="sh2">${esc(m.w)}</div><p class="sp2">${m.n} ${pl(m.n,'оценка','оценки','оценок')} за год. Таких слушателей надо беречь.</p>`})}
+  const mc={};rels.forEach(r=>{const m=new Date(r.d||Date.now()).getMonth();mc[m]=(mc[m]||0)+1});const mm=Object.entries(mc).sort((x,y)=>y[1]-x[1])[0];
+  if(mm){const nm=new Date(2000,+mm[0],1).toLocaleString(LOCL[LANG],{month:'long'});X.push({t:'t3',h:`<div class="sk">Календарь</div><div class="sm">Самый плодотворный месяц</div><div class="sh2">${nm[0].toUpperCase()+nm.slice(1)}</div><p class="sp2">${mm[1]} ${pl(mm[1],'релиз','релиза','релизов')} за месяц. Ты был в ударе.</p>`})}
+  const pv=S.releases.filter(r=>yr(r)===wy-1);
+  if(pv.length&&rels.length){const df=rels.length-pv.length;X.push({t:'t1',h:`<div class="sk">Год к году</div><div class="sm">В ${wy-1} было ${pv.length} ${pl(pv.length,'релиз','релиза','релизов')}, а в ${wy} стало</div><div class="sh"><span class="cnt" data-v="${rels.length}">0</span></div><p class="sp2">${df>0?'Ты выпускаешь больше. Так держать!':df<0?'Чуть спокойнее, чем в прошлом году. Это тоже темп.':'Ровно столько же. Стабильность — тоже сила.'}</p>`})}
+  const ty={};rels.forEach(r=>ty[r.type]=(ty[r.type]||0)+1);const tt=Object.entries(ty).sort((x,y)=>y[1]-x[1])[0];
+  if(tt&&rels.length>1){const nm={'Сингл':'Синглист','EP':'Мастер EP','Альбом':'Альбомный архитектор'}[tt[0]]||tt[0];X.push({t:'t2',h:`<div class="sk">Формат</div><div class="sm">Твой любимый формат</div><div class="sh2">${nm}</div><p class="sp2">Выпущено: ${Object.entries(ty).map(([k,v])=>k+' — '+v).join(', ')}.</p>`})}
+  const ARC=[[rels.length>=5&&d.av>=8,'Хит-машина','Выпускаешь много и почти всегда попадаешь.'],[rels.length>=5,'Конвейер','Релиз за релизом. Остановиться не получается, да и не надо.'],[d.trs>=8&&rels.length<=2,'Затворник-перфекционист','Мало релизов, но каждый — целый мир.'],[d.gs.length>=3,'Хамелеон','Сегодня рок, завтра электроника. Скучно с тобой не бывает.'],[d.av!==null&&d.av>=8,'Качество важнее количества','Каждый трек отшлифован, как камень.'],[rels.length>=2,'Ровный ритм','Не спешишь, но и не стоишь на месте.'],[true,'Новая звезда','Всё только начинается. Просто продолжай.']];
+  if(rels.length){const ar=ARC.find(x=>x[0]);X.push({t:'t0',h:`<div class="sk">Твой тип артиста</div><div class="sh2">${ar[1]}</div><p class="sp2">${ar[2]}</p>`})}
+  if(d.trs){const mn=Math.round(d.trs*3.2),w=Math.max(1,Math.round(mn/10));X.push({t:'t4',h:`<div class="sk">Цифра года</div><div class="sm">Ты создал примерно</div><div class="sh"><span class="cnt" data-v="${mn}">0</span></div><p class="sp2">минут музыки. Этого хватит на ${w} ${pl(w,'прогулку','прогулки','прогулок')} до магазина в наушниках.</p>`})}
+  const gr=d.mets.filter(x=>x.v.length>1&&x.v[0].v>0).map(x=>({n:x.m.name,p:(x.v[x.v.length-1].v/x.v[0].v-1)*100})).sort((x,y)=>y.p-x.p)[0];
+  if(gr&&gr.p>0)X.push({t:'t1',h:`<div class="sk">Рост года</div><div class="sm">Быстрее всего рос показатель «${esc(gr.n)}»</div><div class="sh">+<span class="cnt" data-v="${Math.round(gr.p)}">0</span>%</div>`});
+  const gl=S.metrics.filter(m=>m.goal>0);
+  if(gl.length){const ok=gl.filter(m=>m.vals.length&&m.vals[m.vals.length-1].v>=m.goal).length;X.push({t:'t3',h:`<div class="sk">Цели</div><div class="sm">Выполнено целей</div><div class="sh"><span class="cnt" data-v="${ok}">0</span><span style="opacity:.5"> / ${gl.length}</span></div><p class="sp2">${ok===gl.length?'Все цели взяты!':ok?'Есть чем гордиться, остальное — в следующем году.':'Пока ни одной, зато теперь ты знаешь, куда расти.'}</p>`})}
+  const mood=d.av===null?'демо, из которого ещё вырастет хит':d.av>=8?'мощный припев и овации в конце':d.av>=6?'ровный бит с отличной кодой':'честное демо с большим потенциалом';
+  if(rels.length)X.push({t:'t2',h:`<div class="sk">Если бы твой год был песней</div><div class="sm">${d.tg?esc(d.tg)+': ':'Это был бы '}${mood}</div>`});
+  return X
+}
+function slidesFor(d){
+  const sd=wy*31+d.rels.length*7+d.trs*3+d.rts.length;
+  d.tips=d.tips.slice(0,2);let i=0;while(d.tips.length<3)d.tips.push(TIPS2[(sd+(i++)*5)%TIPS2.length]);
+  const B=slidesBase(d),mid=B.slice(1,-1),head=mid.slice(0,-4),tail=mid.slice(-4),ex=extraSlides(d);
+  const pj=k=>({t:['t2','t4'][k],h:`<div class="sk">Шутка года ${k+2}</div><div class="sm">${JOKES[(sd+k*11+5)%JOKES.length]}</div>`});
+  const pr={t:'t3',h:`<div class="sk">Прогноз на ${wy+1}</div><div class="sm">${PRED[sd%PRED.length]}</div>`};
+  return[B[0],...head,...ex,tail[0],titlesSlide(d),...tail.slice(1),pj(0),pj(1),pr,B[B.length-1]]
+}
+let justGot=false;
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayK=()=>dk(new Date());
+const dAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return dk(d)};
+function streakNow(){const s=new Set(S.daily.days);let i=s.has(todayK())?0:1,n=0;while(s.has(dAgo(i))){n++;i++}return n}
+function bestStreak(){const a=[...new Set(S.daily.days)].sort();let b=0,c=0,pv=null;a.forEach(k=>{const d=new Date(k+'T00:00:00');if(pv&&Math.round((d-pv)/864e5)===1)c++;else c=1;pv=d;b=Math.max(b,c)});return b}
+const HC={'Идея':'💡','Звук':'🎚','Слушатели':'👂','Привычка':'⏱','Продвижение':'📣','Вдохновение':'✨','Данные':'📊','Твой каталог':'💿'};
+const HINTS=[['Идея','Запиши мелодию голосом сразу, как она пришла. Через час ты её не вспомнишь.'],['Идея','Возьми старый черновик и сделай из него ремикс самому себе.'],['Идея','Напиши припев раньше куплета: так проще понять настроение трека.'],['Идея','Сделай трек всего из пяти звуков. Ограничения рождают стиль.'],['Звук','Послушай микс на телефоне и в дешёвых наушниках: так слушает большинство.'],['Звук','Оставь в треке паузу. Тишина тоже звучит.'],['Звук','Сравни свой трек с любимым референсом на одной громкости.'],['Звук','Дай ушам отдохнуть: микс после перерыва звучит честнее.'],['Слушатели','Спроси друга одним словом: какой трек запомнился? Это твой главный сингл.'],['Слушатели','Дай послушать тому, кто не любит твой жанр: так видны сильные места.'],['Слушатели','Не объясняй трек, пока человек его слушает. Просто наблюдай.'],['Слушатели','Проси оценку сразу после прослушивания, пока впечатление свежее.'],['Привычка','Десять минут музыки каждый день лучше, чем пять часов раз в месяц.'],['Привычка','Заканчивай работу на середине идеи: завтра будет легче начать.'],['Привычка','Веди список «сделать лучше» после каждого релиза.'],['Привычка','Выпускай по расписанию, даже небольшое: ритм важнее идеала.'],['Продвижение','Покажи кусочек трека за неделю до релиза: интрига работает.'],['Продвижение','Расскажи историю создания трека: люди любят истории больше рекламы.'],['Продвижение','Сделай одну яркую обложку: её узнают раньше, чем услышат тебя.'],['Продвижение','Поделись треком с тремя людьми сегодня. Для начала больше не нужно.'],['Вдохновение','Послушай что-то совсем непохожее на себя и возьми один приём.'],['Вдохновение','Прогулка без наушников возвращает слух к мелодиям города.'],['Вдохновение','Перечитай свои старые идеи. В них часто спрятан будущий хит.'],['Вдохновение','Даже самый большой артист когда-то выпустил свой первый сингл.'],['Данные','Записывай цифры раз в неделю: тренд важнее отдельных чисел.'],['Данные','Смотри на трек, который оценили выше всего. Это твоя сильная сторона.'],['Данные','Ставь цель так, чтобы её можно было проверить числом.']];
+function dynHints(){const o=[],R=S.releases,n=streakNow(),tr=[];R.forEach(r=>r.tracks.forEach(t=>tr.push({r,t,a:trAvg(t)})));
+  const rated=tr.filter(x=>x.a!==null).sort((x,y)=>y.a-x.a);
+  if(rated.length)o.push(['Твой каталог',`Слушатели больше всего любят «${rated[0].t.name}» (★ ${rated[0].a.toFixed(1)}). Подумай, что в нём особенного, и повтори это в следующем треке.`]);
+  const low=rated.filter(x=>x.a<6).pop();if(low)o.push(['Слушатели',`«${low.t.name}» пока набирает ★ ${low.a.toFixed(1)}. Спроси друзей, что в нём не зашло.`]);
+  const nr=tr.find(x=>x.a===null);if(nr)o.push(['Слушатели',`У «${nr.t.name}» ещё нет оценок. Отправь его другу прямо сегодня.`]);
+  const na=tr.find(x=>!x.t.audio);if(na)o.push(['Твой каталог',`У «${na.t.name}» нет аудио. Загрузи файл, и трек сможет играть в твоих итогах.`]);
+  const nc=R.find(r=>!r.cover);if(nc)o.push(['Продвижение',`У релиза «${nc.title}» нет обложки. Она встречает слушателя первой.`]);
+  if(R.length){const last=Math.max(...R.map(r=>r.d||0)),dd=Math.floor((Date.now()-last)/864e5);if(dd>=30)o.push(['Привычка',`Последний релиз был ${dd} ${pl(dd,'день','дня','дней')} назад. Самое время показать что-то новое.`])}
+  const gc={};R.forEach(r=>{if(r.genre)gc[r.genre]=(gc[r.genre]||0)+1});const g=Object.entries(gc).sort((a,b)=>b[1]-a[1])[0];if(g)o.push(['Идея',`Ты чаще всего пишешь в жанре «${g[0]}». Добавь в следующий трек один приём из другого жанра.`]);
+  const m=S.metrics.filter(m=>m.goal>0&&m.vals.length).map(m=>({m,p:m.vals[m.vals.length-1].v/m.goal})).filter(x=>x.p<1).sort((a,b)=>b.p-a.p)[0];if(m)o.push(['Данные',`«${m.m.name}» уже на ${Math.round(m.p*100)}% цели. Осталось ${Math.max(0,m.m.goal-m.m.vals[m.m.vals.length-1].v)}.`]);
+  if(n>=2)o.push(['Привычка',`Ты уже ${n} ${pl(n,'день','дня','дней')} подряд. Не ломай цепочку!`]);
+  return o}
+const hhash=s=>{let h=0;for(const c of s)h=(h*33+c.charCodeAt(0))>>>0;return h};
+function pickHint(k){const used=new Set(S.daily.coll.map(x=>x.t)),sd=hhash(k+S.artist),dy=dynHints().filter(x=>!used.has(x[1])),st=HINTS.filter(x=>!used.has(x[1]));
+  const pool=(dy.length&&sd%2===0)?dy:(st.length?st:(dy.length?dy:HINTS));return pool[sd%pool.length]}
+const MS=[3,7,14,30,60,100,365];
+function collect(){const k=todayK();if(S.daily.days.includes(k))return false;const hn=pickHint(k);S.daily.days.push(k);S.daily.coll.unshift({d:k,c:hn[0],t:hn[1]});save();const n=streakNow();if(MS.includes(n))setTimeout(()=>toast('Стрик '+n+' '+pl(n,'день','дня','дней')+'!'),900);return true}
+function bang(){for(let i=0;i<34;i++){const s=document.createElement('i');s.className='sp';const a=Math.random()*6.28,d=120+Math.random()*280;s.style.cssText=`--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;left:50%;top:42%;background:hsl(${190+Math.random()*40} 90% ${62+Math.random()*28}%);box-shadow:0 0 12px hsl(205 100% 70%)`;document.body.appendChild(s);setTimeout(()=>s.remove(),1200)}}
+function openCap(){if(collect()){justGot=true;fx=true;render();setTimeout(bang,500)}}
+function collectGo(){tab='dy';openCap()}
+const marq=()=>{const t=esc(S.artist).toUpperCase()+' ✦ SOUNDPATH ✦ '+wy+' ✦ ';return `<div class="marq"><span>${t.repeat(4)}</span></div>`};
+function dailyMini(){const n=streakNow(),got=S.daily.days.includes(todayK()),dots=Array.from({length:7},(_,i)=>`<i class="${S.daily.days.includes(dAgo(6-i))?'on':''}"></i>`).join('');
+  return `<div class="card daily"><div class="flame sm">🔥</div><div class="nm"><div class="mu">Стрик подсказок</div><div class="dn"><span class="cnt" data-v="${n}">${n}</span> ${pl(n,'день','дня','дней')} подряд</div><div class="dots">${dots}</div></div><button class="b" onclick="${got?"go('dy')":'collectGo()'}">${got?'Моя коллекция':'Собрать подсказку'}</button></div>`}
+function dyView(){
+  const k=todayK(),got=S.daily.days.includes(k),n=streakNow(),best=bestStreak(),last=S.daily.coll[0],nx=MS.find(m=>m>n);
+  const cells=[];for(let i=34;i>=0;i--)cells.push(`<i class="${S.daily.days.includes(dAgo(i))?'on':''}${i===0?' td':''}" style="--i:${34-i}" title="${dAgo(i)}"></i>`);
+  return `<div class="head"><div><h1>Подсказки</h1><p class="mu">Собирай по одной в день и держи стрик</p></div></div>
+  <div class="card strk"><div class="flame">🔥</div><div class="sn"><span class="cnt" data-v="${n}">${n}</span></div><div class="mu">${pl(n,'день','дня','дней')} подряд · рекорд ${best}</div>${nx?`<div class="bar" style="margin-top:16px"><i style="width:${n/nx*100}%"></i></div><div class="mu" style="margin-top:8px">До отметки «${nx}» осталось ${nx-n} ${pl(nx-n,'день','дня','дней')}</div>`:''}</div>
+  ${got?`<div class="hint${justGot?' flip':''}"><span class="hc">${HC[last.c]||'✨'} ${esc(last.c)}</span><p>${esc(last.t)}</p><div class="mu">Подсказка дня собрана. Новая будет завтра, не пропусти.</div></div>`:`<div class="capsule" onclick="openCap()"><div class="orb2"></div><b>Подсказка дня ждёт</b><span class="mu">Нажми, чтобы открыть${n?'. Не прерви стрик из '+n+' '+pl(n,'дня','дней','дней'):''}</span></div>`}
+  <div class="card"><h3>Календарь</h3><div class="cal">${cells.join('')}</div></div>
+  <div class="card"><h3>Отметки стрика</h3><div class="msr">${MS.map(m=>`<div class="ms${best>=m?' got':''}"><b>${m}</b><span class="mu">${pl(m,'день','дня','дней')}</span></div>`).join('')}</div></div>
+  <div class="card"><h3>Коллекция подсказок · ${S.daily.coll.length}</h3>${S.daily.coll.length?`<div class="coll">${S.daily.coll.map((x,i)=>`<div class="ch" style="--i:${i}"><div class="mu">${HC[x.c]||'✨'} ${esc(x.c)} · ${x.d.split('-').reverse().join('.')}</div><p>${esc(x.t)}</p></div>`).join('')}</div>`:'<p class="mu">Пока пусто. Открой первую подсказку выше.</p>'}</div>`;
+}
+const LOCL={ru:'ru-RU',en:'en-US',uk:'uk-UA'};
+const TRD={},TRF=[];
+`Главная|Home|Головна
+Релизы|Releases|Релізи
+Статистика|Stats|Статистика
+Итоги|Recap|Підсумки
+Стрик|Streak|Стрік
+Профиль|Profile|Профіль
+артист|artist|артист
+Язык|Language|Мова
+~Привет,|Hi,|Привіт,
+~Добро пожаловать,|Welcome,|Ласкаво просимо,
+Вот как идёт твой путь|Here is how your journey is going|Ось як іде твій шлях
+SoundPath показывает, насколько успешен твой путь артиста. Начни с трёх шагов:|SoundPath shows how your artist journey is going. Start with three steps:|SoundPath показує, наскільки успішний твій шлях артиста. Почни з трьох кроків:
+Загрузи релиз|Upload a release|Завантаж реліз
+Добавь сингл, EP или альбом с обложкой и треками.|Add a single, EP or album with a cover and tracks.|Додай сингл, EP або альбом з обкладинкою і треками.
+Собери оценки|Collect ratings|Збери оцінки
+Друзья и слушатели ставят трекам оценки от 1 до 10.|Friends and listeners rate tracks from 1 to 10.|Друзі та слухачі ставлять трекам оцінки від 1 до 10.
+Следи за цифрами|Track your numbers|Стеж за цифрами
+Прослушивания, подписчики, доход — с целями.|Plays, followers, income, with goals.|Прослуховування, підписники, дохід, із цілями.
+Создать релиз|Create a release|Створити реліз
+К релизам|To releases|До релізів
+Добавить цифры|Add numbers|Додати цифри
+из 100|out of 100|зі 100
+Оценка пути|Journey score|Оцінка шляху
+Пока нет данных|No data yet|Поки немає даних
+Добавь релизы, оценки и свои цифры, и я оценю твой путь.|Add releases, ratings and your numbers, and I will rate your journey.|Додай релізи, оцінки та свої цифри, і я оціню твій шлях.
+🌱 Начало пути|🌱 The beginning|🌱 Початок шляху
+Ты только стартуешь, и это нормально. Главное — регулярность.|You are just starting, and that is fine. Consistency is key.|Ти тільки починаєш, і це нормально. Головне — регулярність.
+🚶 Набираешь ход|🚶 Gaining speed|🚶 Набираєш хід
+Первые результаты уже есть. Продолжай выпускать музыку.|First results are here. Keep releasing music.|Перші результати вже є. Продовжуй випускати музику.
+🚀 Уверенный рост|🚀 Steady growth|🚀 Упевнене зростання
+Цифры и оценки слушателей растут. Ты на верном пути.|Your numbers and ratings are growing. You are on the right path.|Цифри й оцінки слухачів ростуть. Ти на правильному шляху.
+🏆 Ты на пике|🏆 At your peak|🏆 Ти на піку
+Цели почти достигнуты, и треки нравятся людям. Пора ставить новые цели!|Goals nearly reached and people love your tracks. Time for new goals!|Цілі майже досягнуто, а треки подобаються людям. Час ставити нові цілі!
+Треки|Tracks|Треки
+Средний рейтинг|Average rating|Середній рейтинг
+Слушатели|Listeners|Слухачі
+Лучшие треки|Top tracks|Найкращі треки
+Пока нет оценок. Попроси друзей оценить твои треки.|No ratings yet. Ask friends to rate your tracks.|Поки немає оцінок. Попроси друзів оцінити твої треки.
+Цели|Goals|Цілі
+Добавь цели во вкладке «Статистика».|Add goals in the Stats tab.|Додай цілі у вкладці «Статистика».
+Советы|Tips|Поради
+Советы появятся, когда будет больше данных.|Tips will appear when there is more data.|Поради з'являться, коли буде більше даних.
+~Слабее всего: «|~Weakest: «|~Найслабше: «
+~», выполнено |~», done |~», виконано 
+~% цели. Сфокусируйся на нём.|~% of the goal. Focus on it.|~% цілі. Зосередься на ньому.
+~Любимый трек слушателей: «|~Listeners' favorite track: «|~Улюблений трек слухачів: «
+~», рейтинг |~», rating |~», рейтинг 
+~ из 10. Продвигай его.|~ out of 10. Promote it.|~ з 10. Просувай його.
+~: рост на |~: up by |~: зростання на 
+~: падение на |~: down by |~: падіння на 
+Загружай музыку и собирай оценки|Upload music and collect ratings|Завантажуй музику та збирай оцінки
+＋ Новый релиз|＋ New release|＋ Новий реліз
+Название релиза|Release title|Назва релізу
+Сингл|Single|Сингл
+Альбом|Album|Альбом
+Названия треков через запятую (необязательно)|Track names separated by commas (optional)|Назви треків через кому (необов'язково)
+Жанр (рэп, поп, рок…)|Genre (rap, pop, rock…)|Жанр (реп, поп, рок…)
+Дата релиза|Release date|Дата релізу
+Обложка|Cover|Обкладинка
+Аудиофайлы (можно несколько)|Audio files (several allowed)|Аудіофайли (можна кілька)
+Создать релиз|Create release|Створити реліз
+Пока нет релизов. Создай первый выше.|No releases yet. Create the first one above.|Поки немає релізів. Створи перший вище.
+~ тр. · | tr. · | тр. · 
++ жанр|+ genre|+ жанр
+~ оценок · открыть| ratings · open| оцінок · відкрити
+~ оценок · заменить файл| ratings · replace file| оцінок · замінити файл
+~ оценок · нет аудио| ratings · no audio| оцінок · немає аудіо
+Следи за цифрами и целями|Track your numbers and goals|Стеж за цифрами та цілями
+Новая цифра|New metric|Нова цифра
+Например: прослушивания|For example: plays|Наприклад: прослуховування
+Цель|Goal|Мета
+Добавить|Add|Додати
+Добавь цифры: прослушивания, подписчики, доход, концерты…|Add metrics: plays, followers, income, shows…|Додай цифри: прослуховування, підписники, дохід, концерти…
+Новое значение|New value|Нове значення
+Записать|Save|Записати
+~Цель: |~Goal: |~Мета: 
+График появится после двух записей|The chart appears after two entries|Графік з'явиться після двох записів
+Имя артиста и слушатели|Artist name and listeners|Ім'я артиста та слухачі
+Артист|Artist|Артист
+Сохранить|Save|Зберегти
+Слушатели, которые ставят оценки|Listeners who rate|Слухачі, які ставлять оцінки
+Убрать|Remove|Прибрати
+Имя нового слушателя|New listener name|Ім'я нового слухача
+Данные|Data|Дані
+Всё хранится на этом устройстве.|Everything is stored on this device.|Усе зберігається на цьому пристрої.
+Экспорт данных|Export data|Експорт даних
+Ничего не играет|Nothing playing|Нічого не грає
+Выбери трек в «Релизах»|Pick a track in Releases|Обери трек у «Релізах»
+СРЕДНЯЯ ОЦЕНКА|AVERAGE RATING|СЕРЕДНЯ ОЦІНКА
+нет оценок|no ratings|немає оцінок
+мимо|miss|мимо
+средне|so-so|так собі
+норм|decent|норм
+огонь|fire|вогонь
+хит!!!|hit!!!|хіт!!!
+~ оценили| rated| оцінили
+~ из | of | з 
+~Загрузить аудио|~Upload audio|~Завантажити аудіо
+← прошлый|← previous|← попередній
+следующий →|next →|наступний →
+Нажми на столбик, чтобы поставить оценку. Повторное нажатие снимает её.|Tap a bar to rate. Tap again to remove it.|Натисни на стовпчик, щоб поставити оцінку. Повторне натискання знімає її.
+Играть в итогах|Play in recap|Грати в підсумках
+~Старт: |~Start: |~Старт: 
+⏱ Поставить старт здесь|⏱ Set start here|⏱ Поставити старт тут
+~Старт в итогах: |~Recap start: |~Старт у підсумках: 
+Сначала включи этот трек и дойди до нужного места|First play this track and reach the right spot|Спершу увімкни цей трек і дійди до потрібного місця
+Итоги года|Year in review|Підсумки року
+~Твой |~Your |~Твій 
+~ в историях|~ in stories|~ в історіях
+▶ Смотреть итоги|▶ Watch recap|▶ Дивитись підсумки
+Музыка для итогов|Recap music|Музика для підсумків
+Отметь треки и укажи, с какой минуты они начнутся. Во время итогов они будут сменять друг друга. Старт можно поставить и в открытом треке кнопкой «Поставить старт здесь».|Tick tracks and set the minute they start from. During the recap they will replace each other. You can also set the start inside an open track with the «Set start here» button.|Познач треки й укажи, з якої хвилини вони почнуться. Під час підсумків вони змінюватимуть один одного. Старт можна поставити й у відкритому треку кнопкою «Поставити старт тут».
+Если ничего не отмечено, сыграет лучший трек года.|If nothing is ticked, the best track of the year plays.|Якщо нічого не позначено, зіграє найкращий трек року.
+Сначала загрузи аудио к трекам во вкладке «Релизы».|First upload audio to your tracks in the Releases tab.|Спершу завантаж аудіо до треків у вкладці «Релізи».
+Достижения и уровни|Achievements and levels|Досягнення та рівні
+~Открыто уровней: |~Levels unlocked: |~Відкрито рівнів: 
+Достижения открываются сами, пока ты делаешь музыку.|Achievements unlock by themselves while you make music.|Досягнення відкриваються самі, поки ти робиш музику.
+Релизер|Releaser|Релізер
+Каталог|Catalog|Каталог
+Альбомщик|Album maker|Альбомник
+Слух народа|Voice of the people|Слух народу
+Десяточник|Perfect ten|Десятковик
+Любимец публики|Crowd favorite|Улюбленець публіки
+Команда|Team|Команда
+Целеустремлённый|Determined|Цілеспрямований
+Дисциплина|Discipline|Дисципліна
+Универсал|All-rounder|Універсал
+Хит|Hit|Хіт
+Стабильность|Consistency|Стабільність
+Публика в сборе|Full house|Повна зала
+Много цифр|Many metrics|Багато цифр
+Перфекционист|Perfectionist|Перфекціоніст
+Оформитель|Designer|Оформлювач
+Звучит!|Sounds good!|Звучить!
+Путь|Journey|Шлях
+Выпущено релизов|Releases published|Випущено релізів
+Треков в каталоге|Tracks in catalog|Треків у каталозі
+Выпущено альбомов|Albums released|Випущено альбомів
+Получено оценок|Ratings received|Отримано оцінок
+Оценок «10»|«10» ratings|Оцінок «10»
+Лучший рейтинг релиза|Best release rating|Найкращий рейтинг релізу
+Слушателей в команде|Listeners on team|Слухачів у команді
+Достигнуто целей|Goals reached|Досягнуто цілей
+Записей в статистике|Stats entries|Записів у статистиці
+Разных жанров|Different genres|Різних жанрів
+Лучший трек (рейтинг)|Best track (rating)|Найкращий трек (рейтинг)
+Месяцев с релизами|Months with releases|Місяців із релізами
+Оценок у одного трека|Ratings on one track|Оцінок в одного треку
+Отслеживаемых показателей|Tracked metrics|Відстежуваних показників
+Треков с рейтингом 8+|Tracks rated 8+|Треків із рейтингом 8+
+Релизов с обложкой|Releases with a cover|Релізів з обкладинкою
+Треков с аудио|Tracks with audio|Треків з аудіо
+Оценка пути (из 100)|Journey score (of 100)|Оцінка шляху (зі 100)
+Рекорд дней подряд|Best streak (days)|Рекорд днів поспіль
+Бронза|Bronze|Бронза
+Серебро|Silver|Срібло
+Золото|Gold|Золото
+Платина|Platinum|Платина
+~ · ур. | · lvl | · рів. 
+не открыто|locked|не відкрито
+~ · максимум| · max| · максимум
+Автор в тени|Writer in the shadows|Автор у тіні
+Король жанра|King of the genre|Король жанру
+Легенда района|Local legend|Легенда району
+Конвейер хитов|Hit factory|Конвеєр хітів
+Продюсер самого себя|Self-made producer|Продюсер самого себе
+Трудоголик студии|Studio workaholic|Трудоголік студії
+Серийный релизер|Serial releaser|Серійний релізер
+Альбомный затворник|Album recluse|Альбомний відлюдник
+Многоплановый автор|Versatile writer|Різнобічний автор
+Народный артист|People's artist|Народний артист
+Набирающий обороты|Gaining momentum|Той, що набирає обертів
+Восходящая звезда|Rising star|Висхідна зірка
+Загадка для слушателей|A mystery to listeners|Загадка для слухачів
+Свой среди своих|One of us|Свій серед своїх
+Автор с потенциалом|Writer with potential|Автор із потенціалом
+Без ярлыков|No labels|Без ярликів
+Верный жанру|True to the genre|Вірний жанру
+Двойной агент|Double agent|Подвійний агент
+Хамелеон|Chameleon|Хамелеон
+SoundPath · Итоги|SoundPath · Recap|SoundPath · Підсумки
+~Каким был твой год,|~How was your year,|~Яким був твій рік,
+Нажимай справа, чтобы листать, слева — назад. Удерживай, чтобы поставить на паузу.|Tap right to go forward, left to go back. Hold to pause.|Натискай праворуч, щоб гортати, ліворуч — назад. Утримуй, щоб поставити на паузу.
+В этом году ты выпустил|This year you released|Цього року ти випустив
+В этом году релизов не было|No releases this year|Цього року релізів не було
+~ и | and | і 
+Но всё впереди|But the best is ahead|Але все попереду
+Что ты делал|What you did|Що ти робив
+Твой год в событиях|Your year in events|Твій рік у подіях
+Цифры|Numbers|Цифри
+Оценки|Ratings|Оцінки
+~Выпустил «|~Released «|~Випустив «
+~»: сингл|~»: single|~»: сингл
+~»: альбом|~»: album|~»: альбом
+~Вёл «|~Tracked «|~Вів «
+~Собрал |~Collected |~Зібрав 
+Жанр года|Genre of the year|Жанр року
+Это был твой звук в этом году.|This was your sound this year.|Це був твій звук цього року.
+Трек года|Track of the year|Трек року
+~Больше всех понравился слушателям · |~Listeners loved this one most · |~Найбільше сподобався слухачам · 
+Тебе поставили|You received|Тобі поставили
+~, в среднем |~, on average |~, у середньому 
+Лучший релиз|Best release|Найкращий реліз
+Как росли твои показатели|How your numbers grew|Як росли твої показники
+Звание года|Title of the year|Звання року
+Тебе присваивается звание|You are awarded the title|Тобі присвоюється звання
+Достижения|Achievements|Досягнення
+Твои лучшие уровни|Your best levels|Твої найкращі рівні
+Достижения ещё впереди|Achievements are still ahead|Досягнення ще попереду
+~, уровень |~, level |~, рівень 
+Выпусти релиз и собери оценки, и первое достижение откроется.|Release something and collect ratings, and your first achievement unlocks.|Випусти реліз і збери оцінки, і перше досягнення відкриється.
+Совет на следующий год|Tip for next year|Порада на наступний рік
+~Шутка года|~Joke of the year|~Жарт року
+Это всё|That is all|Це все
+~Спасибо за год,|~Thanks for the year,|~Дякую за рік,
+Ставь новые цели, и в следующем году итоги будут ещё лучше.|Set new goals and next year's recap will be even better.|Став нові цілі, і наступного року підсумки будуть ще кращими.
+Смотреть заново|Watch again|Дивитись знову
+Закрыть|Close|Закрити
+Хит-парад|Chart|Хіт-парад
+Твои лучшие треки|Your best tracks|Твої найкращі треки
+Спорный трек|Divisive track|Спірний трек
+Мнения разделились|Opinions were split|Думки розділилися
+~Оценки от |~Ratings from |~Оцінки від 
+~ до | to | до 
+~. Этот трек точно никого не оставил равнодушным.|~. This track left nobody indifferent.|~. Цей трек нікого не залишив байдужим.
+Единодушие|Unanimity|Одностайність
+Все сошлись во мнении|Everyone agreed|Усі дійшли згоди
+~Оценка |~Rating |~Оцінка 
+~ от всех | from all | від усіх 
+Самый щедрый слушатель|Most generous listener|Найщедріший слухач
+~В среднем ставит |~Averages |~У середньому ставить 
+~. А самый строгий — |~. The strictest is |~. А найсуворіший — 
+Самый верный|Most loyal|Найвідданіший
+Больше всех оценок поставил(а)|Gave the most ratings|Поставив(ла) найбільше оцінок
+~ за год. Таких слушателей надо беречь.|~ this year. Listeners like this are worth keeping.|~ за рік. Таких слухачів треба берегти.
+Календарь|Calendar|Календар
+Самый плодотворный месяц|Most productive month|Найплідніший місяць
+~ за месяц. Ты был в ударе.|~ in one month. You were on fire.|~ за місяць. Ти був у ударі.
+Год к году|Year over year|Рік до року
+Формат|Format|Формат
+Твой любимый формат|Your favorite format|Твій улюблений формат
+Синглист|Singles artist|Синглист
+Мастер EP|EP master|Майстер EP
+Альбомный архитектор|Album architect|Альбомний архітектор
+Твой тип артиста|Your artist type|Твій тип артиста
+Хит-машина|Hit machine|Хіт-машина
+Конвейер|Conveyor|Конвеєр
+Затворник-перфекционист|Perfectionist recluse|Відлюдник-перфекціоніст
+Ровный ритм|Steady rhythm|Рівний ритм
+Новая звезда|New star|Нова зірка
+Цифра года|Number of the year|Цифра року
+Ты создал примерно|You created about|Ти створив приблизно
+Рост года|Growth of the year|Зростання року
+Выполнено целей|Goals completed|Виконано цілей
+Если бы твой год был песней|If your year were a song|Якби твій рік був піснею
+Твои звания|Your titles|Твої звання
+Сразу три|Three at once|Одразу три
+Темп|Pace|Темп
+Публика|Audience|Публіка
+Стиль|Style|Стиль
+~Прогноз на |~Forecast for |~Прогноз на 
+Подсказки|Hints|Підказки
+Собирай по одной в день и держи стрик|Collect one a day and keep your streak|Збирай по одній на день і тримай стрік
+~ подряд| in a row| поспіль
+~ · рекорд | · best | · рекорд 
+Отметки стрика|Streak milestones|Відмітки стріку
+~Коллекция подсказок · |~Hint collection · |~Колекція підказок · 
+Пока пусто. Открой первую подсказку выше.|Nothing yet. Open your first hint above.|Поки порожньо. Відкрий першу підказку вище.
+Подсказка дня ждёт|Today's hint awaits|Підказка дня чекає
+~Нажми, чтобы открыть|~Tap to open|~Натисни, щоб відкрити
+~. Не прерви стрик из |~. Do not break your streak of |~. Не перерви стрік із 
+Подсказка дня собрана. Новая будет завтра, не пропусти.|Today's hint is collected. A new one comes tomorrow, do not miss it.|Підказку дня зібрано. Нова буде завтра, не пропусти.
+Идея|Idea|Ідея
+Звук|Sound|Звук
+Привычка|Habit|Звичка
+Продвижение|Promotion|Просування
+Вдохновение|Inspiration|Натхнення
+Твой каталог|Your catalog|Твій каталог
+Стрик подсказок|Hint streak|Стрік підказок
+Моя коллекция|My collection|Моя колекція
+Собрать подсказку|Collect a hint|Зібрати підказку`.split('\n').forEach(l=>{if(!l)return;const[r,e,u]=l.split('|');if(r[0]==='~')TRF.push([r.slice(1),e.replace(/^~/,''),(u||'').replace(/^~/,'')]);else TRD[r]=[e,u]});
+TRF.sort((a,b)=>b[0].length-a[0].length);
+function trStr(s){if(LANG==='ru')return s;const t=s.trim();if(!t)return s;const d=TRD[t];if(d)return s.replace(t,d[LANG==='en'?0:1]);let o=s;for(const[r,e,u]of TRF){if(o.includes(r))o=o.split(r).join(LANG==='en'?e:u)}return o}
+function trNode(n){if(LANG==='ru')return;if(n.nodeType===3){const v=trStr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}if(n.nodeType!==1||/^(SCRIPT|STYLE|CANVAS)$/.test(n.tagName))return;['placeholder','title'].forEach(a=>{if(n.hasAttribute(a)){const v=trStr(n.getAttribute(a)),o=n.getAttribute(a);if(v!==o)n.setAttribute(a,v)}});n.childNodes.forEach(trNode)}
+function setLang(l){S.lang=l;LANG=l;save();document.documentElement.lang=l;if(l==='ru'&&!$('pa').src){$('pt').textContent='Ничего не играет';$('ps').textContent='Выбери трек в «Релизах»'}render();if(op)renderModal();if($('st').classList.contains('on'))showS();trNode(document.body)}
+const ST={list:[],i:-1,on:false};let fd=null;
+const parseT=s=>{s=String(s).trim();if(s.includes(':')){const[m,x]=s.split(':');return Math.max(0,(+m||0)*60+(+x||0))}return Math.max(0,+s||0)};
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2400)}
+function fade(to,ms){clearInterval(fd);const s=(to-pa.volume)/(ms/40);fd=setInterval(()=>{const v=pa.volume+s;if((s>0&&v>=to)||(s<=0&&v<=to)){pa.volume=to;clearInterval(fd)}else pa.volume=Math.min(1,Math.max(0,v))},40)}
+async function stPlay(x){if(!x)return;const u=await url('a:'+x.tid);if(!u)return;fade(0,350);
+  setTimeout(()=>{cur=x.tid;curR=x.rid;pa.src=u;pa.volume=0;pa.addEventListener('loadedmetadata',()=>{try{pa.currentTime=Math.min(x.cue||0,Math.max(0,pa.duration-2))}catch(e){}},{once:true});pa.play().catch(()=>{});fade(1,1000);$('pt').textContent=x.name||''},380)}
+function stInit(d){const L=[];S.releases.forEach(r=>r.tracks.forEach(t=>{if(t.audio&&t.st)L.push({rid:r.id,tid:t.id,cue:t.cue||0,name:t.name})}));
+  if(!L.length&&d.topA){const t=S.releases.find(r=>r.id===d.topA.rid).tracks.find(t=>t.id===d.topA.tid);L.push({rid:d.topA.rid,tid:d.topA.tid,cue:t.cue||0,name:t.name})}
+  ST.list=L;ST.i=-1;ST.on=true}
+function stFor(i){const n=ST.list.length;if(!n)return-1;const per=Math.min(6,Math.ceil(SL.length/n));return Math.floor(i/per)%n}
+function stSync(){if(!ST.on)return;const w=stFor(si);if(w>=0&&w!==ST.i){ST.i=w;stPlay(ST.list[w])}}
+const trk=(rid,tid)=>S.releases.find(r=>r.id===rid).tracks.find(t=>t.id===tid);
+function togSt(rid,tid){const t=trk(rid,tid);t.st=!t.st;save();render()}
+function setCue(rid,tid,v){trk(rid,tid).cue=parseT(v);save();render()}
+function cueHere(rid,tid){if(cur===tid&&pa.src&&!isNaN(pa.currentTime)){const t=trk(rid,tid);t.cue=Math.floor(pa.currentTime);save();render();toast('Старт в итогах: '+fm(t.cue))}else toast('Сначала включи этот трек и дойди до нужного места')}
+function prevCue(rid,tid){const t=trk(rid,tid);ST.on=false;stPlay({rid,tid,cue:t.cue||0,name:t.name})}
+const stbox=(r,t)=>`<div class="stbox"><label class="chk"><input type="checkbox" ${t.st?'checked':''} onchange="togSt('${r.id}','${t.id}')">Играть в итогах</label><span class="mu">Старт: <b>${fm(t.cue||0)}</b></span><button class="g" onclick="cueHere('${r.id}','${t.id}')">⏱ Поставить старт здесь</button></div>`;
+function stCard(){const L=[];S.releases.forEach(r=>r.tracks.forEach(t=>{if(t.audio)L.push({r,t})}));
+  return `<div class="card"><h3>Музыка для итогов</h3><p class="mu" style="margin:0 0 12px">Отметь треки и укажи, с какой минуты они начнутся. Во время итогов они будут сменять друг друга. Старт можно поставить и в открытом треке кнопкой «Поставить старт здесь».</p>${L.length?L.map(({r,t})=>`<div class="li"><label class="chk"><input type="checkbox" ${t.st?'checked':''} onchange="togSt('${r.id}','${t.id}')"></label><div class="nm">${esc(t.name)}<div class="mu">${esc(r.title)}</div></div><input class="cue" value="${fm(t.cue||0)}" onchange="setCue('${r.id}','${t.id}',this.value)" title="Старт, м:сс"><button class="g" onclick="prevCue('${r.id}','${t.id}')">▶</button></div>`).join('')+'<div class="mu" style="margin-top:12px">Если ничего не отмечено, сыграет лучший трек года.</div>':'<p class="mu">Сначала загрузи аудио к трекам во вкладке «Релизы».</p>'}</div>`}
+let SL=[],si=0,ht=null;
+function openStory(){const d=wrData();SL=slidesFor(d);si=0;$('st').className='on';document.body.style.overflow='hidden';stInit(d);showS()}
+function closeStory(){$('st').className='';$('st').innerHTML='';document.body.style.overflow='';ST.on=false;clearInterval(fd);pa.pause();pa.volume=1}
+function storyGo(i){si=i;showS()}
+function showS(){
+  const s=SL[si],st=$('st'),last=si===SL.length-1;
+  st.innerHTML=`<div class="sw"><div class="sbars">${SL.map((x,i)=>`<i class="${i<si||(i===si&&last)?'done':i===si?'cur':''}" style="--dur:${x.dur||6}s"><b></b></i>`).join('')}</div><button class="sx" onclick="closeStory()">✕</button><div class="sl ${s.t}">${s.h}</div></div>`;
+  count(st);stSync();const c=st.querySelector('.cur b');if(c)c.addEventListener('animationend',nextS,{once:true})
+}
+function nextS(){if(si<SL.length-1){si++;showS()}}
+function prevS(){if(si>0){si--;showS()}}
+(()=>{const st=$('st');
+st.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;clearTimeout(ht);ht=setTimeout(()=>{st.classList.add('hold');if(ST.on)pa.pause()},220)});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>st.addEventListener(ev,e=>{clearTimeout(ht);const held=st.classList.contains('hold');st.classList.remove('hold');if(held&&ST.on)pa.play().catch(()=>{});
+  if(ev==='pointerup'&&!held&&!e.target.closest('button')){const w=st.querySelector('.sw');if(!w)return;const r=w.getBoundingClientRect();(e.clientX-r.left)<r.width*.3?prevS():nextS()}}));
+document.addEventListener('keydown',e=>{if(!st.classList.contains('on'))return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();nextS()}if(e.key==='ArrowLeft')prevS();if(e.key==='Escape')closeStory()});
+})();
 const dbp=new Promise(res=>{try{const q=indexedDB.open('artist-files',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}});
 const idb=async(mode,k,b)=>{const d=await dbp;if(!d)return null;return new Promise(r=>{try{const s=d.transaction('f',mode==='get'?'readonly':'readwrite').objectStore('f');const q=mode==='get'?s.get(k):mode==='put'?s.put(b,k):s.delete(k);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)}catch(e){r(null)}})};
 const urls={};
 async function url(k){if(!urls[k]){const b=await idb('get',k);if(!b)return null;urls[k]=URL.createObjectURL(b)}return urls[k]}
 function hydrate(){document.querySelectorAll('img[data-f]').forEach(async el=>{const u=await url(el.dataset.f);if(u)el.src=u})}
 async function addRel(){
-  const t=$('rt').value.trim();if(!t){alert&&0;$('rt').focus();return}
+  const t=$('rt').value.trim();if(!t){$('rt').focus();return}
   const names=$('rtr').value.split(',').map(x=>x.trim()).filter(Boolean);
   const files=[...$('ra').files],cov=$('rc').files[0],id=uid();
-  const n=Math.max(names.length,files.length,1);
-  const tracks=[];
+  const n=Math.max(names.length,files.length,1),tracks=[];
   for(let i=0;i<n;i++){
     const f=files[i],tid=uid();
     const name=names[i]||(f?f.name.replace(/\.[^.]+$/,''):t);
@@ -142,12 +857,12 @@ async function addRel(){
     tracks.push({id:tid,name,ratings:{},audio:f?f.name:''});
   }
   if(cov)await idb('put','c:'+id,cov);
-  S.releases.unshift({id,title:t,type:$('rk').value,cover:!!cov,tracks});
+  S.releases.unshift({id,title:t,type:$('rk').value,genre:$('rg').value.trim(),d:$('rd').value?new Date($('rd').value).getTime():Date.now(),cover:!!cov,tracks});
   save();render();
 }
 async function upAudio(rid,tid,f){if(!f)return;await idb('put','a:'+tid,f);delete urls['a:'+tid];S.releases.find(r=>r.id===rid).tracks.find(t=>t.id===tid).audio=f.name;save();render()}
 async function upCover(rid,f){if(!f)return;await idb('put','c:'+rid,f);delete urls['c:'+rid];S.releases.find(r=>r.id===rid).cover=true;save();render()}
-async function play(rid,tid){const u=await url('a:'+tid);if(!u)return;const r=S.releases.find(r=>r.id===rid),t=r.tracks.find(t=>t.id===tid);$('pt').textContent='▶ '+t.name+' — '+r.title;const a=$('pa');a.src=u;a.play().catch(()=>{})}
+async function play(rid,tid){const u=await url('a:'+tid);if(!u)return;const r=S.releases.find(r=>r.id===rid),t=r.tracks.find(t=>t.id===tid);$('pt').textContent=t.name;cur=tid;curR=rid;render();pcov(r);$('ps').textContent=r.title+' · '+r.type;const a=$('pa');a.src=u;a.play().catch(()=>{})}
 function delRel(id){const r=S.releases.find(r=>r.id===id);if(r){idb('del','c:'+id);r.tracks.forEach(t=>idb('del','a:'+t.id))}S.releases=S.releases.filter(r=>r.id!==id);save();render()}
 function addRater(){const n=$('rn').value.trim();if(!n||S.raters.includes(n))return;S.raters.push(n);rater=n;save();render()}
 function rate(rid,tid,v){
@@ -160,7 +875,57 @@ function addMetric(){const n=$('mn').value.trim();if(!n)return;S.metrics.push({i
 function delMetric(id){S.metrics=S.metrics.filter(m=>m.id!==id);save();render()}
 function addVal(id){const v=parseFloat($('v'+id).value);if(isNaN(v))return;S.metrics.find(m=>m.id===id).vals.push({d:new Date().toLocaleDateString('ru-RU'),v});save();render()}
 function exp(){const w=window.open('');if(w){w.document.write('<pre>'+esc(JSON.stringify(S,null,2))+'</pre>')}}
-render();
+async function pcov(r){const im=$('pc');im.style.display='none';if(r.cover){const u=await url('c:'+r.id);if(u){im.src=u;im.style.display='block'}}}
+const segs=(v,fn,cls)=>`<div class="sg ${cls||''}">${Array.from({length:10},(_,i)=>`<button class="s${v>=i+1?' on':''}" style="--h:${i}" onclick="${fn(i+1)}" aria-label="${i+1}"></button>`).join('')}</div>`;
+const vibe=a=>a===null?'нет оценок':a<4?'мимо':a<6?'средне':a<8?'норм':a<9.5?'огонь':'хит!!!';
+const fm=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+function openT(r,t){op={r,t};prevAvg=null;fresh=true;document.body.style.overflow='hidden';renderModal()}
+function closeT(){op=null;document.body.style.overflow='';renderModal()}
+function stepT(d){const r=S.releases.find(x=>x.id===op.r),i=r.tracks.findIndex(x=>x.id===op.t)+d;if(i<0||i>=r.tracks.length)return;op.t=r.tracks[i].id;prevAvg=null;fresh=true;renderModal()}
+function renderModal(){
+  const md=$('md');if(!op){md.className='';md.innerHTML='';return}
+  const r=S.releases.find(x=>x.id===op.r),t=r&&r.tracks.find(x=>x.id===op.t);if(!t){op=null;return renderModal()}
+  const a=trAvg(t),from=prevAvg==null?0:prevAvg,idx=r.tracks.indexOf(t),pl=cur===t.id&&!$('pa').paused;
+  md.innerHTML=`${r.cover?`<img class="bgc" data-f="c:${r.id}" alt="">`:`<div class="bgc" style="${ph(r.title)}"></div>`}<div class="sheet"><button class="x" onclick="closeT()">✕</button>
+  <div class="mc"><div class="cv big" style="${r.cover?'':ph(r.title)}">${r.cover?`<img data-f="c:${r.id}" alt="">`:esc((t.name[0]||'♪').toUpperCase())}</div>
+  <div><span class="tag">${esc(r.type)} · трек ${idx+1} из ${r.tracks.length}</span><h2 class="tt">${esc(t.name)}</h2><div class="mu">${esc(r.title)}</div>
+  ${t.audio?`${stbox(r,t)}<canvas id="vz" class="vz" width="640" height="90"></canvas><div class="pp"><button id="mp" class="bigplay${pl?' on':''}" onclick="togglePlay()">${pl?'❚❚':'▶'}</button><div style="flex:1"><input id="ms" type="range" min="0" max="1000" value="0" oninput="seek(this.value)" style="width:100%"><div id="mt" class="mu" style="margin-top:6px">0:00</div></div></div>`:`<label class="drop">+ Загрузить аудио<input type="file" accept="audio/*" hidden onchange="upAudio('${r.id}','${t.id}',this.files[0])"></label>`}</div></div>
+  <div class="rate"><div><div class="mu">СРЕДНЯЯ ОЦЕНКА</div><div class="avn"><span id="av">${a===null?'—':a.toFixed(1)}</span><small>/10</small></div><div class="vibe">${vibe(a)}</div><div class="mu" style="margin-top:8px">${Object.keys(t.ratings||{}).length} из ${S.raters.length} оценили</div></div>
+  <div>${S.raters.map((w,ri)=>{const v=(t.ratings||{})[w]||0;return `<div class="wr"><div class="wn">${esc(w)}</div>${segs(v,i=>`rateAt('${r.id}','${t.id}',${ri},${i})`)}<b class="wv">${v||'—'}</b></div>`}).join('')}<div class="mu">Нажми на столбик, чтобы поставить оценку. Повторное нажатие снимает её.</div></div></div>
+  <div class="nav2"><button class="g" onclick="stepT(-1)">← прошлый</button><button class="g" onclick="stepT(1)">следующий →</button></div></div>`;
+  md.className='on'+(fresh?' fresh':'');if(fresh){fresh=false;setTimeout(()=>md.classList.remove('fresh'),900)}
+  const el=$('av');if(a!==null){const t0=performance.now();(function f(n){const k=Math.min((n-t0)/700,1);el.textContent=(from+(a-from)*(1-Math.pow(1-k,3))).toFixed(1);if(k<1)requestAnimationFrame(f)})(t0)}
+  md.style.setProperty('--lvl',(a||0)/10);prevAvg=a;hydrate();syncSeek();
+}
+function rateAt(rid,tid,ri,v){const t=S.releases.find(r=>r.id===rid).tracks.find(t=>t.id===tid),w=S.raters[ri];prevAvg=trAvg(t);if(!t.ratings)t.ratings={};if(t.ratings[w]===v)delete t.ratings[w];else t.ratings[w]=v;save();render();if(t.ratings[w]===10)burst()}
+function togglePlay(){const a=$('pa');if(cur===op.t&&a.src){a.paused?a.play():a.pause()}else play(op.r,op.t)}
+function seek(v){const a=$('pa');if(op&&cur===op.t&&a.duration)a.currentTime=v/1000*a.duration}
+function syncSeek(){const s=$('ms');if(!s||!op||cur!==op.t)return;const a=$('pa');if(a.duration)s.value=a.currentTime/a.duration*1000;$('mt').textContent=fm(a.currentTime)+' / '+fm(a.duration||0)}
+function syncBtn(){const m=$('mp');if(!m||!op)return;const on=cur===op.t&&!$('pa').paused;m.textContent=on?'❚❚':'▶';m.classList.toggle('on',on)}
+const pa=$('pa');pa.addEventListener('timeupdate',syncSeek);['play','pause','ended'].forEach(e=>pa.addEventListener(e,syncBtn));
+let ac=null,an=null,vdat=null;
+function initViz(){if(ac){if(ac.state==='suspended')ac.resume();return}try{ac=new (window.AudioContext||window.webkitAudioContext)();const s=ac.createMediaElementSource(pa);an=ac.createAnalyser();an.fftSize=128;an.smoothingTimeConstant=.82;s.connect(an);an.connect(ac.destination);vdat=new Uint8Array(an.frequencyBinCount)}catch(e){ac=null;an=null}}
+pa.addEventListener('play',initViz);
+function vizLoop(){
+  const c=$('vz');
+  if(c){const x=c.getContext('2d'),W=c.width,H=c.height,n=48,t=performance.now()/1000,live=!!(an&&op&&cur===op.t&&!pa.paused);
+    x.clearRect(0,0,W,H);if(live)an.getByteFrequencyData(vdat);
+    const g=x.createLinearGradient(0,H,0,0);g.addColorStop(0,'#1e4fd0');g.addColorStop(1,'#bfe4ff');x.fillStyle=g;let sum=0;
+    for(let i=0;i<n;i++){const v=live?vdat[Math.floor(i*vdat.length*.8/n)]/255:.07+.05*Math.sin(t*2+i*.5);sum+=v;const bh=Math.max(5,v*H*.95),w=W/n;x.beginPath();(x.roundRect||x.rect).call(x,i*w+2,H-bh,w-4,bh,5);x.fill()}
+    $('md').style.setProperty('--pulse',live?(sum/n).toFixed(3):0)}
+  requestAnimationFrame(vizLoop)}
+vizLoop();
+function burst(){const m=$('md');for(let i=0;i<30;i++){const s=document.createElement('i');s.className='sp';const a=Math.random()*6.28,d=140+Math.random()*260;s.style.cssText=`--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;left:50%;top:38%;background:hsl(${185+Math.random()*45} 55% ${68+Math.random()*20}%);box-shadow:0 0 10px hsl(205 60% 80%)`;m.appendChild(s);setTimeout(()=>s.remove(),1200)}}
+pa.addEventListener('ended',()=>{if(ST.on){if(ST.list.length){ST.i=(ST.i+1)%ST.list.length;stPlay(ST.list[ST.i])}return}const r=S.releases.find(x=>x.id===curR);if(!r)return;const i=r.tracks.findIndex(x=>x.id===cur),n=r.tracks.slice(i+1).find(x=>x.audio);if(n){if(op&&op.t===cur){op.t=n.id;prevAvg=null;fresh=true}play(r.id,n.id)}});
+document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.rel');document.querySelectorAll('.rel.tl').forEach(x=>{if(x!==c){x.classList.remove('tl');x.style.transform=''}});if(!c)return;const b=c.getBoundingClientRect(),px=(e.clientX-b.left)/b.width-.5,py=(e.clientY-b.top)/b.height-.5;c.classList.add('tl');c.style.transform=`perspective(900px) rotateY(${px*9}deg) rotateX(${-py*9}deg) translateY(-8px)`});
+document.addEventListener('keydown',e=>{if(!op)return;if(e.key==='Escape')closeT();const tg=(e.target.tagName||'');if(tg==='INPUT'||tg==='SELECT')return;if(e.key===' '){e.preventDefault();const r=S.releases.find(x=>x.id===op.r),t=r&&r.tracks.find(x=>x.id===op.t);if(t&&t.audio)togglePlay()}if(e.key==='ArrowRight')stepT(1);if(e.key==='ArrowLeft')stepT(-1);if(/^[0-9]$/.test(e.key)&&S.raters.length){const r=S.releases.find(x=>x.id===op.r);rateAt(op.r,op.t,Math.max(0,S.raters.indexOf(rater)),e.key==='0'?10:+e.key)}});
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.style.cssText='position:absolute;inset:0;width:100%;height:100%';document.querySelector('.amb').prepend(c);const x=c.getContext('2d');let W,H,P=[],mx=.5;
+const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:Math.min(70,Math.floor(W*H/20000))},()=>({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.8,s:.15+Math.random()*.4,p:Math.random()*6.28,z:.3+Math.random()}))};rs();addEventListener('resize',rs);addEventListener('mousemove',e=>mx=e.clientX/W);
+(function f(t){x.clearRect(0,0,W,H);for(const p of P){p.y-=p.s*p.z;p.x+=Math.sin(t/2000+p.p)*.25+(mx-.5)*.3*p.z;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}x.beginPath();x.fillStyle=`rgba(${120+p.z*80|0},${190+p.z*40|0},255,${.15+p.z*.4})`;x.shadowBlur=12;x.shadowColor='#4a9bff';x.arc(p.x,p.y,p.r*p.z+.4,0,6.3);x.fill()}requestAnimationFrame(f)})(0)})();
+document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.card,.rel');if(!c)return;const b=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-b.left)+'px');c.style.setProperty('--my',(e.clientY-b.top)+'px')});
+document.documentElement.lang=LANG;
+new MutationObserver(ms=>{if(LANG==='ru')return;ms.forEach(m=>{m.addedNodes.forEach(trNode);if(m.type==='characterData')trNode(m.target)})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+render();trNode(document.body);
 </script>
 </body>
 </html>
