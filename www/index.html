@@ -253,6 +253,25 @@ aside{background:#00020acc}.me{background:#8fc2ff0a}
 .msr{display:flex;gap:10px;flex-wrap:wrap}.ms{padding:12px 18px;border-radius:18px;border:1px solid var(--bd);opacity:.4;text-align:center;min-width:84px;transition:all .8s}.ms.got{opacity:1;background:linear-gradient(135deg,#1456c866,#4a9bff22);box-shadow:0 0 26px -6px #4a9bff}.ms b{display:block;font:600 24px Unbounded,sans-serif}
 .coll{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.ch{padding:16px 18px;border-radius:22px;background:#8fc2ff0d;border:1px solid var(--bd);animation:rise .8s calc(var(--i)*60ms) backwards cubic-bezier(.22,1,.36,1)}.ch p{margin:8px 0 0;font-weight:600}
 @media(max-width:860px){.marq span{font-size:52px}.marq{margin:-6px -14px 20px}.sn{font-size:72px}.nv{font-size:10px}}
+
+.ncov{width:min(54vw,230px);aspect-ratio:1;border-radius:26px;position:relative;overflow:hidden;box-shadow:0 30px 60px -20px #000,0 0 50px -10px #1456c8;transform:rotate(-3deg)}.ncov img,.mcv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.nph{display:grid;place-items:center;height:100%;font:600 90px Unbounded,sans-serif;color:#ffffffaa}
+.mcv{width:48px;height:48px;border-radius:12px;flex:none;position:relative;overflow:hidden}.srow .mcv+span{align-self:center}
+.ft{color:var(--cy);font-size:12px;margin-left:6px;font-weight:600}.featrow{display:flex;gap:8px;align-items:center;margin:8px 0}.fi{flex:1;min-width:150px;padding:8px 12px;border-radius:12px}
+.coinbar{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.coin{font-size:46px}.dn{font:600 22px Unbounded,sans-serif}
+.slotm{text-align:center}.reels{display:flex;gap:12px;justify-content:center;margin-bottom:20px}.reel{width:96px;height:112px;border-radius:22px;background:linear-gradient(180deg,#02060f,#0a1d4c);border:1px solid #8fc2ff44;display:grid;place-items:center;font-size:52px;box-shadow:inset 0 0 24px #000}.reel i{font-style:normal}.slotm.rolling .reel{animation:shk .12s linear infinite}@keyframes shk{50%{transform:translateY(4px)}}
+.won{margin-top:18px;font:600 17px Unbounded,sans-serif}.won .mu{font:500 14px Onest,sans-serif;margin-top:4px}
+.shelf,.shelfp{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:12px}.shelfp{display:flex;flex-wrap:wrap;gap:12px;font-size:44px}.slot{aspect-ratio:1;border-radius:20px;border:1px dashed #8fc2ff44;display:grid;place-items:center;font-size:40px;cursor:pointer}.slot.on{border:1px solid var(--rc);background:#8fc2ff0d;box-shadow:0 0 24px -8px var(--rc)}
+.itg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.itm{padding:16px 12px;border-radius:22px;border:1px solid var(--rc);background:#8fc2ff0a;text-align:center}.itm .ic{font-size:42px}.itm b{display:block;font-size:14px;margin-top:4px}
+@media(max-width:860px){.nv:not(.on) span{display:none}.nv{padding:9px 2px!important}.reel{width:84px;height:100px;font-size:44px}}
+.rel,.ch,.itm{content-visibility:auto;contain-intrinsic-size:auto 420px}
+html.lite *,html.lite *::before,html.lite *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.lite body{background-attachment:scroll}
+html.lite .amb,html.lite .marq,html.lite .bgc,html.lite .hero::after,html.lite .hero2::after,html.lite .strk::after,html.lite .daily::after,html.lite .sl::before,html.lite .sl::after,html.lite #md::before,html.lite .card::before,html.lite .rel::before,html.lite .sheet::before{display:none}
+html.lite .card,html.lite .rel,html.lite .sheet,html.lite #pl{box-shadow:none;background:#06122e}
+html.lite .ring,html.lite .spark,html.lite .sn,html.lite .avn,html.lite .rankt,html.lite .yr,html.lite h1,html.lite .flame,html.lite .orb2,html.lite .ncov,html.lite .cv,html.lite .vz{filter:none!important;text-shadow:none!important;box-shadow:none}
+html.lite .flame,html.lite .capsule,html.lite .orb2,html.lite .bigplay.on,html.lite .cal i,html.lite .ch,html.lite .s.on,html.lite .trk.playing,html.lite .hint.flip{animation:none!important}
+html.lite #app.in>*,html.lite .in .grid>.rel{animation:fadeq .25s both!important}@keyframes fadeq{from{opacity:0}}
+html.lite .rel:hover,html.lite .capsule:hover{transform:none}html.lite *{transition-duration:.12s!important}html.lite #md{background:#02060f}
 </style>
 </head>
 <body>
@@ -264,9 +283,11 @@ aside{background:#00020acc}.me{background:#8fc2ff0a}
 <div id="pl"><img id="pc" alt=""><div class="pi"><div id="pt">Ничего не играет</div><div class="mu" id="ps">Выбери трек в «Релизах»</div></div><audio id="pa" controls></audio></div>
 <script>
 const KEY='artist-app-v1';
-let S={releases:[],metrics:[],raters:['Друг 1'],artist:'Артист',awards:[],daily:{days:[],coll:[]},lang:'ru'};
+let S={releases:[],metrics:[],raters:['Друг 1'],artist:'Артист',awards:[],daily:{days:[],coll:[]},lang:'ru',perf:'auto',slots:{coins:3,last:'',spins:0,spent:0,earned:0,sells:0,legend:0,inv:[],shelf:[],seen:[]}};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 let LANG=S.lang||'ru';
+const LITE=(()=>{const m=S.perf||'auto';if(m==='lite')return true;if(m==='full')return false;return(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||innerWidth<700})();
+document.documentElement.classList.toggle('lite',LITE);
 let tab='rel',rater=S.raters[0]||'',fx=true,wy=new Date().getFullYear(),cur=null,curR=null,op=null,prevAvg=null,fresh=false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -304,15 +325,15 @@ function advice(){
   return out;
 }
 
-const ic={home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',rel:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',st:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',dy:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',wr:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
+const ic={home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',rel:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',st:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',sl:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 5v14M16 5v14"/>',dy:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',wr:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
 const I=n=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[n]}</svg>`;
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%60;return 205+h};
 const ph=t=>{const x=hue(t);return `background:linear-gradient(135deg,hsl(${x} 75% 40%),hsl(${x+35} 80% 55%))`};
 function render(){
-  $('nav').innerHTML=[['home','Главная'],['rel','Релизы'],['st','Статистика'],['dy','Стрик'],['wr','Итоги'],['me','Профиль']].map(([k,l])=>`<button class="nv ${tab===k?'on':''}" onclick="go('${k}')">${I(k)}<span>${l}</span></button>`).join('');
+  $('nav').innerHTML=[['home','Главная'],['rel','Релизы'],['st','Статистика'],['sl','Слоты'],['dy','Стрик'],['wr','Итоги'],['me','Профиль']].map(([k,l])=>`<button class="nv ${tab===k?'on':''}" onclick="go('${k}')">${I(k)}<span>${l}</span></button>`).join('');
   $('me').innerHTML=`<div class="av">${esc((S.artist[0]||'A').toUpperCase())}</div><div><b>${esc(S.artist)}</b><div class="mu">артист</div></div>`;
   $('app').className=fx?'in':'';
-  $('app').innerHTML=({home:homeView,rel:relView,st:stView,dy:dyView,wr:wrView,me:meView})[tab]();
+  $('app').innerHTML=({home:homeView,rel:relView,st:stView,sl:slView,dy:dyView,wr:wrView,me:meView})[tab]();
   hydrate();if(fx)count();fx=false;justGot=false;if(op)renderModal();
 }
 const go=k=>{tab=k;fx=true;render();scrollTo(0,0)};
@@ -322,7 +343,7 @@ function homeView(){
   <div class="steps">${[['1','Загрузи релиз','Добавь сингл, EP или альбом с обложкой и треками.','rel','Создать релиз'],['2','Собери оценки','Друзья и слушатели ставят трекам оценки от 1 до 10.','rel','К релизам'],['3','Следи за цифрами','Прослушивания, подписчики, доход — с целями.','st','Добавить цифры']].map(x=>`<div class="card step"><div class="n">${x[0]}</div><h3>${x[1]}</h3><p class="mu">${x[2]}</p><button class="b" onclick="go('${x[3]}')">${x[4]}</button></div>`).join('')}</div>`;
   const top=[];rels.forEach(r=>r.tracks.forEach(x=>{const a=trAvg(x);if(a!==null)top.push({n:x.name,r:r.title,a,rid:r.id,tid:x.id})}));top.sort((a,b)=>b.a-a.a);
   const gl=S.metrics.filter(m=>m.goal>0),ad=advice();
-  return `<div class="hello"><h1>Привет, ${esc(S.artist)}</h1><p class="mu">Вот как идёт твой путь</p></div>${marq()}${dailyMini()}
+  return `<div class="hello"><h1>Привет, ${esc(S.artist)}</h1><p class="mu">Вот как идёт твой путь</p></div>${marq()}${dailyMini()}${shelfMini()}
   <div class="card hero"><div class="ringw"><svg class="ring" viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f66b8"/><stop offset="1" stop-color="#8fbbe6"/></linearGradient></defs><circle cx="60" cy="60" r="50" class="r0"/><circle cx="60" cy="60" r="50" class="rv" style="--o:${314.16*(1-(s||0)/100)}"/></svg><div class="rn"><span class="cnt" data-v="${s===null?'':s}">${s===null?'—':s}</span><small>из 100</small></div></div>
   <div><span class="pill">Оценка пути</span><h2>${t}</h2><p class="mu">${d}</p></div></div>
   <div class="kpis">${[['Релизы',rels.length,0],['Треки',trs,0],['Средний рейтинг',av===null?'':av,1],['Слушатели',S.raters.length,0]].map(k=>`<div class="card kpi"><div class="mu">${k[0]}</div><div class="kv"><span class="cnt" data-v="${k[1]}" data-d="${k[2]}">${k[1]===''?'—':k[1]}</span></div></div>`).join('')}</div>
@@ -338,12 +359,12 @@ function relView(){
   <div class="row"><label class="mu">Обложка<br><input id="rc" type="file" accept="image/*"></label><label class="mu">Аудиофайлы (можно несколько)<br><input id="ra" type="file" accept="audio/*" multiple></label></div>
   <div class="row"><button class="b" onclick="addRel()">Создать релиз</button></div></details><div class="grid">`;
   S.releases.forEach(r=>{
-    h+=`<div class="rel"><div class="cv" style="${r.cover?'':ph(r.title)}">${r.cover?`<img data-f="c:${r.id}" alt="">`:esc((r.title[0]||'♪').toUpperCase())}<b class="stamp">★ ${fmt(relAvg(r))}</b></div>
+    h+=`<div class="rel"><div class="cv" style="${r.cover?'':ph(r.title)}">${r.cover?`<img loading="lazy" decoding="async" data-f="c:${r.id}" alt="">`:esc((r.title[0]||'♪').toUpperCase())}<b class="stamp">★ ${fmt(relAvg(r))}</b></div>
     <div class="rb"><div class="rh"><div><h3>${esc(r.title)}</h3><div class="mu">${esc(r.type)} · ${r.tracks.length} тр. · ${new Date(r.d||Date.now()).getFullYear()}</div><input class="gi" list="gl" value="${esc(r.genre||'')}" placeholder="+ жанр" onchange="setGenre('${r.id}',this.value)"></div><div class="row" style="margin:0;flex-wrap:nowrap"><label class="g">Обложка<input type="file" accept="image/*" hidden onchange="upCover('${r.id}',this.files[0])"></label><button class="g" onclick="delRel('${r.id}')">✕</button></div></div>`;
     r.tracks.forEach((t,j)=>{
       const a=trAvg(t),rd=a===null?0:Math.round(a);
       h+=`<div class="trk${t.id===cur?' playing':''}"><span class="ix">${j+1}</span>${t.audio?`<button class="play" onclick="play('${r.id}','${t.id}')">▶</button>`:`<span class="play up lnk" onclick="openT('${r.id}','${t.id}')">+</span>`}
-      <div class="nm lnk" onclick="openT('${r.id}','${t.id}')">${esc(t.name)}<div class="mu">${Object.keys(t.ratings||{}).length} оценок · открыть</div></div>
+      <div class="nm lnk" onclick="openT('${r.id}','${t.id}')">${esc(t.name)}${t.feat?` <span class="ft">feat. ${esc(t.feat)}</span>`:''}<div class="mu">${Object.keys(t.ratings||{}).length} оценок · открыть</div></div>
       <div class="sg mini">${Array.from({length:10},(_,i)=>`<i class="s${rd>=i+1?' on':''}" style="--h:${i}"></i>`).join('')}</div><span class="avg">${fmt(a)}</span></div>`;
     });
     h+='</div></div>';
@@ -366,7 +387,7 @@ function stView(){
 function meView(){return `<div class="head"><div><h1>Профиль</h1><p class="mu">Имя артиста и слушатели</p></div></div>
 <div class="card"><h3>Артист</h3><div class="row" style="margin:0"><input id="an" value="${esc(S.artist)}" style="flex:1;min-width:180px"><button class="b" onclick="setArtist()">Сохранить</button></div></div>
 <div class="card"><h3>Слушатели, которые ставят оценки</h3>${S.raters.map(r=>`<div class="li"><div class="av sm">${esc(r[0].toUpperCase())}</div><div class="nm">${esc(r)}</div>${S.raters.length>1?`<button class="g" data-n="${esc(r)}" onclick="delRater(this.dataset.n)">Убрать</button>`:''}</div>`).join('')}<div class="row"><input id="rn" placeholder="Имя нового слушателя" style="flex:1;min-width:180px"><button class="b" onclick="addRater()">Добавить</button></div></div>
-<div class="card"><h3>Язык</h3><div class="row" style="margin:0">${[["ru","Русский"],["en","English"],["uk","Українська"]].map(([k,n])=>`<button class="${LANG===k?'b':'g'}" onclick="setLang('${k}')">${n}</button>`).join('')}</div></div><div class="card"><h3>Данные</h3><p class="mu" style="margin-bottom:12px">Всё хранится на этом устройстве.</p><button class="g" onclick="exp()">Экспорт данных</button></div>`}
+<div class="card"><h3>Производительность</h3><div class="row" style="margin:0">${[["auto","Авто"],["lite","Лёгкий"],["full","Полный"]].map(([k,n])=>`<button class="${(S.perf||'auto')===k?'b':'g'}" onclick="setPerf('${k}')">${n}</button>`).join('')}</div><p class="mu" style="margin-top:12px">Лёгкий режим отключает размытие, частицы и бесконечные анимации. Авто включает его на телефонах и слабых устройствах.</p></div><div class="card"><h3>Язык</h3><div class="row" style="margin:0">${[["ru","Русский"],["en","English"],["uk","Українська"]].map(([k,n])=>`<button class="${LANG===k?'b':'g'}" onclick="setLang('${k}')">${n}</button>`).join('')}</div></div><div class="card"><h3>Данные</h3><p class="mu" style="margin-bottom:12px">Всё хранится на этом устройстве.</p><button class="g" onclick="exp()">Экспорт данных</button></div>`}
 function setArtist(){S.artist=$('an').value.trim()||'Артист';save();render()}
 function delRater(n){S.raters=S.raters.filter(x=>x!==n);if(rater===n)rater=S.raters[0];save();render()}
 function count(r){(r||document).querySelectorAll('.cnt').forEach(el=>{const v=parseFloat(el.dataset.v);if(isNaN(v))return;const d=+el.dataset.d||0,t0=performance.now();(function f(n){const k=Math.min((n-t0)/900,1);el.textContent=(v*(1-Math.pow(1-k,3))).toFixed(d);if(k<1)requestAnimationFrame(f)})(t0)})}
@@ -389,7 +410,7 @@ function achs(){
   const best=Math.max(0,...R.map(r=>relAvg(r)||0)),gset=new Set(R.map(r=>r.genre).filter(Boolean)).size;
   const goals=S.metrics.filter(m=>m.goal>0&&m.vals.length&&m.vals[m.vals.length-1].v>=m.goal).length,ent=S.metrics.reduce((a,m)=>a+m.vals.length,0);
   const TR=R.flatMap(r=>r.tracks),ta=TR.map(t=>trAvg(t)).filter(x=>x!==null),bt=Math.max(0,...ta),mv=Math.max(0,...TR.map(t=>Object.keys(t.ratings||{}).length)),mo=new Set(R.map(r=>{const q=new Date(r.d||Date.now());return q.getFullYear()+'-'+q.getMonth()})).size;
-  const L=[['🎤','Релизер','Выпущено релизов',R.length,[1,3,7,15]],['🎼','Каталог','Треков в каталоге',T,[3,10,25,60]],['📚','Альбомщик','Выпущено альбомов',R.filter(r=>r.type==='Альбом').length,[1,2,4,8]],['👂','Слух народа','Получено оценок',rt.length,[5,25,100,300]],['⭐','Десяточник','Оценок «10»',rt.filter(v=>v===10).length,[1,5,15,40]],['🔥','Любимец публики','Лучший рейтинг релиза',+best.toFixed(1),[6,7.5,8.5,9.5]],['🤝','Команда','Слушателей в команде',S.raters.length,[2,3,5,10]],['🎯','Целеустремлённый','Достигнуто целей',goals,[1,2,4,8]],['📈','Дисциплина','Записей в статистике',ent,[3,10,30,100]],['🌍','Универсал','Разных жанров',gset,[2,3,5,8]],['🏆','Хит','Лучший трек (рейтинг)',+bt.toFixed(1),[7,8,9,10]],['🗓','Стабильность','Месяцев с релизами',mo,[1,3,6,12]],['💬','Публика в сборе','Оценок у одного трека',mv,[2,3,5,8]],['🧩','Много цифр','Отслеживаемых показателей',S.metrics.length,[1,2,4,8]],['🎚','Перфекционист','Треков с рейтингом 8+',ta.filter(x=>x>=8).length,[1,3,8,20]],['🖼','Оформитель','Релизов с обложкой',R.filter(r=>r.cover).length,[1,3,7,15]],['🎧','Звучит!','Треков с аудио',TR.filter(t=>t.audio).length,[1,5,15,40]],['🧭','Путь','Оценка пути (из 100)',score()||0,[25,50,75,90]],['⚡','Стрик','Рекорд дней подряд',bestStreak(),[3,7,30,100]]];
+  const FT=TR.filter(t=>feats(t).length),sl=S.slots,L=[['🎤','Релизер','Выпущено релизов',R.length,[1,3,7,15]],['🎼','Каталог','Треков в каталоге',T,[3,10,25,60]],['📚','Альбомщик','Выпущено альбомов',R.filter(r=>r.type==='Альбом').length,[1,2,4,8]],['👂','Слух народа','Получено оценок',rt.length,[5,25,100,300]],['⭐','Десяточник','Оценок «10»',rt.filter(v=>v===10).length,[1,5,15,40]],['🔥','Любимец публики','Лучший рейтинг релиза',+best.toFixed(1),[6,7.5,8.5,9.5]],['🤝','Команда','Слушателей в команде',S.raters.length,[2,3,5,10]],['🎯','Целеустремлённый','Достигнуто целей',goals,[1,2,4,8]],['📈','Дисциплина','Записей в статистике',ent,[3,10,30,100]],['🌍','Универсал','Разных жанров',gset,[2,3,5,8]],['🏆','Хит','Лучший трек (рейтинг)',+bt.toFixed(1),[7,8,9,10]],['🗓','Стабильность','Месяцев с релизами',mo,[1,3,6,12]],['💬','Публика в сборе','Оценок у одного трека',mv,[2,3,5,8]],['🧩','Много цифр','Отслеживаемых показателей',S.metrics.length,[1,2,4,8]],['🎚','Перфекционист','Треков с рейтингом 8+',ta.filter(x=>x>=8).length,[1,3,8,20]],['🖼','Оформитель','Релизов с обложкой',R.filter(r=>r.cover).length,[1,3,7,15]],['🎧','Звучит!','Треков с аудио',TR.filter(t=>t.audio).length,[1,5,15,40]],['🧭','Путь','Оценка пути (из 100)',score()||0,[25,50,75,90]],['⚡','Стрик','Рекорд дней подряд',bestStreak(),[3,7,30,100]],['🎙','Соавтор','Треков с участниками',FT.length,[1,3,7,15]],['🌐','Сеть связей','Разных соавторов',new Set(FT.flatMap(feats)).size,[1,3,6,12]],['🎶','Дуэт мечты','Лучший рейтинг фита',+Math.max(0,...FT.map(t=>trAvg(t)||0)).toFixed(1),[7,8,9,10]],['🎰','Азарт','Прокрутов слотов',sl.spins,[1,10,50,200]],['💰','Торговец','Продано предметов',sl.sells,[1,10,40,120]],['🏛','Витрина','Предметов на витрине',sl.shelf.length,[1,3,5,6]],['📦','Коллекционер','Разных предметов найдено',sl.seen.length,[3,8,14,22]],['🪙','Окупаемость','Монет заработано продажей',sl.earned,[10,50,200,1000]],['💎','Легенда выпала','Легендарных предметов',sl.legend,[1,2,4,8]]];
   return L.map(([i,n,d,v,th])=>{let lv=0;th.forEach((x,k)=>{if(v>=x)lv=k+1});return{i,n,d,v,lv,next:lv<4?th[lv]:null}})
 }
 const achCard=a=>`<div class="aw${a.lv?'':' lock'}"><div class="ai">${a.i}</div><span class="tier" style="background:${TCOL[a.lv]}">${a.lv?TIERS[a.lv]+' · ур. '+a.lv:'не открыто'}</span><b>${a.n}</b><div class="mu">${a.d}: ${a.v}${a.next!==null?' / '+a.next:' · максимум'}</div><div class="bar"><i style="width:${a.next===null?100:Math.min(a.v/a.next*100,100)}%"></i></div></div>`;
@@ -423,13 +444,13 @@ function slidesBase(d){
   L.push({t:'t1',h:`<div class="sk">Релизы</div><div class="sm">${d.rels.length?'В этом году ты выпустил':'В этом году релизов не было'}</div><div class="sh"><span class="cnt" data-v="${d.rels.length}">0</span></div><div class="sm">${d.rels.length?pl(d.rels.length,'релиз','релиза','релизов')+' и '+d.trs+' '+pl(d.trs,'трек','трека','треков'):'Но всё впереди'}</div>`});
   if(d.tl.length)L.push({t:'t3',dur:9,h:`<div class="sk">Что ты делал</div><div class="sm">Твой год в событиях</div>${d.tl.slice(0,6).map((x,i)=>row(x.l,x.t,i)).join('')}`});
   if(d.tg){const mx=d.gs[0][1];L.push({t:'t4',h:`<div class="sk">Жанр года</div><div class="sh2">${esc(d.tg)}</div><p class="sp2">${QUIP[d.tg]||'Это был твой звук в этом году.'}</p>${d.gs.slice(0,3).map(([g,n],i)=>`<div class="srow2" style="animation-delay:${.4+i*.2}s"><span>${esc(g)}</span><div class="sb"><i style="width:${n/mx*100}%"></i></div></div>`).join('')}`})}
-  if(d.tops.length){const t=d.tops[0];L.push({t:'t0',h:`<div class="sk">Трек года</div><div class="disc"></div><div class="sh2">${esc(t.n)}</div><div class="sm">★ ${t.a.toFixed(1)}</div><p class="sp2">Больше всех понравился слушателям · ${esc(t.r)}</p>`})}
+  if(d.tops.length){const t=d.tops[0];L.push({t:'t0',h:`<div class="sk">Трек года</div>${ncov(t.rid)}<div class="sh2">${esc(t.n)}</div><div class="sm">★ ${t.a.toFixed(1)}</div><p class="sp2">Больше всех понравился слушателям · ${esc(t.r)}</p>`})}
   if(d.rts.length)L.push({t:'t1',h:`<div class="sk">Слушатели</div><div class="sm">Тебе поставили</div><div class="sh"><span class="cnt" data-v="${d.rts.length}">0</span></div><div class="sm">${pl(d.rts.length,'оценку','оценки','оценок')}, в среднем ${d.av.toFixed(1)}</div><div class="sh2 vb">${vibe(d.av)}</div>`});
-  if(d.br)L.push({t:'t2',h:`<div class="sk">Лучший релиз</div><div class="sh2">${esc(d.br.r.title)}</div><div class="sm">★ ${d.br.a.toFixed(1)}</div><p class="sp2">${esc(d.br.r.type)}${d.br.r.genre?' · '+esc(d.br.r.genre):''}</p>`});
+  if(d.br)L.push({t:'t2',h:`<div class="sk">Лучший релиз</div>${ncov(d.br.r.id)}<div class="sh2">${esc(d.br.r.title)}</div><div class="sm">★ ${d.br.a.toFixed(1)}</div><p class="sp2">${esc(d.br.r.type)}${d.br.r.genre?' · '+esc(d.br.r.genre):''}</p>`});
   if(d.mets.length)L.push({t:'t3',h:`<div class="sk">Цифры</div><div class="sm">Как росли твои показатели</div>${d.mets.slice(0,3).map((x,i)=>{const f=x.v[0].v,l=x.v[x.v.length-1].v,df=l-f;return row('«'+esc(x.m.name)+'»',f+' → '+l+(x.v.length>1?' ('+(df>=0?'+':'')+df+')':''),i)}).join('')}`});
   L.push({t:'t2',h:`<div class="sk">Звание года</div><div class="crown">👑</div><div class="sm">Тебе присваивается звание</div><div class="sh2">${esc(d.rank)}</div>`});
   const top=achs().filter(x=>x.lv).sort((x,y)=>y.lv-x.lv).slice(0,3);
-  L.push({t:'t0',dur:8,h:`<div class="sk">Достижения</div><div class="sm">${top.length?'Твои лучшие уровни':'Достижения ещё впереди'}</div>${top.length?top.map((x,i)=>row(x.i+' '+x.n,TIERS[x.lv]+', уровень '+x.lv,i)).join(''):'<p class="sp2">Выпусти релиз и собери оценки, и первое достижение откроется.</p>'}`});
+  L.push({t:'t0',dur:8,h:`<div class="sk">Достижения</div><div class="sm">${top.length?'Твои лучшие уровни':'Достижения ещё впереди'}</div>${top.length?top.map((x,i)=>row(x.i,'<span>'+x.n+'</span> · '+TIERS[x.lv]+', уровень '+x.lv,i)).join(''):'<p class="sp2">Выпусти релиз и собери оценки, и первое достижение откроется.</p>'}`});
   L.push({t:'t4',h:`<div class="sk">Совет на следующий год</div>${d.tips.slice(0,3).map(x=>`<div class="sm" style="font-size:clamp(20px,5.5vw,28px)">${x}</div>`).join('')}`});
   L.push({t:'t3',h:`<div class="sk">Шутка года</div><div class="sm">${JOKES[(wy+d.rels.length+d.trs)%JOKES.length]}</div>`});
   L.push({t:'t1',dur:9999,h:`<div class="sk">Это всё</div><div class="sh2">Спасибо за год, ${a}</div><p class="sp2">Ставь новые цели, и в следующем году итоги будут ещё лучше.</p><div class="row"><button class="b" onclick="storyGo(0)">Смотреть заново</button><button class="g" style="color:#fff;border-color:#fff8" onclick="closeStory()">Закрыть</button></div>`});
@@ -441,12 +462,12 @@ function titlesSlide(d){const rc=d.rels.length,av=d.av,g=d.gs.length;
 function extraSlides(d){
   const X=[],rels=d.rels,row=(l,t,i)=>`<div class="srow" style="animation-delay:${.35+i*.25}s"><b>${l}</b><span>${t}</span></div>`;
   const sp=t=>{const v=Object.values(t.ratings||{});return v.length>1?{n:v.length,lo:Math.min(...v),hi:Math.max(...v)}:null};
-  if(d.tops.length>1)X.push({t:'t3',h:`<div class="sk">Хит-парад</div><div class="sm">Твои лучшие треки</div>${d.tops.slice(0,3).map((x,i)=>row('№'+(i+1),esc(x.n)+' · ★ '+x.a.toFixed(1),i)).join('')}`});
-  const all=[];rels.forEach(r=>r.tracks.forEach(t=>{const s=sp(t);if(s)all.push({t,s})}));
+  if(d.tops.length>1)X.push({t:'t3',h:`<div class="sk">Хит-парад</div><div class="sm">Твои лучшие треки</div>${d.tops.slice(0,3).map((x,i)=>`<div class="srow" style="animation-delay:${.35+i*.25}s">${mcv(x.rid)}<span>${esc(x.n)} · ★ ${x.a.toFixed(1)}</span></div>`).join('')}`});
+  const all=[];rels.forEach(r=>r.tracks.forEach(t=>{const s=sp(t);if(s)all.push({t,s,r})}));
   const dis=all.filter(x=>x.s.hi-x.s.lo>=3).sort((x,y)=>(y.s.hi-y.s.lo)-(x.s.hi-x.s.lo))[0];
-  if(dis)X.push({t:'t1',h:`<div class="sk">Спорный трек</div><div class="sm">Мнения разделились</div><div class="sh2">${esc(dis.t.name)}</div><p class="sp2">Оценки от ${dis.s.lo} до ${dis.s.hi}. Этот трек точно никого не оставил равнодушным.</p>`});
+  if(dis)X.push({t:'t1',h:`<div class="sk">Спорный трек</div><div class="sm">Мнения разделились</div>${ncov(dis.r.id)}<div class="sh2">${esc(dis.t.name)}</div><p class="sp2">Оценки от ${dis.s.lo} до ${dis.s.hi}. Этот трек точно никого не оставил равнодушным.</p>`});
   const uni=all.find(x=>x.s.hi===x.s.lo);
-  if(uni)X.push({t:'t2',h:`<div class="sk">Единодушие</div><div class="sm">Все сошлись во мнении</div><div class="sh2">${esc(uni.t.name)}</div><p class="sp2">Оценка ${uni.s.hi} от всех ${uni.s.n} ${pl(uni.s.n,'слушателя','слушателей','слушателей')}. Редкий случай.</p>`});
+  if(uni)X.push({t:'t2',h:`<div class="sk">Единодушие</div><div class="sm">Все сошлись во мнении</div>${ncov(uni.r.id)}<div class="sh2">${esc(uni.t.name)}</div><p class="sp2">Оценка ${uni.s.hi} от всех ${uni.s.n} ${pl(uni.s.n,'слушателя','слушателей','слушателей')}. Редкий случай.</p>`});
   const rs={};rels.forEach(r=>r.tracks.forEach(t=>Object.entries(t.ratings||{}).forEach(([w,v])=>{(rs[w]=rs[w]||[]).push(v)})));
   const ra=Object.entries(rs).map(([w,v])=>({w,n:v.length,a:avg(v)}));
   if(ra.length>1){const g=ra.slice().sort((x,y)=>y.a-x.a)[0],s=ra.slice().sort((x,y)=>x.a-y.a)[0];if(g.w!==s.w&&g.a!==s.a)X.push({t:'t4',h:`<div class="sk">Слушатели</div><div class="sm">Самый щедрый слушатель</div><div class="sh2">${esc(g.w)}</div><p class="sp2">В среднем ставит ${g.a.toFixed(1)}. А самый строгий — ${esc(s.w)} (${s.a.toFixed(1)}).</p>`})}
@@ -466,6 +487,11 @@ function extraSlides(d){
   if(gl.length){const ok=gl.filter(m=>m.vals.length&&m.vals[m.vals.length-1].v>=m.goal).length;X.push({t:'t3',h:`<div class="sk">Цели</div><div class="sm">Выполнено целей</div><div class="sh"><span class="cnt" data-v="${ok}">0</span><span style="opacity:.5"> / ${gl.length}</span></div><p class="sp2">${ok===gl.length?'Все цели взяты!':ok?'Есть чем гордиться, остальное — в следующем году.':'Пока ни одной, зато теперь ты знаешь, куда расти.'}</p>`})}
   const mood=d.av===null?'демо, из которого ещё вырастет хит':d.av>=8?'мощный припев и овации в конце':d.av>=6?'ровный бит с отличной кодой':'честное демо с большим потенциалом';
   if(rels.length)X.push({t:'t2',h:`<div class="sk">Если бы твой год был песней</div><div class="sm">${d.tg?esc(d.tg)+': ':'Это был бы '}${mood}</div>`});
+  const ft=[];rels.forEach(r=>r.tracks.forEach(t=>{if(feats(t).length)ft.push({r,t,a:trAvg(t)})}));
+  if(ft.length){const b=ft.slice().sort((x,y)=>(y.a||0)-(x.a||0))[0];X.push({t:'t4',h:`<div class="sk">Номинация · Лучший фит</div>${ncov(b.r.id)}<div class="sh2">${esc(b.t.name)}</div><p class="sp2">feat. ${esc(b.t.feat)}${b.a!==null?' · ★ '+b.a.toFixed(1):''}</p>`});
+    const cc={};ft.forEach(x=>feats(x.t).forEach(n=>cc[n]=(cc[n]||0)+1));const tp=Object.entries(cc).sort((a,b)=>b[1]-a[1])[0];
+    X.push({t:'t3',h:`<div class="sk">Номинация · Соавтор года</div><div class="sh2">${esc(tp[0])}</div><p class="sp2">${tp[1]} ${pl(tp[1],'трек','трека','треков')} вместе. Всего соавторов: ${Object.keys(cc).length}.</p>`})}
+  const sl=S.slots;if(sl.spins){X.push({t:'t0',h:`<div class="sk">Слоты</div><div class="sm">Прокрутов: ${sl.spins}</div><div class="shelfp">${sl.shelf.map(k=>`<span>${ITEMS[k][0]}</span>`).join('')||'🎰'}</div>`})}
   return X
 }
 function slidesFor(d){
@@ -799,11 +825,171 @@ SoundPath · Итоги|SoundPath · Recap|SoundPath · Підсумки
 Твой каталог|Your catalog|Твій каталог
 Стрик подсказок|Hint streak|Стрік підказок
 Моя коллекция|My collection|Моя колекція
-Собрать подсказку|Collect a hint|Зібрати підказку`.split('\n').forEach(l=>{if(!l)return;const[r,e,u]=l.split('|');if(r[0]==='~')TRF.push([r.slice(1),e.replace(/^~/,''),(u||'').replace(/^~/,'')]);else TRD[r]=[e,u]});
+Собрать подсказку|Collect a hint|Зібрати підказку
+~Сингл · |~Single · |~Сингл · 
+~Альбом · |~Album · |~Альбом · 
+~ · трек | · track | · трек 
+~До отметки «|~Until the «|~До позначки «
+~» осталось |~» left: |~» залишилось 
+~. Редкий случай.|~. A rare case.|~. Рідкісний випадок.
+Ровно столько же. Стабильность — тоже сила.|The same amount. Consistency is power too.|Рівно стільки ж. Стабільність — теж сила.
+Ты выпускаешь больше. Так держать!|You release more. Keep it up!|Ти випускаєш більше. Так тримати!
+Чуть спокойнее, чем в прошлом году. Это тоже темп.|A bit calmer than last year. That is a pace too.|Трохи спокійніше, ніж торік. Це теж темп.
+~В 20|~In 20|~У 20
+~ было | there were | було 
+~, а в 20|~, and in 20|~, а в 20
+~ стало| now| стало
+Выпускаешь много и почти всегда попадаешь.|You release a lot and almost always hit.|Випускаєш багато і майже завжди влучаєш.
+Релиз за релизом. Остановиться не получается, да и не надо.|Release after release. You cannot stop, and you should not.|Реліз за релізом. Зупинитися не виходить, та й не треба.
+Мало релизов, но каждый — целый мир.|Few releases, but each one is a whole world.|Мало релізів, але кожен — цілий світ.
+Сегодня рок, завтра электроника. Скучно с тобой не бывает.|Rock today, electronic tomorrow. Never boring with you.|Сьогодні рок, завтра електроніка. З тобою не буває нудно.
+Каждый трек отшлифован, как камень.|Every track is polished like a stone.|Кожен трек відшліфований, як камінь.
+Не спешишь, но и не стоишь на месте.|You do not rush, but you do not stand still.|Не поспішаєш, але й не стоїш на місці.
+Всё только начинается. Просто продолжай.|It is only beginning. Just keep going.|Усе тільки починається. Просто продовжуй.
+Качество важнее количества|Quality over quantity|Якість важливіша за кількість
+~. Не ломай цепочку!|~. Do not break the chain!|~. Не ламай ланцюжок!
+~минут музыки. Этого хватит на |~minutes of music. That is enough for |~хвилин музики. Цього вистачить на 
+~ до магазина в наушниках.| to the shop with headphones.| до магазину в навушниках.
+Слоты|Slots|Слоти
+Крути, собирай приколы, продавай или ставь на витрину|Spin, collect fun items, sell them or put them on display|Крути, збирай приколи, продавай або став на вітрину
+Монеты|Coins|Монети
+~Забрать |~Claim |~Забрати 
+~ монет|~ coins|~ монет
+Сегодня уже получено. Завтра будут новые|Already claimed today. New ones tomorrow|Сьогодні вже отримано. Завтра будуть нові
+~Крутить · 1 🪙|~Spin · 1 🪙|~Крутити · 1 🪙
+Витрина|Showcase|Вітрина
+~Витрина · |~Showcase · |~Вітрина · 
+Коллекция|Collection|Колекція
+Окупаемость|Payback|Окупність
+Обычный|Common|Звичайний
+Редкий|Rare|Рідкісний
+Эпический|Epic|Епічний
+Легендарный|Legendary|Легендарний
+~Продать +|~Sell +|~Продати +
+На витрину|To showcase|На вітрину
+Снять|Take down|Зняти
+Продать дубликаты|Sell duplicates|Продати дублікати
+Прокрутов|Spins|Прокруток
+Потрачено|Spent|Витрачено
+Заработано продажей|Earned by selling|Зароблено продажем
+Ты в плюсе|You are in profit|Ти в плюсі
+Пока в минусе|Still in the red|Поки в мінусі
+Монеты закончились. Новые придут завтра, или продай что-нибудь|Out of coins. New ones come tomorrow, or sell something|Монети закінчилися. Нові прийдуть завтра, або продай щось
+Носок звукорежиссёра|Sound engineer's sock|Шкарпетка звукорежисера
+Один наушник|A single earbud|Один навушник
+Кассета без обложки|Cassette with no cover|Касета без обкладинки
+Остывший кофе студии|Cold studio coffee|Охолола студійна кава
+Рулон для поп-фильтра|Pop filter roll|Рулон для поп-фільтра
+Севшая батарейка|Dead battery|Розряджена батарейка
+Липкая клавиша|Sticky key|Липка клавіша
+Запутанный провод|Tangled cable|Заплутаний дріт
+Скрепка вдохновения|Paperclip of inspiration|Скріпка натхнення
+Микрофон из гаража|Garage microphone|Мікрофон із гаража
+Ручка громкости на 11|Volume knob at 11|Ручка гучності на 11
+Мини-диско-шар|Mini disco ball|Міні-діскокуля
+Кепка продюсера|Producer's cap|Кепка продюсера
+Радио из 90-х|90s radio|Радіо з 90-х
+Золотой диск (почти)|Golden record (almost)|Золотий диск (майже)
+Гитара соседа|Neighbor's guitar|Гітара сусіда
+Палочка легенды|Legend's drumstick|Паличка легенди
+Очки рок-звезды|Rock star shades|Окуляри рок-зірки
+Корона трека года|Track of the year crown|Корона треку року
+Статуэтка из шоколада|Chocolate statuette|Статуетка з шоколаду
+Билет на тур по Луне|Ticket to the Moon tour|Квиток на тур по Місяцю
+Бриллиантовый плектр|Diamond pick|Діамантовий плектр
+Участники через запятую|Participants, comma-separated|Учасники через кому
+Номинация · Лучший фит|Nomination · Best feature|Номінація · Найкращий фіт
+Номинация · Соавтор года|Nomination · Collaborator of the year|Номінація · Співавтор року
+~ вместе. Всего соавторов: |~ together. Total collaborators: |~ разом. Усього співавторів: 
+Производительность|Performance|Продуктивність
+Авто|Auto|Авто
+Лёгкий|Light|Легкий
+Полный|Full|Повний
+Лёгкий режим отключает размытие, частицы и бесконечные анимации. Авто включает его на телефонах и слабых устройствах.|Light mode turns off blur, particles and endless animations. Auto enables it on phones and weak devices.|Легкий режим вимикає розмиття, частинки й нескінченні анімації. Авто вмикає його на телефонах і слабких пристроях.
+Соавтор|Collaborator|Співавтор
+Сеть связей|Network|Мережа зв'язків
+Дуэт мечты|Dream duet|Дует мрії
+Азарт|Thrill|Азарт
+Торговец|Trader|Торговець
+Коллекционер|Collector|Колекціонер
+Легенда выпала|Legend dropped|Легенда випала
+Треков с участниками|Tracks with features|Треків з учасниками
+Разных соавторов|Different collaborators|Різних співавторів
+Лучший рейтинг фита|Best feature rating|Найкращий рейтинг фіту
+Прокрутов слотов|Slot spins|Прокруток слотів
+Продано предметов|Items sold|Продано предметів
+Предметов на витрине|Items on showcase|Предметів на вітрині
+Разных предметов найдено|Different items found|Різних предметів знайдено
+Монет заработано продажей|Coins earned by selling|Монет зароблено продажем
+Легендарных предметов|Legendary items|Легендарних предметів
+~Это был бы |~It would be |~Це був би 
+демо, из которого ещё вырастет хит|a demo that a hit will still grow from|демо, з якого ще виросте хіт
+мощный припев и овации в конце|a powerful chorus and applause at the end|потужний приспів і овації наприкінці
+ровный бит с отличной кодой|a steady beat with a great outro|рівний біт з чудовою кодою
+честное демо с большим потенциалом|an honest demo with great potential|чесне демо з великим потенціалом
+~Выпущено: |~Released: |~Випущено: 
+~Слушатели больше всего любят «|~Listeners love «|~Слухачі найбільше люблять «
+~). Подумай, что в нём особенного, и повтори это в следующем треке.|~). Think about what makes it special and repeat it in your next track.|~). Подумай, що в ньому особливого, і повтори це в наступному треку.
+~» пока набирает ★ |~» is currently at ★ |~» поки має ★ 
+~. Спроси друзей, что в нём не зашло.|~. Ask friends what did not work in it.|~. Спитай друзів, що в ньому не зайшло.
+~У «|~For «|~У «
+~» ещё нет оценок. Отправь его другу прямо сегодня.|~» has no ratings yet. Send it to a friend today.|~» ще немає оцінок. Надішли його другу сьогодні.
+~» нет аудио. Загрузи файл, и трек сможет играть в твоих итогах.|~» has no audio. Upload a file and the track can play in your recap.|~» немає аудіо. Завантаж файл, і трек зможе грати в твоїх підсумках.
+~У релиза «|~The release «|~У релізу «
+~» нет обложки. Она встречает слушателя первой.|~» has no cover. It greets the listener first.|~» немає обкладинки. Вона зустрічає слухача першою.
+~Последний релиз был |~Your last release was |~Останній реліз був 
+~ назад. Самое время показать что-то новое.|~ ago. High time to show something new.|~ тому. Саме час показати щось нове.
+~Ты чаще всего пишешь в жанре «|~You mostly write in the «|~Ти найчастіше пишеш у жанрі «
+~». Добавь в следующий трек один приём из другого жанра.|~» genre. Add one technique from another genre to your next track.|~». Додай у наступний трек один прийом з іншого жанру.
+~» уже на |~» is already at |~» уже на 
+~% цели. Осталось |~% of the goal. Left: |~% цілі. Залишилось 
+~Ты уже |~You have been at it for |~Ти вже 
+Релизов в этом году нет. Выпусти хотя бы сингл: ритм важнее идеала.|No releases this year. Release at least a single: rhythm beats perfection.|Релізів цього року немає. Випусти хоча б сингл: ритм важливіший за ідеал.
+Выпускай чаще: один релиз раз в 1–2 месяца держит слушателей рядом.|Release more often: one release every 1–2 months keeps listeners close.|Випускай частіше: один реліз раз на 1–2 місяці тримає слухачів поруч.
+Оценки ниже 7. Спроси друзей, что не зашло, и усиль это.|Ratings are below 7. Ask friends what did not work and fix it.|Оцінки нижчі за 7. Спитай друзів, що не зайшло, і підсиль це.
+Жанров много. Попробуй выбрать один фирменный звук.|Many genres. Try picking one signature sound.|Жанрів багато. Спробуй обрати один фірмовий звук.
+Цифры не записывались, а без них путь не виден. Добавь замеры в «Статистике».|No numbers were logged, and without them the path is invisible. Add metrics in Stats.|Цифри не записувалися, а без них шлях не видно. Додай заміри в «Статистиці».
+Поставь цель на следующий год и запиши её в «Статистику».|Set a goal for next year and add it to Stats.|Постав мету на наступний рік і запиши її в «Статистику».`.split('\n').forEach(l=>{if(!l)return;const[r,e,u]=l.split('|');if(r[0]==='~')TRF.push([r.slice(1),e.replace(/^~/,''),(u||'').replace(/^~/,'')]);else TRD[r]=[e,u]});
+const EN_POOLS=[[JOKES,["The track is 90% done. Only 90% left.", "The \"just a little more\" mix lasted exactly until the deadline.", "Best rhyme of the year: \"release\" and \"postponed\".", "A folder called \"final_final_edit3\" is art too.", "Inspiration arrived at 3 a.m. Badly timed, as always.", "If nobody likes the track, it is just ahead of its time.", "What matters is not likes, but mom's rating.", "Your friends honestly gave a 10. While you stood next to them.", "Three hours for the verse, three minutes for the chorus. A classic.", "Only the neighbors cannot hear the bass: they are just staying quiet.", "You are not procrastinating, you are \"waiting for the muse\".", "Sounds like a masterpiece in headphones. In speakers: \"meh\".", "The hardest part of a track is naming it.", "Every artist knows: mixing is when it is already too late.", "The \"ideas\" folder keeps growing while \"finished\" pretends everything is fine.", "You are not late with the release, you are in a \"teaser phase\".", "When a track hits, it is talent. When it does not: \"listeners are not ready\".", "The best sound engineer is the one who said \"sounds fine\".", "Three chords and the truth: enough for a whole album.", "The hit idea came in the shower. Nothing to write it with.", "A good chorus is one your downstairs neighbor hums.", "Auto-Tune is not to blame. You just do not like rehearsing.", "Your \"listen later\" playlist is already older than your career.", "A release without a friend's rating is like a concert with no audience.", "You know full well the \"last edit\" is not the last.", "If you can hear your track in your head, that is already success.", "A deadline is the best producer, but pays badly.", "Inspiration loves to show up when the laptop is already closed.", "Do not fear pauses: in music they are notes too.", "Every note was once a draft."]],[Object.values(QUIP),["The rhymes work, and \"beat\" is not only about the heart.", "Even you cannot get the chorus out of your head.", "The guitar went out of tune, but you did not.", "You are too unique for algorithms, and that is fine.", "One synth and half the year is gone.", "Four on the floor and no reason to stop.", "The beat does not hit, it hypnotizes.", "Your heart beats at 174 bpm. That is normal.", "Bass with a steel-toed boot. The neighbors know.", "Loud. Heavy. With love.", "Three chords and no apologies.", "A soft voice, bold feelings.", "You play what is not written, and that is right.", "You write for eternity. Algorithms can wait.", "Your roots are audible, and they like it.", "Soul wide open, story to be continued.", "Rain noise in the mix is not a bug, it is a feature.", "You know how to sound like silence."]],[PRED,["Next year the track you keep \"polishing\" comes out first.", "An unexpected feature awaits. Keep your phone close.", "One of your old tracks suddenly becomes a listener favorite.", "You will finally finish the album. Or at least an EP. Or a single. But you will release something.", "A new goal in Stats will come true faster than you think.", "A new genre appears that you will try \"just out of curiosity\".", "You will give someone a \"10\" and make their day.", "The best idea arrives at the most inconvenient moment. Record voice notes.", "The cover of your next release will be your boldest yet.", "Friends will recognize your tracks from the first sound.", "You will release more than this year, and nobody will be surprised.", "The main event of the year will happen out of the blue. Be ready."]],[TIPS2,["Write ideas down at once: voice notes save hits.", "Show drafts to friends before the release, not after.", "Make the cover as carefully as the track: it is seen first.", "Release on a schedule: listeners love predictability.", "Ask listeners which track hooked them and make more like it.", "Do not delete old demos: new tracks often grow from them.", "Once a month listen to your whole catalog and note what to improve.", "Set goals in numbers: they are easier to check.", "Try a new genre in at least one track a year.", "Rest between releases: fresh ears hear more.", "Share the process: listeners love to see a track being born.", "Log your numbers every month: the trend matters more than single values."]],[HINTS.map(x=>x[1]),["Record the melody on a voice memo right when it comes. In an hour you will not remember it.", "Take an old draft and remix it for yourself.", "Write the chorus before the verse: the mood of the track becomes clearer.", "Make a track from just five sounds. Limits give birth to style.", "Listen to the mix on your phone and in cheap earbuds: that is how most people listen.", "Leave a pause in the track. Silence sounds too.", "Compare your track with a favorite reference at the same volume.", "Let your ears rest: a mix sounds more honest after a break.", "Ask a friend for one word: which track stayed with you? That is your main single.", "Let someone who dislikes your genre listen: the strong points show.", "Do not explain the track while someone listens. Just watch.", "Ask for a rating right after listening, while the impression is fresh.", "Ten minutes of music every day beats five hours once a month.", "Stop work in the middle of an idea: it is easier to start tomorrow.", "Keep a \"do better\" list after every release.", "Release on a schedule, even small things: rhythm beats perfection.", "Show a snippet of the track a week before release: intrigue works.", "Tell the story of how the track was made: people love stories more than ads.", "Make one bright cover: people recognize it before they hear you.", "Share a track with three people today. That is enough to start.", "Listen to something totally unlike you and borrow one technique.", "A walk without headphones returns your ear to the melodies of the city.", "Reread your old ideas. A future hit is often hiding there.", "Even the biggest artist once released a first single.", "Log numbers once a week: the trend matters more than single values.", "Look at the track rated highest. That is your strong side.", "Set a goal so that it can be checked with a number."]]];
+EN_POOLS.forEach(([ru,en])=>ru.forEach((r,i)=>{if(en[i])TRD[r]=[en[i],r]}));
+Object.keys(TRD).forEach(k=>{if(k.length>=9)TRF.push([k,TRD[k][0],TRD[k][1]])});
 TRF.sort((a,b)=>b[0].length-a[0].length);
-function trStr(s){if(LANG==='ru')return s;const t=s.trim();if(!t)return s;const d=TRD[t];if(d)return s.replace(t,d[LANG==='en'?0:1]);let o=s;for(const[r,e,u]of TRF){if(o.includes(r))o=o.split(r).join(LANG==='en'?e:u)}return o}
+const GEN=[['Бронза','Bronze','Бронза'],['Серебро','Silver','Срібло'],['Золото','Gold','Золото'],['Платина','Platinum','Платина'],['Обычный','Common','Звичайний'],['Редкий','Rare','Рідкісний'],['Эпический','Epic','Епічний'],['Легендарный','Legendary','Легендарний'],['Сингл','Single','Сингл'],['Альбом','Album','Альбом'],['Рэп / хип-хоп','Rap / hip-hop','Реп / хіп-хоп'],['Поп','Pop','Поп'],['Рок','Rock','Рок'],['Инди','Indie','Інді'],['Электроника','Electronic','Електроніка'],['Хаус','House','Хаус'],['Техно','Techno','Техно'],['Фонк','Phonk','Фонк'],['Метал','Metal','Метал'],['Панк','Punk','Панк'],['Джаз','Jazz','Джаз'],['Классика','Classical','Класика'],['Фолк','Folk','Фолк'],['Шансон','Chanson','Шансон'],['Лоу-фай','Lo-fi','Лоу-фай'],['Эмбиент','Ambient','Ембієнт']];
+const GRE=GEN.map(g=>[new RegExp('(^|[\\s,·«(])'+g[0].replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')+'(?=$|[\\s,·».)!?:»])','g'),g[1],g[2]]);
+function trStr(s){if(LANG==='ru')return s;const t=s.trim();if(!t)return s;const d=TRD[t];if(d)return s.replace(t,d[LANG==='en'?0:1]);let o=s;for(const[r,e,u]of TRF){if(o.includes(r))o=o.split(r).join(LANG==='en'?e:u)}GRE.forEach(([re,e,u])=>{o=o.replace(re,'$1'+(LANG==='en'?e:u))});return o}
 function trNode(n){if(LANG==='ru')return;if(n.nodeType===3){const v=trStr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}if(n.nodeType!==1||/^(SCRIPT|STYLE|CANVAS)$/.test(n.tagName))return;['placeholder','title'].forEach(a=>{if(n.hasAttribute(a)){const v=trStr(n.getAttribute(a)),o=n.getAttribute(a);if(v!==o)n.setAttribute(a,v)}});n.childNodes.forEach(trNode)}
-function setLang(l){S.lang=l;LANG=l;save();document.documentElement.lang=l;if(l==='ru'&&!$('pa').src){$('pt').textContent='Ничего не играет';$('ps').textContent='Выбери трек в «Релизах»'}render();if(op)renderModal();if($('st').classList.contains('on'))showS();trNode(document.body)}
+function setLang(l){S.lang=l;LANG=l;if(['Артист','Artist'].includes(S.artist))S.artist=l==='en'?'Artist':'Артист';save();document.documentElement.lang=l;if(l==='ru'&&!$('pa').src){$('pt').textContent='Ничего не играет';$('ps').textContent='Выбери трек в «Релизах»'}render();if(op)renderModal();if($('st').classList.contains('on'))showS();trNode(document.body)}
+const shrink=(f,m)=>new Promise(res=>{if(!f||!f.type||!f.type.startsWith('image/'))return res(f);const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||f),'image/jpeg',.86)};im.onerror=()=>{URL.revokeObjectURL(u);res(f)};im.src=u});
+const feats=t=>String(t.feat||'').split(',').map(x=>x.trim()).filter(Boolean);
+const collabs=()=>[...new Set(S.releases.flatMap(r=>r.tracks.flatMap(feats)))];
+function setFeat(rid,tid,v){trk(rid,tid).feat=v.trim();save();render()}
+function setPerf(v){S.perf=v;save();location.reload()}
+function ncov(rid){const rr=S.releases.find(x=>x.id===rid);return `<div class="ncov" style="${rr&&rr.cover?'':ph(rr?rr.title:'')}">${rr&&rr.cover?`<img loading="lazy" decoding="async" data-f="c:${rid}" alt="">`:`<span class="nph">${esc(((rr&&rr.title[0])||'♪').toUpperCase())}</span>`}</div>`}
+function mcv(rid){const rr=S.releases.find(x=>x.id===rid);return `<div class="mcv" style="${rr&&rr.cover?'':ph(rr?rr.title:'')}">${rr&&rr.cover?`<img loading="lazy" decoding="async" data-f="c:${rid}" alt="">`:''}</div>`}
+const ITEMS=[['🧦','Носок звукорежиссёра',0,'Пахнет победой и кабелями.'],['🎧','Один наушник',0,'Второй остался в такси.'],['📼','Кассета без обложки',0,'Что на ней — загадка.'],['🥤','Остывший кофе студии',0,'Уже третий за ночь.'],['🧻','Рулон для поп-фильтра',0,'Колготка не пригодилась.'],['🪫','Севшая батарейка',0,'Села прямо перед дублем.'],['🎹','Липкая клавиша',0,'Кто-то пролил сок.'],['🔌','Запутанный провод',0,'Распутывается вечность.'],['📎','Скрепка вдохновения',0,'Держит идеи вместе.'],['🎤','Микрофон из гаража',1,'Звучит почти как студия.'],['🎛','Ручка громкости на 11',1,'Максимум и ещё чуть-чуть.'],['🪩','Мини-диско-шар',1,'Крутится от одного взгляда.'],['🧢','Кепка продюсера',1,'Скрывает бессонницу.'],['📻','Радио из 90-х',1,'Ловит только хиты.'],['💿','Золотой диск (почти)',2,'Позолота слегка облезла.'],['🎸','Гитара соседа',2,'Он ещё не заметил.'],['🥁','Палочка легенды',2,'Подписана кем-то известным.'],['🕶','Очки рок-звезды',2,'Ночью тоже не снимать.'],['👑','Корона трека года',3,'Тяжела, но красива.'],['🏆','Статуэтка из шоколада',3,'Лучшая награда в студии.'],['🚀','Билет на тур по Луне',3,'Гастроли без гравитации.'],['💎','Бриллиантовый плектр',3,'Даже струны звенят дороже.']];
+const EN_F=["Smells like victory and cables.", "The other one stayed in a taxi.", "What is on it remains a mystery.", "Already the third one tonight.", "Tights did not work out.", "Died right before the take.", "Someone spilled juice.", "Takes forever to untangle.", "Holds ideas together.", "Sounds almost like a studio.", "Maximum and a little more.", "Spins from a single glance.", "Hides the sleepless nights.", "Catches only hits.", "The gold is slightly peeling.", "He has not noticed yet.", "Signed by someone famous.", "Do not take them off at night either.", "Heavy but beautiful.", "The best award in the studio.", "A tour without gravity.", "Even the strings ring more expensive."];
+ITEMS.forEach((x,i)=>{if(EN_F[i])TRD[x[3]]=[EN_F[i],x[3]]});
+const RAR=['Обычный','Редкий','Эпический','Легендарный'],RV=[1,3,8,25],RW=[55,28,13,4],RC=['#9fb4d8','#4a9bff','#b57cff','#ffd36b'];
+let spinning=false,lastWin=null;
+const dailyAmt=()=>Math.min(10,5+Math.floor(streakNow()/7));
+function claim(){const s=S.slots,k=todayK();if(s.last===k)return;s.last=k;const a=dailyAmt();s.coins+=a;save();render();toast('+'+a+' 🪙')}
+function spin(){const s=S.slots;if(spinning)return;if(s.coins<1){toast('Монеты закончились. Новые придут завтра, или продай что-нибудь');return}
+  spinning=true;s.coins--;s.spins++;s.spent++;let q=Math.random()*100,r=0;for(let i=0;i<4;i++){if(q<RW[i]){r=i;break}q-=RW[i]}
+  const pool=ITEMS.map((x,i)=>i).filter(i=>ITEMS[i][2]===r),k=pool[Math.floor(Math.random()*pool.length)];
+  const rs=[...document.querySelectorAll('.reel i')];let n=0;const sm=document.querySelector('.slotm');if(sm)sm.classList.add('rolling');
+  const iv=setInterval(()=>{rs.forEach(e=>e.textContent=ITEMS[Math.floor(Math.random()*ITEMS.length)][0]);if(++n>(LITE?7:15)){clearInterval(iv);rs.forEach(e=>e.textContent=ITEMS[k][0]);setTimeout(()=>{s.inv.push({id:uid(),k,d:Date.now()});if(!s.seen.includes(k))s.seen.push(k);if(r===3)s.legend++;lastWin=k;spinning=false;save();render();if(r>=2)setTimeout(bang,150)},350)}},LITE?110:90)}
+function sellItem(k){const s=S.slots,i=s.inv.findIndex(x=>x.k===k);if(i<0)return;s.inv.splice(i,1);const v=RV[ITEMS[k][2]];s.coins+=v;s.earned+=v;s.sells++;save();render()}
+function sellDupes(){const s=S.slots,keep=new Set(s.shelf),seen=new Set();let g=0;s.inv=s.inv.filter(x=>{if(keep.has(x.k)||!seen.has(x.k)){seen.add(x.k);return true}g+=RV[ITEMS[x.k][2]];s.sells++;return false});s.coins+=g;s.earned+=g;save();render();toast('+'+g+' 🪙')}
+function shelve(k){const s=S.slots;if(s.shelf.length>=6){toast('Витрина заполнена: 6 из 6');return}const i=s.inv.findIndex(x=>x.k===k);if(i<0)return;s.inv.splice(i,1);s.shelf.push(k);save();render()}
+function unshelve(i){const s=S.slots,k=s.shelf.splice(i,1)[0];if(k!=null)s.inv.push({id:uid(),k,d:Date.now()});save();render()}
+function shelfMini(){const s=S.slots;if(!s.shelf.length)return '';return `<div class="card"><h3>Витрина · ${s.shelf.length}/6</h3><div class="shelfp">${s.shelf.map(k=>`<span style="--rc:${RC[ITEMS[k][2]]}" title="${ITEMS[k][1]}">${ITEMS[k][0]}</span>`).join('')}</div></div>`}
+function slView(){const s=S.slots,can=s.last!==todayK(),g={};s.inv.forEach(x=>g[x.k]=(g[x.k]||0)+1);const ks=Object.keys(g).map(Number).sort((a,b)=>ITEMS[b][2]-ITEMS[a][2]),w=lastWin;
+  return `<div class="head"><div><h1>Слоты</h1><p class="mu">Крути, собирай приколы, продавай или ставь на витрину</p></div></div>
+  <div class="card coinbar"><div class="coin">🪙</div><div class="nm"><div class="mu">Монеты</div><div class="dn"><span class="cnt" data-v="${s.coins}">${s.coins}</span></div></div>${can?`<button class="b" onclick="claim()">Забрать ${dailyAmt()} монет</button>`:`<span class="mu">Сегодня уже получено. Завтра будут новые</span>`}</div>
+  <div class="card slotm"><div class="reels">${[0,1,2].map(()=>`<div class="reel"><i>${w!=null?ITEMS[w][0]:'🎰'}</i></div>`).join('')}</div><button class="b" onclick="spin()">Крутить · 1 🪙</button>${w!=null?`<div class="won"><b style="color:${RC[ITEMS[w][2]]}">${RAR[ITEMS[w][2]]}</b> · ${ITEMS[w][1]}<div class="mu">${ITEMS[w][3]}</div></div>`:''}</div>
+  <div class="card"><h3>Витрина · ${s.shelf.length}/6</h3><div class="shelf">${Array.from({length:6},(_,i)=>{const k=s.shelf[i];return k==null?`<div class="slot"></div>`:`<div class="slot on" style="--rc:${RC[ITEMS[k][2]]}" onclick="unshelve(${i})" title="Снять">${ITEMS[k][0]}</div>`}).join('')}</div></div>
+  <div class="card"><h3>Коллекция</h3>${ks.length?`<div class="itg">${ks.map(k=>`<div class="itm" style="--rc:${RC[ITEMS[k][2]]}"><div class="ic">${ITEMS[k][0]}</div><b>${ITEMS[k][1]}</b><div class="mu" style="color:${RC[ITEMS[k][2]]}">${RAR[ITEMS[k][2]]} · ×${g[k]}</div><div class="row" style="justify-content:center;margin:10px 0 0"><button class="g" onclick="sellItem(${k})">Продать +${RV[ITEMS[k][2]]}</button><button class="g" onclick="shelve(${k})">На витрину</button></div></div>`).join('')}</div><div class="row"><button class="g" onclick="sellDupes()">Продать дубликаты</button></div>`:'<p class="mu">Пока пусто. Забери монеты и крути!</p>'}</div>
+  <div class="card"><h3>Окупаемость</h3><div class="row2"><span>Потрачено</span><b>${s.spent} 🪙</b></div><div class="row2"><span>Заработано продажей</span><b>${s.earned} 🪙</b></div><div class="bar"><i style="width:${s.spent?Math.min(100,s.earned/s.spent*100):0}%"></i></div><p class="mu" style="margin-top:10px">${s.earned>=s.spent?'Ты в плюсе':'Пока в минусе'} · Прокрутов: ${s.spins}</p></div>`}
 const ST={list:[],i:-1,on:false};let fd=null;
 const parseT=s=>{s=String(s).trim();if(s.includes(':')){const[m,x]=s.split(':');return Math.max(0,(+m||0)*60+(+x||0))}return Math.max(0,+s||0)};
 function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2400)}
@@ -830,7 +1016,7 @@ function storyGo(i){si=i;showS()}
 function showS(){
   const s=SL[si],st=$('st'),last=si===SL.length-1;
   st.innerHTML=`<div class="sw"><div class="sbars">${SL.map((x,i)=>`<i class="${i<si||(i===si&&last)?'done':i===si?'cur':''}" style="--dur:${x.dur||6}s"><b></b></i>`).join('')}</div><button class="sx" onclick="closeStory()">✕</button><div class="sl ${s.t}">${s.h}</div></div>`;
-  count(st);stSync();const c=st.querySelector('.cur b');if(c)c.addEventListener('animationend',nextS,{once:true})
+  count(st);hydrate();stSync();const c=st.querySelector('.cur b');if(c)c.addEventListener('animationend',nextS,{once:true})
 }
 function nextS(){if(si<SL.length-1){si++;showS()}}
 function prevS(){if(si>0){si--;showS()}}
@@ -843,25 +1029,25 @@ document.addEventListener('keydown',e=>{if(!st.classList.contains('on'))return;i
 const dbp=new Promise(res=>{try{const q=indexedDB.open('artist-files',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}});
 const idb=async(mode,k,b)=>{const d=await dbp;if(!d)return null;return new Promise(r=>{try{const s=d.transaction('f',mode==='get'?'readonly':'readwrite').objectStore('f');const q=mode==='get'?s.get(k):mode==='put'?s.put(b,k):s.delete(k);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)}catch(e){r(null)}})};
 const urls={};
-async function url(k){if(!urls[k]){const b=await idb('get',k);if(!b)return null;urls[k]=URL.createObjectURL(b)}return urls[k]}
+async function url(k){if(!urls[k]){let b=await idb('get',k);if(!b)return null;if(k[0]==='c'&&b.size>450000){const s=await shrink(b,720);if(s&&s.size<b.size){b=s;idb('put',k,s)}}urls[k]=URL.createObjectURL(b)}return urls[k]}
 function hydrate(){document.querySelectorAll('img[data-f]').forEach(async el=>{const u=await url(el.dataset.f);if(u)el.src=u})}
 async function addRel(){
   const t=$('rt').value.trim();if(!t){$('rt').focus();return}
-  const names=$('rtr').value.split(',').map(x=>x.trim()).filter(Boolean);
+  const names=$('rtr').value.split(/,(?![^(\[]*[)\]])/).map(x=>x.trim()).filter(Boolean);
   const files=[...$('ra').files],cov=$('rc').files[0],id=uid();
   const n=Math.max(names.length,files.length,1),tracks=[];
   for(let i=0;i<n;i++){
     const f=files[i],tid=uid();
-    const name=names[i]||(f?f.name.replace(/\.[^.]+$/,''):t);
+    let name=names[i]||(f?f.name.replace(/\.[^.]+$/,''):t),feat='';const fx_=name.match(/\s*[(\[]\s*(?:feat\.?|ft\.?|при уч\.?)\s*([^)\]]+)[)\]]\s*$/i);if(fx_){feat=fx_[1].trim();name=name.replace(fx_[0],'').trim()||t}
     if(f)await idb('put','a:'+tid,f);
-    tracks.push({id:tid,name,ratings:{},audio:f?f.name:''});
+    tracks.push({id:tid,name,feat,ratings:{},audio:f?f.name:''});
   }
-  if(cov)await idb('put','c:'+id,cov);
+  if(cov)await idb('put','c:'+id,await shrink(cov,720));
   S.releases.unshift({id,title:t,type:$('rk').value,genre:$('rg').value.trim(),d:$('rd').value?new Date($('rd').value).getTime():Date.now(),cover:!!cov,tracks});
   save();render();
 }
 async function upAudio(rid,tid,f){if(!f)return;await idb('put','a:'+tid,f);delete urls['a:'+tid];S.releases.find(r=>r.id===rid).tracks.find(t=>t.id===tid).audio=f.name;save();render()}
-async function upCover(rid,f){if(!f)return;await idb('put','c:'+rid,f);delete urls['c:'+rid];S.releases.find(r=>r.id===rid).cover=true;save();render()}
+async function upCover(rid,f){if(!f)return;await idb('put','c:'+rid,await shrink(f,720));delete urls['c:'+rid];S.releases.find(r=>r.id===rid).cover=true;save();render()}
 async function play(rid,tid){const u=await url('a:'+tid);if(!u)return;const r=S.releases.find(r=>r.id===rid),t=r.tracks.find(t=>t.id===tid);$('pt').textContent=t.name;cur=tid;curR=rid;render();pcov(r);$('ps').textContent=r.title+' · '+r.type;const a=$('pa');a.src=u;a.play().catch(()=>{})}
 function delRel(id){const r=S.releases.find(r=>r.id===id);if(r){idb('del','c:'+id);r.tracks.forEach(t=>idb('del','a:'+t.id))}S.releases=S.releases.filter(r=>r.id!==id);save();render()}
 function addRater(){const n=$('rn').value.trim();if(!n||S.raters.includes(n))return;S.raters.push(n);rater=n;save();render()}
@@ -887,15 +1073,15 @@ function renderModal(){
   const r=S.releases.find(x=>x.id===op.r),t=r&&r.tracks.find(x=>x.id===op.t);if(!t){op=null;return renderModal()}
   const a=trAvg(t),from=prevAvg==null?0:prevAvg,idx=r.tracks.indexOf(t),pl=cur===t.id&&!$('pa').paused;
   md.innerHTML=`${r.cover?`<img class="bgc" data-f="c:${r.id}" alt="">`:`<div class="bgc" style="${ph(r.title)}"></div>`}<div class="sheet"><button class="x" onclick="closeT()">✕</button>
-  <div class="mc"><div class="cv big" style="${r.cover?'':ph(r.title)}">${r.cover?`<img data-f="c:${r.id}" alt="">`:esc((t.name[0]||'♪').toUpperCase())}</div>
-  <div><span class="tag">${esc(r.type)} · трек ${idx+1} из ${r.tracks.length}</span><h2 class="tt">${esc(t.name)}</h2><div class="mu">${esc(r.title)}</div>
+  <div class="mc"><div class="cv big" style="${r.cover?'':ph(r.title)}">${r.cover?`<img loading="lazy" decoding="async" data-f="c:${r.id}" alt="">`:esc((t.name[0]||'♪').toUpperCase())}</div>
+  <div><span class="tag">${esc(r.type)} · трек ${idx+1} из ${r.tracks.length}</span><h2 class="tt">${esc(t.name)}</h2><div class="featrow"><span class="mu">feat.</span><input class="fi" list="fl" value="${esc(t.feat||'')}" placeholder="Участники через запятую" onchange="setFeat('${r.id}','${t.id}',this.value)"></div><datalist id="fl">${collabs().map(x=>`<option>${esc(x)}</option>`).join('')}</datalist><div class="mu">${esc(r.title)}</div>
   ${t.audio?`${stbox(r,t)}<canvas id="vz" class="vz" width="640" height="90"></canvas><div class="pp"><button id="mp" class="bigplay${pl?' on':''}" onclick="togglePlay()">${pl?'❚❚':'▶'}</button><div style="flex:1"><input id="ms" type="range" min="0" max="1000" value="0" oninput="seek(this.value)" style="width:100%"><div id="mt" class="mu" style="margin-top:6px">0:00</div></div></div>`:`<label class="drop">+ Загрузить аудио<input type="file" accept="audio/*" hidden onchange="upAudio('${r.id}','${t.id}',this.files[0])"></label>`}</div></div>
   <div class="rate"><div><div class="mu">СРЕДНЯЯ ОЦЕНКА</div><div class="avn"><span id="av">${a===null?'—':a.toFixed(1)}</span><small>/10</small></div><div class="vibe">${vibe(a)}</div><div class="mu" style="margin-top:8px">${Object.keys(t.ratings||{}).length} из ${S.raters.length} оценили</div></div>
   <div>${S.raters.map((w,ri)=>{const v=(t.ratings||{})[w]||0;return `<div class="wr"><div class="wn">${esc(w)}</div>${segs(v,i=>`rateAt('${r.id}','${t.id}',${ri},${i})`)}<b class="wv">${v||'—'}</b></div>`}).join('')}<div class="mu">Нажми на столбик, чтобы поставить оценку. Повторное нажатие снимает её.</div></div></div>
   <div class="nav2"><button class="g" onclick="stepT(-1)">← прошлый</button><button class="g" onclick="stepT(1)">следующий →</button></div></div>`;
   md.className='on'+(fresh?' fresh':'');if(fresh){fresh=false;setTimeout(()=>md.classList.remove('fresh'),900)}
   const el=$('av');if(a!==null){const t0=performance.now();(function f(n){const k=Math.min((n-t0)/700,1);el.textContent=(from+(a-from)*(1-Math.pow(1-k,3))).toFixed(1);if(k<1)requestAnimationFrame(f)})(t0)}
-  md.style.setProperty('--lvl',(a||0)/10);prevAvg=a;hydrate();syncSeek();
+  md.style.setProperty('--lvl',(a||0)/10);prevAvg=a;hydrate();syncSeek();vzStart();
 }
 function rateAt(rid,tid,ri,v){const t=S.releases.find(r=>r.id===rid).tracks.find(t=>t.id===tid),w=S.raters[ri];prevAvg=trAvg(t);if(!t.ratings)t.ratings={};if(t.ratings[w]===v)delete t.ratings[w];else t.ratings[w]=v;save();render();if(t.ratings[w]===10)burst()}
 function togglePlay(){const a=$('pa');if(cur===op.t&&a.src){a.paused?a.play():a.pause()}else play(op.r,op.t)}
@@ -908,21 +1094,22 @@ function initViz(){if(ac){if(ac.state==='suspended')ac.resume();return}try{ac=ne
 pa.addEventListener('play',initViz);
 function vizLoop(){
   const c=$('vz');
-  if(c){const x=c.getContext('2d'),W=c.width,H=c.height,n=48,t=performance.now()/1000,live=!!(an&&op&&cur===op.t&&!pa.paused);
+  if(c){const x=c.getContext('2d'),W=c.width,H=c.height,n=LITE?24:48,t=performance.now()/1000,live=!!(an&&op&&cur===op.t&&!pa.paused);
     x.clearRect(0,0,W,H);if(live)an.getByteFrequencyData(vdat);
     const g=x.createLinearGradient(0,H,0,0);g.addColorStop(0,'#1e4fd0');g.addColorStop(1,'#bfe4ff');x.fillStyle=g;let sum=0;
     for(let i=0;i<n;i++){const v=live?vdat[Math.floor(i*vdat.length*.8/n)]/255:.07+.05*Math.sin(t*2+i*.5);sum+=v;const bh=Math.max(5,v*H*.95),w=W/n;x.beginPath();(x.roundRect||x.rect).call(x,i*w+2,H-bh,w-4,bh,5);x.fill()}
     $('md').style.setProperty('--pulse',live?(sum/n).toFixed(3):0)}
-  requestAnimationFrame(vizLoop)}
-vizLoop();
+  if($('vz'))requestAnimationFrame(vizLoop);else vzRun=false}
+let vzRun=false;
+function vzStart(){if(!vzRun){vzRun=true;vizLoop()}}
 function burst(){const m=$('md');for(let i=0;i<30;i++){const s=document.createElement('i');s.className='sp';const a=Math.random()*6.28,d=140+Math.random()*260;s.style.cssText=`--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;left:50%;top:38%;background:hsl(${185+Math.random()*45} 55% ${68+Math.random()*20}%);box-shadow:0 0 10px hsl(205 60% 80%)`;m.appendChild(s);setTimeout(()=>s.remove(),1200)}}
 pa.addEventListener('ended',()=>{if(ST.on){if(ST.list.length){ST.i=(ST.i+1)%ST.list.length;stPlay(ST.list[ST.i])}return}const r=S.releases.find(x=>x.id===curR);if(!r)return;const i=r.tracks.findIndex(x=>x.id===cur),n=r.tracks.slice(i+1).find(x=>x.audio);if(n){if(op&&op.t===cur){op.t=n.id;prevAvg=null;fresh=true}play(r.id,n.id)}});
-document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.rel');document.querySelectorAll('.rel.tl').forEach(x=>{if(x!==c){x.classList.remove('tl');x.style.transform=''}});if(!c)return;const b=c.getBoundingClientRect(),px=(e.clientX-b.left)/b.width-.5,py=(e.clientY-b.top)/b.height-.5;c.classList.add('tl');c.style.transform=`perspective(900px) rotateY(${px*9}deg) rotateX(${-py*9}deg) translateY(-8px)`});
+document.addEventListener('mousemove',e=>{if(LITE)return;const c=e.target.closest&&e.target.closest('.rel');document.querySelectorAll('.rel.tl').forEach(x=>{if(x!==c){x.classList.remove('tl');x.style.transform=''}});if(!c)return;const b=c.getBoundingClientRect(),px=(e.clientX-b.left)/b.width-.5,py=(e.clientY-b.top)/b.height-.5;c.classList.add('tl');c.style.transform=`perspective(900px) rotateY(${px*9}deg) rotateX(${-py*9}deg) translateY(-8px)`});
 document.addEventListener('keydown',e=>{if(!op)return;if(e.key==='Escape')closeT();const tg=(e.target.tagName||'');if(tg==='INPUT'||tg==='SELECT')return;if(e.key===' '){e.preventDefault();const r=S.releases.find(x=>x.id===op.r),t=r&&r.tracks.find(x=>x.id===op.t);if(t&&t.audio)togglePlay()}if(e.key==='ArrowRight')stepT(1);if(e.key==='ArrowLeft')stepT(-1);if(/^[0-9]$/.test(e.key)&&S.raters.length){const r=S.releases.find(x=>x.id===op.r);rateAt(op.r,op.t,Math.max(0,S.raters.indexOf(rater)),e.key==='0'?10:+e.key)}});
-(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.style.cssText='position:absolute;inset:0;width:100%;height:100%';document.querySelector('.amb').prepend(c);const x=c.getContext('2d');let W,H,P=[],mx=.5;
+(()=>{if(LITE||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.style.cssText='position:absolute;inset:0;width:100%;height:100%';document.querySelector('.amb').prepend(c);const x=c.getContext('2d');let W,H,P=[],mx=.5;
 const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:Math.min(70,Math.floor(W*H/20000))},()=>({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.8,s:.15+Math.random()*.4,p:Math.random()*6.28,z:.3+Math.random()}))};rs();addEventListener('resize',rs);addEventListener('mousemove',e=>mx=e.clientX/W);
 (function f(t){x.clearRect(0,0,W,H);for(const p of P){p.y-=p.s*p.z;p.x+=Math.sin(t/2000+p.p)*.25+(mx-.5)*.3*p.z;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}x.beginPath();x.fillStyle=`rgba(${120+p.z*80|0},${190+p.z*40|0},255,${.15+p.z*.4})`;x.shadowBlur=12;x.shadowColor='#4a9bff';x.arc(p.x,p.y,p.r*p.z+.4,0,6.3);x.fill()}requestAnimationFrame(f)})(0)})();
-document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.card,.rel');if(!c)return;const b=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-b.left)+'px');c.style.setProperty('--my',(e.clientY-b.top)+'px')});
+document.addEventListener('mousemove',e=>{if(LITE)return;const c=e.target.closest&&e.target.closest('.card,.rel');if(!c)return;const b=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-b.left)+'px');c.style.setProperty('--my',(e.clientY-b.top)+'px')});
 document.documentElement.lang=LANG;
 new MutationObserver(ms=>{if(LANG==='ru')return;ms.forEach(m=>{m.addedNodes.forEach(trNode);if(m.type==='characterData')trNode(m.target)})}).observe(document.body,{childList:true,subtree:true,characterData:true});
 render();trNode(document.body);
