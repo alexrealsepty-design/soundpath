@@ -1,1 +1,7 @@
-{ "appId": "app.soundpath", "appName": "SoundPath", "webDir": "www" }
+{
+  "appId": "app.soundpath",
+  "appName": "SoundPath",
+  "webDir": "www",
+  "backgroundColor": "#01030f",
+  "android": { "backgroundColor": "#01030f" }
+}

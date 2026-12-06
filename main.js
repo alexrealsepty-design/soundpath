@@ -1,6 +1,6 @@
 const {app,BrowserWindow,Menu}=require('electron');
 function createWindow(){
-  const win=new BrowserWindow({width:1100,height:800,title:'SoundPath',backgroundColor:'#0a1224'});
+  const win=new BrowserWindow({width:1100,height:800,title:'SoundPath',backgroundColor:'#01030f'});
   Menu.setApplicationMenu(null);
   win.loadFile('www/index.html');
 }
