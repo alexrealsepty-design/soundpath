@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#01030f">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>SoundPath</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -272,6 +276,43 @@ html.lite .ring,html.lite .spark,html.lite .sn,html.lite .avn,html.lite .rankt,h
 html.lite .flame,html.lite .capsule,html.lite .orb2,html.lite .bigplay.on,html.lite .cal i,html.lite .ch,html.lite .s.on,html.lite .trk.playing,html.lite .hint.flip{animation:none!important}
 html.lite #app.in>*,html.lite .in .grid>.rel{animation:fadeq .25s both!important}@keyframes fadeq{from{opacity:0}}
 html.lite .rel:hover,html.lite .capsule:hover{transform:none}html.lite *{transition-duration:.12s!important}html.lite #md{background:#02060f}
+
+/* референсы: мозаика воды + электро-синие кляксы */
+#mz{position:fixed;inset:0;width:100%;height:100%;z-index:-3;image-rendering:pixelated;image-rendering:crisp-edges}
+#mzg{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(#0000008c,#00000066),linear-gradient(#0000004a 1px,transparent 1px) 0 0/var(--t,10px) var(--t,10px),linear-gradient(90deg,#0000004a 1px,transparent 1px) 0 0/var(--t,10px) var(--t,10px)}
+.amb{display:none}
+.card,.rel,.sheet{background:linear-gradient(160deg,#050c36e8,#01030ff0);border:1px solid #cfe0ff33;box-shadow:0 24px 50px -30px #000}
+aside{background:#01030fe8}#pl{background:#01030ff4;border:1px solid #cfe0ff33}
+.b{background:linear-gradient(135deg,#2a2aff,#0000ff);color:#fff;box-shadow:0 10px 28px -10px #0000ffcc,inset 0 1px 0 #ffffff55}
+.nv.on{background:#0000ff;color:#fff;box-shadow:0 8px 30px -8px #0000ff}.nv.on svg{color:#fff;filter:none}
+.play,.bigplay,.step .n,.logo,.av{background:linear-gradient(135deg,#2a2aff,#0000ff);color:#fff}.logo svg{stroke:#fff}
+.bar i{background:linear-gradient(90deg,#0000ff,#5a8bff,#cfe4ff)}
+.hero,.hero2,.strk{--tx:#05082a;--mu:#2e3c85;--cy:#0000ff;--bd:#05082a22;color:#05082a;background:#fff!important;border:1.5px solid #05082a;box-shadow:7px 7px 0 #0000ff;overflow:hidden}
+.hero::before,.hero2::before,.strk::before,.hero::after,.hero2::after,.strk::after{display:none}
+.hero>*:not(.spl),.hero2>*:not(.spl),.strk>*:not(.spl),.capsule>*:not(.spl),.hint>*:not(.spl){position:relative;z-index:1}
+.hero .pill{color:#0000ff;background:#0000ff12;border-color:#0000ff44}.r0{stroke:#05082a14}#rg stop:first-child{stop-color:#0000ff}#rg stop:last-child{stop-color:#4a7bff}
+.ring{filter:none}.hero2 .rankt{background:linear-gradient(180deg,#0000ff,#25257a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:none}
+.strk .sn{background:linear-gradient(180deg,#0000ff,#3a3aa8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:none}.strk .bar{background:#05082a14}.strk .bar i{box-shadow:none}
+.hero2 .mu b,.hero2 b{color:#0000ff}
+.spl{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}.spl svg{position:absolute;overflow:visible}
+.spl .spa{width:360px;height:360px;right:-130px;bottom:-150px}.spl .spb{width:300px;height:300px;left:-120px;top:-130px}
+.capsule,.hint{overflow:hidden}.capsule .spl .a,.hint .spl .spa{opacity:.85}
+.sl>.spl{position:absolute;inset:0;z-index:1}.sl .spl .spa{width:560px;height:560px;right:-230px;bottom:-210px}.sl .spl .spb{width:460px;height:460px;left:-210px;top:-170px}
+.t2{background:#fff;color:#05082a}.t4{background:#0a0af0;color:#fff}.t2::before,.t2::after,.t4::before,.t4::after{display:none}
+.t0{background:linear-gradient(#0000004d 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,#0000004d 1px,transparent 1px) 0 0/16px 16px,linear-gradient(160deg,#000 10%,#0a2a8c 130%)}
+.t1{background:linear-gradient(#0000004d 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,#0000004d 1px,transparent 1px) 0 0/16px 16px,linear-gradient(160deg,#030a3a,#1f4fd8 130%)}
+.t3{background:linear-gradient(#0000004d 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,#0000004d 1px,transparent 1px) 0 0/16px 16px,linear-gradient(160deg,#000,#0b1d66)}
+.pctl{display:flex;gap:6px;flex:none}.pctl button{border:1px solid #cfe0ff33;background:#ffffff0d;color:#fff;border-radius:12px;padding:8px 10px;font:600 12px Onest,sans-serif;cursor:pointer}.pctl button.on{background:#0000ff;border-color:#0000ff}
+@media(max-width:860px){.pi{flex:0 0 70px}.pctl button{padding:7px 8px}.spl .spa{width:260px;height:260px;right:-100px;bottom:-110px}.spl .spb{width:220px;height:220px}}
+html.lite .hero,html.lite .hero2,html.lite .strk{background:#fff!important;box-shadow:4px 4px 0 #0000ff}html.lite .strk .sn,html.lite .hero2 .rankt{filter:none}
+html.lite .card,html.lite .rel,html.lite .sheet{background:#050c32}
+.app{grid-template-columns:240px minmax(0,1fr)}main{min-width:0}.marq{max-width:100%}
+@media(max-width:860px){main{max-width:100vw}}
+.spl .spa{width:470px;height:470px;right:-170px;bottom:-190px}.spl .spb{width:380px;height:380px;left:-150px;top:-160px}
+@media(max-width:860px){#ps{display:none}.pi{flex:0 0 60px}#pt{font-size:12px}#pl{gap:8px}.daily .nm{flex:1 1 140px;min-width:0}.daily .b{width:100%}.dn{font-size:17px}.spl .spa{width:340px;height:340px;right:-120px;bottom:-130px}.spl .spb{width:260px;height:260px;left:-100px;top:-100px}}
+html{background:#01030f;overscroll-behavior:none}
+.tpls{display:flex;flex-wrap:wrap;gap:10px}.chipb{border:1px solid #cfe0ff33;background:#ffffff0d;color:#fff;border-radius:999px;padding:9px 16px;font:600 14px Onest,sans-serif;cursor:pointer;transition:background .3s}.chipb:hover{background:#0000ff66}.chipb.got{background:#0000ff;border-color:#0000ff;cursor:default}
+.gin{width:96px;padding:4px 8px;border-radius:10px;margin-left:6px;font-size:14px}
 </style>
 </head>
 <body>
@@ -280,7 +321,7 @@ html.lite .rel:hover,html.lite .capsule:hover{transform:none}html.lite *{transit
 <div class="app"><aside><div class="brand"><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 3v18M16 8v8M20 11v2"/></svg></div>SoundPath</div><nav id="nav"></nav><div class="me" id="me"></div></aside><main id="app"></main></div>
 <div id="md"></div>
 <div id="st"></div>
-<div id="pl"><img id="pc" alt=""><div class="pi"><div id="pt">Ничего не играет</div><div class="mu" id="ps">Выбери трек в «Релизах»</div></div><audio id="pa" controls></audio></div>
+<div id="pl"><img id="pc" alt=""><div class="pi"><div id="pt">Ничего не играет</div><div class="mu" id="ps">Выбери трек в «Релизах»</div></div><div class="pctl"><button onclick="prevTrack()" title="Назад">⏮</button><button onclick="nextTrack()" title="Дальше">⏭</button><button id="pm" onclick="cycleMode()" title="Режим">Релиз</button></div><audio id="pa" controls></audio></div>
 <script>
 const KEY='artist-app-v1';
 let S={releases:[],metrics:[],raters:['Друг 1'],artist:'Артист',awards:[],daily:{days:[],coll:[]},lang:'ru',perf:'auto',slots:{coins:3,last:'',spins:0,spent:0,earned:0,sells:0,legend:0,inv:[],shelf:[],seen:[]}};
@@ -327,14 +368,14 @@ function advice(){
 
 const ic={home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',rel:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',st:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',sl:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 5v14M16 5v14"/>',dy:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',wr:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
 const I=n=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[n]}</svg>`;
-const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%60;return 205+h};
-const ph=t=>{const x=hue(t);return `background:linear-gradient(135deg,hsl(${x} 75% 40%),hsl(${x+35} 80% 55%))`};
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%28;return 208+h};
+const ph=t=>{const x=hue(t);return `background:linear-gradient(135deg,hsl(${x} 75% 40%),hsl(${x+16} 85% 52%))`};
 function render(){
   $('nav').innerHTML=[['home','Главная'],['rel','Релизы'],['st','Статистика'],['sl','Слоты'],['dy','Стрик'],['wr','Итоги'],['me','Профиль']].map(([k,l])=>`<button class="nv ${tab===k?'on':''}" onclick="go('${k}')">${I(k)}<span>${l}</span></button>`).join('');
   $('me').innerHTML=`<div class="av">${esc((S.artist[0]||'A').toUpperCase())}</div><div><b>${esc(S.artist)}</b><div class="mu">артист</div></div>`;
   $('app').className=fx?'in':'';
   $('app').innerHTML=({home:homeView,rel:relView,st:stView,sl:slView,dy:dyView,wr:wrView,me:meView})[tab]();
-  hydrate();if(fx)count();fx=false;justGot=false;if(op)renderModal();
+  hydrate();if(fx)count();fx=false;justGot=false;if(op)renderModal();updPm();decorate();
 }
 const go=k=>{tab=k;fx=true;render();scrollTo(0,0)};
 function homeView(){
@@ -352,7 +393,7 @@ function homeView(){
   <div class="card"><h3>Советы</h3>${ad.length?ad.map(a=>`<div class="tip">${a}</div>`).join(''):'<p class="mu">Советы появятся, когда будет больше данных.</p>'}</div>`;
 }
 function relView(){
-  let h=`<div class="head"><div><h1>Релизы</h1><p class="mu">Загружай музыку и собирай оценки</p></div></div>
+  let h=`<div class="head"><div><h1>Релизы</h1><p class="mu">Загружай музыку и собирай оценки</p></div><div class="row" style="margin:0"><button class="b" onclick="playAll(false)">▶ Слушать всё</button><button class="g" onclick="playAll(true)">🔀 Вперемешку</button></div></div>
   <details class="card" ${S.releases.length?'':'open'}><summary>＋ Новый релиз</summary>
   <div class="row"><input id="rt" placeholder="Название релиза" style="flex:1;min-width:180px"><select id="rk"><option>Сингл</option><option>EP</option><option>Альбом</option></select></div>
   <div class="row"><input id="rtr" placeholder="Названия треков через запятую (необязательно)" style="flex:1;min-width:200px"></div><div class="row"><input id="rg" list="gl" placeholder="Жанр (рэп, поп, рок…)" style="flex:1;min-width:180px"><label class="mu">Дата релиза <input id="rd" type="date"></label></div><datalist id="gl">${GENRES.map(g=>`<option>${g}</option>`).join('')}</datalist>
@@ -372,15 +413,22 @@ function relView(){
   return h+'</div>'+(S.releases.length?'':'<p class="mu" style="text-align:center;padding:24px">Пока нет релизов. Создай первый выше.</p>');
 }
 function spark(v){if(v.length<2)return '<p class="mu" style="margin:14px 0">График появится после двух записей</p>';const mx=Math.max(...v),mn=Math.min(...v),r=mx-mn||1,l=v.map((x,i)=>(i/(v.length-1)*300)+','+(64-(x-mn)/r*54)).join(' ');return `<svg class="spark" viewBox="0 0 300 70" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f66b8" stop-opacity=".45"/><stop offset="1" stop-color="#3f66b8" stop-opacity="0"/></linearGradient></defs><polygon points="0,70 ${l} 300,70" fill="url(#sg)"/><polyline points="${l}" fill="none" stroke="#8fbbe6" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`}
+const TPL=[['plays','🎧','Прослушивания','total',10000],['listeners','👥','Слушатели в месяц','total',1000],['followers','➕','Подписчики','total',500],['likes','❤️','Лайки','total',1000],['saves','🔖','Добавления в плейлисты','total',200],['shares','🔁','Репосты','total',100],['comments','💬','Комментарии','total',100],['minutes','⏱','Минуты прослушивания','total',50000],['income','💰','Доход','sum',50000],['shows','🎤','Концерты','sum',10],['videos','🎬','Клипы и ролики','sum',5],['press','📰','Упоминания в медиа','sum',5]];
+const unitOf=m=>m.k==='income'?({ru:'₽',en:'$',uk:'₴'}[LANG]||'₽'):'';
+function addTpl(k){const t=TPL.find(x=>x[0]===k);if(!t||S.metrics.some(m=>m.k===k))return;S.metrics.push({id:uid(),k,i:t[1],name:t[2],t:t[3],goal:t[4],vals:[]});save();render()}
+function setGoal(id,v){S.metrics.find(m=>m.id===id).goal=parseFloat(v)||0;save();render()}
+function yearStat(m){const v=m.vals.filter(x=>vy(x)===wy);if(!v.length)return null;const bf=m.vals.filter(x=>vy(x)<wy),end=v[v.length-1].v,base=bf.length?bf[bf.length-1].v:(m.t==='sum'?0:v[0].v);return{end,gain:end-base,n:v.length}}
 function stView(){
+  const has=k=>S.metrics.some(m=>m.k===k);
   let h=`<div class="head"><div><h1>Статистика</h1><p class="mu">Следи за цифрами и целями</p></div></div>
-  <div class="card"><h3>Новая цифра</h3><div class="row" style="margin:0"><input id="mn" placeholder="Например: прослушивания" style="flex:1;min-width:170px"><input id="mg" type="number" placeholder="Цель" style="width:120px"><button class="b" onclick="addMetric()">Добавить</button></div></div>`;
-  if(!S.metrics.length)h+='<p class="mu" style="text-align:center;padding:24px">Добавь цифры: прослушивания, подписчики, доход, концерты…</p>';
+  <div class="card"><h3>Готовые поля</h3><p class="mu" style="margin:0 0 12px">Выбери нужные, и они попадут в итоги года.</p><div class="tpls">${TPL.map(t=>`<button class="chipb${has(t[0])?' got':''}" onclick="addTpl('${t[0]}')">${t[1]} <span>${t[2]}</span></button>`).join('')}</div></div>
+  <div class="card"><h3>Своя цифра</h3><div class="row" style="margin:0"><input id="mn" placeholder="Например: прослушивания" style="flex:1;min-width:170px"><input id="mg" type="number" placeholder="Цель" style="width:120px"><button class="b" onclick="addMetric()">Добавить</button></div></div>`;
+  if(!S.metrics.length)h+='<p class="mu" style="text-align:center;padding:24px">Выбери готовые поля выше или добавь свою цифру.</p>';
   S.metrics.forEach(m=>{
-    const vs=m.vals.map(x=>x.v),last=vs.length?vs[vs.length-1]:0,p=m.goal>0?Math.min(last/m.goal,1)*100:0,dl=vs.length>1?last-vs[vs.length-2]:null;
-    h+=`<div class="card"><div class="mt"><div><div class="mu">${esc(m.name)}</div><div class="mv"><span class="cnt" data-v="${last}">${last}</span></div></div><div style="text-align:right">${dl===null?'':`<span class="chip ${dl>=0?'up':'down'}">${dl>=0?'▲':'▼'} ${Math.abs(dl)}</span>`}<div><button class="g" style="margin-top:8px" onclick="delMetric('${m.id}')">✕</button></div></div></div>
-    ${spark(vs)}<div class="row2 mu"><span>Цель: ${m.goal||'—'}</span><b>${Math.round(p)}%</b></div><div class="bar"><i style="width:${p}%"></i></div>
-    <div class="row"><input id="v${m.id}" type="number" placeholder="Новое значение" style="width:170px"><button class="b" onclick="addVal('${m.id}')">Записать</button></div></div>`;
+    const vs=m.vals.map(x=>x.v),last=vs.length?vs[vs.length-1]:0,p=m.goal>0?Math.min(last/m.goal,1)*100:0,dl=vs.length>1?last-vs[vs.length-2]:null,u=unitOf(m),sm=m.t==='sum';
+    h+=`<div class="card"><div class="mt"><div><div class="mu">${m.i||'📊'} <span>${esc(m.name)}</span></div><div class="mv"><span class="cnt" data-v="${last}">${last}</span>${u}</div></div><div style="text-align:right">${dl===null?'':`<span class="chip ${dl>=0?'up':'down'}">${dl>=0?'▲':'▼'} ${Math.abs(dl)}</span>`}<div><button class="g" style="margin-top:8px" onclick="delMetric('${m.id}')">✕</button></div></div></div>
+    ${spark(vs)}<div class="row2 mu"><span>Цель: <input class="gin" type="number" value="${m.goal||''}" placeholder="—" onchange="setGoal('${m.id}',this.value)"></span><b>${Math.round(p)}%</b></div><div class="bar"><i style="width:${p}%"></i></div>
+    <div class="row"><input id="v${m.id}" type="number" placeholder="${sm?'Сколько добавить':'Новое значение'}" style="width:170px"><button class="b" onclick="addVal('${m.id}')">${sm?'Добавить':'Записать'}</button></div></div>`;
   });
   return h;
 }
@@ -487,6 +535,10 @@ function extraSlides(d){
   if(gl.length){const ok=gl.filter(m=>m.vals.length&&m.vals[m.vals.length-1].v>=m.goal).length;X.push({t:'t3',h:`<div class="sk">Цели</div><div class="sm">Выполнено целей</div><div class="sh"><span class="cnt" data-v="${ok}">0</span><span style="opacity:.5"> / ${gl.length}</span></div><p class="sp2">${ok===gl.length?'Все цели взяты!':ok?'Есть чем гордиться, остальное — в следующем году.':'Пока ни одной, зато теперь ты знаешь, куда расти.'}</p>`})}
   const mood=d.av===null?'демо, из которого ещё вырастет хит':d.av>=8?'мощный припев и овации в конце':d.av>=6?'ровный бит с отличной кодой':'честное демо с большим потенциалом';
   if(rels.length)X.push({t:'t2',h:`<div class="sk">Если бы твой год был песней</div><div class="sm">${d.tg?esc(d.tg)+': ':'Это был бы '}${mood}</div>`});
+  const ys=S.metrics.map(m=>({m,y:yearStat(m)})).filter(x=>x.y&&x.y.gain!==0);
+  if(ys.length)X.push({t:'t3',dur:8,h:`<div class="sk">Цифры года</div><div class="sm">Твои показатели</div>${ys.slice(0,6).map((x,i)=>row((x.m.i||'📊')+' <span>'+esc(x.m.name)+'</span>',(x.y.gain>=0?'+':'')+x.y.gain+unitOf(x.m)+' <span style="opacity:.6">· всего '+x.y.end+unitOf(x.m)+'</span>',i)).join('')}`});
+  const DED={income:['Заработано за год','t4'],shows:['Концертов за год','t1'],followers:['Новых подписчиков','t0'],plays:['Новых прослушиваний','t4'],likes:['Новых лайков','t1']};
+  ys.forEach(x=>{const dd=DED[x.m.k];if(dd&&x.y.gain>0)X.push({t:dd[1],h:`<div class="sk">${x.m.i} ${dd[0]}</div><div class="sh"><span class="cnt" data-v="${x.y.gain}">0</span><span style="font-size:.4em">${unitOf(x.m)}</span></div><p class="sp2">Всего сейчас: ${x.y.end}${unitOf(x.m)}</p>`})});
   const ft=[];rels.forEach(r=>r.tracks.forEach(t=>{if(feats(t).length)ft.push({r,t,a:trAvg(t)})}));
   if(ft.length){const b=ft.slice().sort((x,y)=>(y.a||0)-(x.a||0))[0];X.push({t:'t4',h:`<div class="sk">Номинация · Лучший фит</div>${ncov(b.r.id)}<div class="sh2">${esc(b.t.name)}</div><p class="sp2">feat. ${esc(b.t.feat)}${b.a!==null?' · ★ '+b.a.toFixed(1):''}</p>`});
     const cc={};ft.forEach(x=>feats(x.t).forEach(n=>cc[n]=(cc[n]||0)+1));const tp=Object.entries(cc).sort((a,b)=>b[1]-a[1])[0];
@@ -856,7 +908,7 @@ SoundPath · Итоги|SoundPath · Recap|SoundPath · Підсумки
 ~Забрать |~Claim |~Забрати 
 ~ монет|~ coins|~ монет
 Сегодня уже получено. Завтра будут новые|Already claimed today. New ones tomorrow|Сьогодні вже отримано. Завтра будуть нові
-~Крутить · 1 🪙|~Spin · 1 🪙|~Крутити · 1 🪙
+~Крутить · |~Spin · |~Крутити · 
 Витрина|Showcase|Вітрина
 ~Витрина · |~Showcase · |~Вітрина · 
 Коллекция|Collection|Колекція
@@ -949,7 +1001,47 @@ SoundPath · Итоги|SoundPath · Recap|SoundPath · Підсумки
 Оценки ниже 7. Спроси друзей, что не зашло, и усиль это.|Ratings are below 7. Ask friends what did not work and fix it.|Оцінки нижчі за 7. Спитай друзів, що не зайшло, і підсиль це.
 Жанров много. Попробуй выбрать один фирменный звук.|Many genres. Try picking one signature sound.|Жанрів багато. Спробуй обрати один фірмовий звук.
 Цифры не записывались, а без них путь не виден. Добавь замеры в «Статистике».|No numbers were logged, and without them the path is invisible. Add metrics in Stats.|Цифри не записувалися, а без них шлях не видно. Додай заміри в «Статистиці».
-Поставь цель на следующий год и запиши её в «Статистику».|Set a goal for next year and add it to Stats.|Постав мету на наступний рік і запиши її в «Статистику».`.split('\n').forEach(l=>{if(!l)return;const[r,e,u]=l.split('|');if(r[0]==='~')TRF.push([r.slice(1),e.replace(/^~/,''),(u||'').replace(/^~/,'')]);else TRD[r]=[e,u]});
+Поставь цель на следующий год и запиши её в «Статистику».|Set a goal for next year and add it to Stats.|Постав мету на наступний рік і запиши її в «Статистику».
+▶ Слушать всё|▶ Play all|▶ Слухати все
+🔀 Вперемешку|🔀 Shuffle|🔀 Упереміш
+Релиз|Release|Реліз
+Все|All|Усі
+Микс|Mix|Мікс
+По релизу|By release|За релізом
+Все треки по порядку|All tracks in order|Усі треки по порядку
+Вперемешку|Shuffled|Упереміш
+Сначала загрузи аудио к трекам|First upload audio to your tracks|Спершу завантаж аудіо до треків
+Назад|Back|Назад
+Дальше|Next|Далі
+Режим|Mode|Режим
+Готовые поля|Ready-made fields|Готові поля
+Выбери нужные, и они попадут в итоги года.|Pick the ones you need and they will go into the year recap.|Обери потрібні, і вони потраплять у підсумки року.
+Своя цифра|Custom metric|Своя цифра
+Выбери готовые поля выше или добавь свою цифру.|Pick ready-made fields above or add your own metric.|Обери готові поля вище або додай свою цифру.
+Сколько добавить|How much to add|Скільки додати
+Прослушивания|Plays|Прослуховування
+Слушатели в месяц|Monthly listeners|Слухачі на місяць
+Подписчики|Followers|Підписники
+Лайки|Likes|Лайки
+Добавления в плейлисты|Playlist adds|Додавання до плейлистів
+Репосты|Reposts|Репости
+Комментарии|Comments|Коментарі
+Минуты прослушивания|Minutes listened|Хвилини прослуховування
+Доход|Income|Дохід
+Концерты|Shows|Концерти
+Клипы и ролики|Videos and clips|Кліпи та ролики
+Упоминания в медиа|Media mentions|Згадки в медіа
+Цифры года|Numbers of the year|Цифри року
+Твои показатели|Your metrics|Твої показники
+Заработано за год|Earned this year|Зароблено за рік
+Концертов за год|Shows this year|Концертів за рік
+Новых подписчиков|New followers|Нових підписників
+Новых прослушиваний|New plays|Нових прослуховувань
+Новых лайков|New likes|Нових лайків
+~· всего |~· total |~· усього 
+~Всего сейчас: |~Total now: |~Усього зараз: 
+~Возврат при продаже в среднем |~Selling returns on average |~Повернення при продажі в середньому 
+~% от цены прокрутки. Окупиться можно только с удачей.|~% of the spin cost. You can only break even with luck.|~% від ціни прокрутки. Окупитися можна лише з вдачею.`.split('\n').forEach(l=>{if(!l)return;const[r,e,u]=l.split('|');if(r[0]==='~')TRF.push([r.slice(1),e.replace(/^~/,''),(u||'').replace(/^~/,'')]);else TRD[r]=[e,u]});
 const EN_POOLS=[[JOKES,["The track is 90% done. Only 90% left.", "The \"just a little more\" mix lasted exactly until the deadline.", "Best rhyme of the year: \"release\" and \"postponed\".", "A folder called \"final_final_edit3\" is art too.", "Inspiration arrived at 3 a.m. Badly timed, as always.", "If nobody likes the track, it is just ahead of its time.", "What matters is not likes, but mom's rating.", "Your friends honestly gave a 10. While you stood next to them.", "Three hours for the verse, three minutes for the chorus. A classic.", "Only the neighbors cannot hear the bass: they are just staying quiet.", "You are not procrastinating, you are \"waiting for the muse\".", "Sounds like a masterpiece in headphones. In speakers: \"meh\".", "The hardest part of a track is naming it.", "Every artist knows: mixing is when it is already too late.", "The \"ideas\" folder keeps growing while \"finished\" pretends everything is fine.", "You are not late with the release, you are in a \"teaser phase\".", "When a track hits, it is talent. When it does not: \"listeners are not ready\".", "The best sound engineer is the one who said \"sounds fine\".", "Three chords and the truth: enough for a whole album.", "The hit idea came in the shower. Nothing to write it with.", "A good chorus is one your downstairs neighbor hums.", "Auto-Tune is not to blame. You just do not like rehearsing.", "Your \"listen later\" playlist is already older than your career.", "A release without a friend's rating is like a concert with no audience.", "You know full well the \"last edit\" is not the last.", "If you can hear your track in your head, that is already success.", "A deadline is the best producer, but pays badly.", "Inspiration loves to show up when the laptop is already closed.", "Do not fear pauses: in music they are notes too.", "Every note was once a draft."]],[Object.values(QUIP),["The rhymes work, and \"beat\" is not only about the heart.", "Even you cannot get the chorus out of your head.", "The guitar went out of tune, but you did not.", "You are too unique for algorithms, and that is fine.", "One synth and half the year is gone.", "Four on the floor and no reason to stop.", "The beat does not hit, it hypnotizes.", "Your heart beats at 174 bpm. That is normal.", "Bass with a steel-toed boot. The neighbors know.", "Loud. Heavy. With love.", "Three chords and no apologies.", "A soft voice, bold feelings.", "You play what is not written, and that is right.", "You write for eternity. Algorithms can wait.", "Your roots are audible, and they like it.", "Soul wide open, story to be continued.", "Rain noise in the mix is not a bug, it is a feature.", "You know how to sound like silence."]],[PRED,["Next year the track you keep \"polishing\" comes out first.", "An unexpected feature awaits. Keep your phone close.", "One of your old tracks suddenly becomes a listener favorite.", "You will finally finish the album. Or at least an EP. Or a single. But you will release something.", "A new goal in Stats will come true faster than you think.", "A new genre appears that you will try \"just out of curiosity\".", "You will give someone a \"10\" and make their day.", "The best idea arrives at the most inconvenient moment. Record voice notes.", "The cover of your next release will be your boldest yet.", "Friends will recognize your tracks from the first sound.", "You will release more than this year, and nobody will be surprised.", "The main event of the year will happen out of the blue. Be ready."]],[TIPS2,["Write ideas down at once: voice notes save hits.", "Show drafts to friends before the release, not after.", "Make the cover as carefully as the track: it is seen first.", "Release on a schedule: listeners love predictability.", "Ask listeners which track hooked them and make more like it.", "Do not delete old demos: new tracks often grow from them.", "Once a month listen to your whole catalog and note what to improve.", "Set goals in numbers: they are easier to check.", "Try a new genre in at least one track a year.", "Rest between releases: fresh ears hear more.", "Share the process: listeners love to see a track being born.", "Log your numbers every month: the trend matters more than single values."]],[HINTS.map(x=>x[1]),["Record the melody on a voice memo right when it comes. In an hour you will not remember it.", "Take an old draft and remix it for yourself.", "Write the chorus before the verse: the mood of the track becomes clearer.", "Make a track from just five sounds. Limits give birth to style.", "Listen to the mix on your phone and in cheap earbuds: that is how most people listen.", "Leave a pause in the track. Silence sounds too.", "Compare your track with a favorite reference at the same volume.", "Let your ears rest: a mix sounds more honest after a break.", "Ask a friend for one word: which track stayed with you? That is your main single.", "Let someone who dislikes your genre listen: the strong points show.", "Do not explain the track while someone listens. Just watch.", "Ask for a rating right after listening, while the impression is fresh.", "Ten minutes of music every day beats five hours once a month.", "Stop work in the middle of an idea: it is easier to start tomorrow.", "Keep a \"do better\" list after every release.", "Release on a schedule, even small things: rhythm beats perfection.", "Show a snippet of the track a week before release: intrigue works.", "Tell the story of how the track was made: people love stories more than ads.", "Make one bright cover: people recognize it before they hear you.", "Share a track with three people today. That is enough to start.", "Listen to something totally unlike you and borrow one technique.", "A walk without headphones returns your ear to the melodies of the city.", "Reread your old ideas. A future hit is often hiding there.", "Even the biggest artist once released a first single.", "Log numbers once a week: the trend matters more than single values.", "Look at the track rated highest. That is your strong side.", "Set a goal so that it can be checked with a number."]]];
 EN_POOLS.forEach(([ru,en])=>ru.forEach((r,i)=>{if(en[i])TRD[r]=[en[i],r]}));
 Object.keys(TRD).forEach(k=>{if(k.length>=9)TRF.push([k,TRD[k][0],TRD[k][1]])});
@@ -969,12 +1061,12 @@ function mcv(rid){const rr=S.releases.find(x=>x.id===rid);return `<div class="mc
 const ITEMS=[['🧦','Носок звукорежиссёра',0,'Пахнет победой и кабелями.'],['🎧','Один наушник',0,'Второй остался в такси.'],['📼','Кассета без обложки',0,'Что на ней — загадка.'],['🥤','Остывший кофе студии',0,'Уже третий за ночь.'],['🧻','Рулон для поп-фильтра',0,'Колготка не пригодилась.'],['🪫','Севшая батарейка',0,'Села прямо перед дублем.'],['🎹','Липкая клавиша',0,'Кто-то пролил сок.'],['🔌','Запутанный провод',0,'Распутывается вечность.'],['📎','Скрепка вдохновения',0,'Держит идеи вместе.'],['🎤','Микрофон из гаража',1,'Звучит почти как студия.'],['🎛','Ручка громкости на 11',1,'Максимум и ещё чуть-чуть.'],['🪩','Мини-диско-шар',1,'Крутится от одного взгляда.'],['🧢','Кепка продюсера',1,'Скрывает бессонницу.'],['📻','Радио из 90-х',1,'Ловит только хиты.'],['💿','Золотой диск (почти)',2,'Позолота слегка облезла.'],['🎸','Гитара соседа',2,'Он ещё не заметил.'],['🥁','Палочка легенды',2,'Подписана кем-то известным.'],['🕶','Очки рок-звезды',2,'Ночью тоже не снимать.'],['👑','Корона трека года',3,'Тяжела, но красива.'],['🏆','Статуэтка из шоколада',3,'Лучшая награда в студии.'],['🚀','Билет на тур по Луне',3,'Гастроли без гравитации.'],['💎','Бриллиантовый плектр',3,'Даже струны звенят дороже.']];
 const EN_F=["Smells like victory and cables.", "The other one stayed in a taxi.", "What is on it remains a mystery.", "Already the third one tonight.", "Tights did not work out.", "Died right before the take.", "Someone spilled juice.", "Takes forever to untangle.", "Holds ideas together.", "Sounds almost like a studio.", "Maximum and a little more.", "Spins from a single glance.", "Hides the sleepless nights.", "Catches only hits.", "The gold is slightly peeling.", "He has not noticed yet.", "Signed by someone famous.", "Do not take them off at night either.", "Heavy but beautiful.", "The best award in the studio.", "A tour without gravity.", "Even the strings ring more expensive."];
 ITEMS.forEach((x,i)=>{if(EN_F[i])TRD[x[3]]=[EN_F[i],x[3]]});
-const RAR=['Обычный','Редкий','Эпический','Легендарный'],RV=[1,3,8,25],RW=[55,28,13,4],RC=['#9fb4d8','#4a9bff','#b57cff','#ffd36b'];
+const RAR=['Обычный','Редкий','Эпический','Легендарный'],RV=[1,3,6,30],RW=[62,27,9,2],COST=3,RC=['#9fb4d8','#4a9bff','#b57cff','#ffd36b'];
 let spinning=false,lastWin=null;
-const dailyAmt=()=>Math.min(10,5+Math.floor(streakNow()/7));
+const dailyAmt=()=>Math.min(12,6+Math.floor(streakNow()/7));
 function claim(){const s=S.slots,k=todayK();if(s.last===k)return;s.last=k;const a=dailyAmt();s.coins+=a;save();render();toast('+'+a+' 🪙')}
-function spin(){const s=S.slots;if(spinning)return;if(s.coins<1){toast('Монеты закончились. Новые придут завтра, или продай что-нибудь');return}
-  spinning=true;s.coins--;s.spins++;s.spent++;let q=Math.random()*100,r=0;for(let i=0;i<4;i++){if(q<RW[i]){r=i;break}q-=RW[i]}
+function spin(){const s=S.slots;if(spinning)return;if(s.coins<COST){toast('Монеты закончились. Новые придут завтра, или продай что-нибудь');return}
+  spinning=true;s.coins-=COST;s.spins++;s.spent+=COST;let q=Math.random()*100,r=0;for(let i=0;i<4;i++){if(q<RW[i]){r=i;break}q-=RW[i]}
   const pool=ITEMS.map((x,i)=>i).filter(i=>ITEMS[i][2]===r),k=pool[Math.floor(Math.random()*pool.length)];
   const rs=[...document.querySelectorAll('.reel i')];let n=0;const sm=document.querySelector('.slotm');if(sm)sm.classList.add('rolling');
   const iv=setInterval(()=>{rs.forEach(e=>e.textContent=ITEMS[Math.floor(Math.random()*ITEMS.length)][0]);if(++n>(LITE?7:15)){clearInterval(iv);rs.forEach(e=>e.textContent=ITEMS[k][0]);setTimeout(()=>{s.inv.push({id:uid(),k,d:Date.now()});if(!s.seen.includes(k))s.seen.push(k);if(r===3)s.legend++;lastWin=k;spinning=false;save();render();if(r>=2)setTimeout(bang,150)},350)}},LITE?110:90)}
@@ -986,10 +1078,26 @@ function shelfMini(){const s=S.slots;if(!s.shelf.length)return '';return `<div c
 function slView(){const s=S.slots,can=s.last!==todayK(),g={};s.inv.forEach(x=>g[x.k]=(g[x.k]||0)+1);const ks=Object.keys(g).map(Number).sort((a,b)=>ITEMS[b][2]-ITEMS[a][2]),w=lastWin;
   return `<div class="head"><div><h1>Слоты</h1><p class="mu">Крути, собирай приколы, продавай или ставь на витрину</p></div></div>
   <div class="card coinbar"><div class="coin">🪙</div><div class="nm"><div class="mu">Монеты</div><div class="dn"><span class="cnt" data-v="${s.coins}">${s.coins}</span></div></div>${can?`<button class="b" onclick="claim()">Забрать ${dailyAmt()} монет</button>`:`<span class="mu">Сегодня уже получено. Завтра будут новые</span>`}</div>
-  <div class="card slotm"><div class="reels">${[0,1,2].map(()=>`<div class="reel"><i>${w!=null?ITEMS[w][0]:'🎰'}</i></div>`).join('')}</div><button class="b" onclick="spin()">Крутить · 1 🪙</button>${w!=null?`<div class="won"><b style="color:${RC[ITEMS[w][2]]}">${RAR[ITEMS[w][2]]}</b> · ${ITEMS[w][1]}<div class="mu">${ITEMS[w][3]}</div></div>`:''}</div>
+  <div class="card slotm"><div class="reels">${[0,1,2].map(()=>`<div class="reel"><i>${w!=null?ITEMS[w][0]:'🎰'}</i></div>`).join('')}</div><button class="b" onclick="spin()">Крутить · ${COST} 🪙</button>${w!=null?`<div class="won"><b style="color:${RC[ITEMS[w][2]]}">${RAR[ITEMS[w][2]]}</b> · ${ITEMS[w][1]}<div class="mu">${ITEMS[w][3]}</div></div>`:''}</div>
   <div class="card"><h3>Витрина · ${s.shelf.length}/6</h3><div class="shelf">${Array.from({length:6},(_,i)=>{const k=s.shelf[i];return k==null?`<div class="slot"></div>`:`<div class="slot on" style="--rc:${RC[ITEMS[k][2]]}" onclick="unshelve(${i})" title="Снять">${ITEMS[k][0]}</div>`}).join('')}</div></div>
   <div class="card"><h3>Коллекция</h3>${ks.length?`<div class="itg">${ks.map(k=>`<div class="itm" style="--rc:${RC[ITEMS[k][2]]}"><div class="ic">${ITEMS[k][0]}</div><b>${ITEMS[k][1]}</b><div class="mu" style="color:${RC[ITEMS[k][2]]}">${RAR[ITEMS[k][2]]} · ×${g[k]}</div><div class="row" style="justify-content:center;margin:10px 0 0"><button class="g" onclick="sellItem(${k})">Продать +${RV[ITEMS[k][2]]}</button><button class="g" onclick="shelve(${k})">На витрину</button></div></div>`).join('')}</div><div class="row"><button class="g" onclick="sellDupes()">Продать дубликаты</button></div>`:'<p class="mu">Пока пусто. Забери монеты и крути!</p>'}</div>
-  <div class="card"><h3>Окупаемость</h3><div class="row2"><span>Потрачено</span><b>${s.spent} 🪙</b></div><div class="row2"><span>Заработано продажей</span><b>${s.earned} 🪙</b></div><div class="bar"><i style="width:${s.spent?Math.min(100,s.earned/s.spent*100):0}%"></i></div><p class="mu" style="margin-top:10px">${s.earned>=s.spent?'Ты в плюсе':'Пока в минусе'} · Прокрутов: ${s.spins}</p></div>`}
+  <div class="card"><h3>Окупаемость</h3><div class="row2"><span>Потрачено</span><b>${s.spent} 🪙</b></div><div class="row2"><span>Заработано продажей</span><b>${s.earned} 🪙</b></div><div class="bar"><i style="width:${s.spent?Math.min(100,s.earned/s.spent*100):0}%"></i></div><p class="mu" style="margin-top:10px">${s.earned>=s.spent?'Ты в плюсе':'Пока в минусе'} · Прокрутов: ${s.spins}</p><p class="mu">Возврат при продаже в среднем ${Math.round(RW.reduce((a,w,i)=>a+w/100*RV[i],0)/COST*100)}% от цены прокрутки. Окупиться можно только с удачей.</p></div>`}
+const PQ={mode:S.pmode||'rel',list:[],i:0};
+const allTr=()=>{const L=[];S.releases.forEach(r=>r.tracks.forEach(t=>{if(t.audio)L.push({rid:r.id,tid:t.id})}));return L};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function qBuild(first){let L=allTr();if(PQ.mode==='shuf'){L=shuf(L);const k=first?L.findIndex(x=>x.tid===first):-1;if(k>0){const[e]=L.splice(k,1);L.unshift(e)}}PQ.list=L;PQ.i=first?Math.max(0,L.findIndex(x=>x.tid===first)):0}
+function qSync(rid,tid){if(PQ.mode==='rel')return;if(PQ.list[PQ.i]&&PQ.list[PQ.i].tid===tid)return;qBuild(tid)}
+function playAll(sh){PQ.mode=sh?'shuf':'all';S.pmode=PQ.mode;save();qBuild(null);if(!PQ.list.length){toast('Сначала загрузи аудио к трекам');return}const x=PQ.list[0];play(x.rid,x.tid);updPm()}
+function nextTrack(){if(PQ.mode==='rel'){const r=S.releases.find(q=>q.id===curR);if(!r)return;const i=r.tracks.findIndex(x=>x.id===cur),n=r.tracks.slice(i+1).find(x=>x.audio);if(n)play(r.id,n.id);return}if(!PQ.list.length)qBuild(cur);PQ.i++;if(PQ.i>=PQ.list.length){if(PQ.mode==='shuf')qBuild(null);PQ.i=0}const x=PQ.list[PQ.i];if(x)play(x.rid,x.tid)}
+function prevTrack(){if(pa.currentTime>3||PQ.mode==='rel'||!PQ.list.length){pa.currentTime=0;return}PQ.i=(PQ.i-1+PQ.list.length)%PQ.list.length;const x=PQ.list[PQ.i];if(x)play(x.rid,x.tid)}
+function cycleMode(){PQ.mode={rel:'all',all:'shuf',shuf:'rel'}[PQ.mode];S.pmode=PQ.mode;save();PQ.list=[];updPm();toast({rel:'По релизу',all:'Все треки по порядку',shuf:'Вперемешку'}[PQ.mode])}
+function updPm(){const b=$('pm');if(b){b.textContent={rel:'Релиз',all:'Все',shuf:'Микс'}[PQ.mode];b.classList.toggle('on',PQ.mode!=='rel')}}
+function splatSVG(seed,spk,fill,stroke,holes,cls){let s=seed*9301+49297;const r=()=>{s=(s*9301+49297)%233280;return s/233280},T=6.2832;const ph=[r(),r(),r()].map(v=>v*6.28),sp=Array.from({length:spk},()=>[r()*T,38+r()*70,.035+r()*.05]);let d='';
+  for(let i=0;i<240;i++){const a=i/240*T;let q=44+7*Math.sin(a*3+ph[0])+5*Math.sin(a*5+ph[1])+3*Math.sin(a*8+ph[2]);for(const[c,hh,w]of sp){const da=Math.abs(((a-c+Math.PI)%T+T)%T-Math.PI);if(da<w)q+=hh*Math.pow(1-da/w,1.7)}d+=(i?'L':'M')+(100+Math.cos(a)*q).toFixed(1)+' '+(100+Math.sin(a)*q).toFixed(1)}
+  d+='Z';let o='';if(holes)for(let k=0;k<6;k++){const a=r()*T,rr=r()*34,q=6+r()*8;o+=`<ellipse cx="${(100+Math.cos(a)*rr).toFixed(1)}" cy="${(100+Math.sin(a)*rr).toFixed(1)}" rx="${q.toFixed(1)}" ry="${(q*.8).toFixed(1)}" fill="#fff"/>`}
+  return `<svg class="${cls}" viewBox="-60 -60 320 320"><path d="${d}" fill="${fill}"${stroke?` stroke="${stroke}" stroke-width="1.3"`:''}/>${o}</svg>`}
+function decorate(){document.querySelectorAll('.hero,.hero2,.strk,.capsule,.hint').forEach((el,i)=>{if(el.querySelector(':scope>.spl'))return;const dk=el.matches('.capsule,.hint'),d=document.createElement('div');d.className='spl';d.innerHTML=splatSVG(i*5+3,11,'#0000ff',null,1,'spa')+splatSVG(i*5+11,9,'none',dk?'#cfe0ff':'#05082a',0,'spb');el.prepend(d)})}
+function decoSlide(){const s=$('st').querySelector('.sl');if(!s)return;const t4=s.classList.contains('t4');if(!(t4||s.classList.contains('t2')))return;const d=document.createElement('div');d.className='spl';d.innerHTML=splatSVG(si*3+2,11,t4?'#3a3aff':'#0000ff',null,1,'spa')+splatSVG(si*3+7,9,'none',t4?'#fff':'#05082a',0,'spb');s.prepend(d)}
 const ST={list:[],i:-1,on:false};let fd=null;
 const parseT=s=>{s=String(s).trim();if(s.includes(':')){const[m,x]=s.split(':');return Math.max(0,(+m||0)*60+(+x||0))}return Math.max(0,+s||0)};
 function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2400)}
@@ -1016,7 +1124,7 @@ function storyGo(i){si=i;showS()}
 function showS(){
   const s=SL[si],st=$('st'),last=si===SL.length-1;
   st.innerHTML=`<div class="sw"><div class="sbars">${SL.map((x,i)=>`<i class="${i<si||(i===si&&last)?'done':i===si?'cur':''}" style="--dur:${x.dur||6}s"><b></b></i>`).join('')}</div><button class="sx" onclick="closeStory()">✕</button><div class="sl ${s.t}">${s.h}</div></div>`;
-  count(st);hydrate();stSync();const c=st.querySelector('.cur b');if(c)c.addEventListener('animationend',nextS,{once:true})
+  count(st);hydrate();decoSlide();stSync();const c=st.querySelector('.cur b');if(c)c.addEventListener('animationend',nextS,{once:true})
 }
 function nextS(){if(si<SL.length-1){si++;showS()}}
 function prevS(){if(si>0){si--;showS()}}
@@ -1048,7 +1156,7 @@ async function addRel(){
 }
 async function upAudio(rid,tid,f){if(!f)return;await idb('put','a:'+tid,f);delete urls['a:'+tid];S.releases.find(r=>r.id===rid).tracks.find(t=>t.id===tid).audio=f.name;save();render()}
 async function upCover(rid,f){if(!f)return;await idb('put','c:'+rid,await shrink(f,720));delete urls['c:'+rid];S.releases.find(r=>r.id===rid).cover=true;save();render()}
-async function play(rid,tid){const u=await url('a:'+tid);if(!u)return;const r=S.releases.find(r=>r.id===rid),t=r.tracks.find(t=>t.id===tid);$('pt').textContent=t.name;cur=tid;curR=rid;render();pcov(r);$('ps').textContent=r.title+' · '+r.type;const a=$('pa');a.src=u;a.play().catch(()=>{})}
+async function play(rid,tid){qSync(rid,tid);const u=await url('a:'+tid);if(!u)return;const r=S.releases.find(r=>r.id===rid),t=r.tracks.find(t=>t.id===tid);$('pt').textContent=t.name;cur=tid;curR=rid;render();pcov(r);$('ps').textContent=r.title+' · '+r.type;const a=$('pa');a.src=u;a.play().catch(()=>{})}
 function delRel(id){const r=S.releases.find(r=>r.id===id);if(r){idb('del','c:'+id);r.tracks.forEach(t=>idb('del','a:'+t.id))}S.releases=S.releases.filter(r=>r.id!==id);save();render()}
 function addRater(){const n=$('rn').value.trim();if(!n||S.raters.includes(n))return;S.raters.push(n);rater=n;save();render()}
 function rate(rid,tid,v){
@@ -1059,7 +1167,7 @@ function rate(rid,tid,v){
 }
 function addMetric(){const n=$('mn').value.trim();if(!n)return;S.metrics.push({id:uid(),name:n,goal:parseFloat($('mg').value)||0,vals:[]});save();render()}
 function delMetric(id){S.metrics=S.metrics.filter(m=>m.id!==id);save();render()}
-function addVal(id){const v=parseFloat($('v'+id).value);if(isNaN(v))return;S.metrics.find(m=>m.id===id).vals.push({d:new Date().toLocaleDateString('ru-RU'),v});save();render()}
+function addVal(id){let v=parseFloat($('v'+id).value);if(isNaN(v))return;const m=S.metrics.find(m=>m.id===id);if(m.t==='sum')v+=m.vals.length?m.vals[m.vals.length-1].v:0;m.vals.push({d:new Date().toLocaleDateString('ru-RU'),v});save();render()}
 function exp(){const w=window.open('');if(w){w.document.write('<pre>'+esc(JSON.stringify(S,null,2))+'</pre>')}}
 async function pcov(r){const im=$('pc');im.style.display='none';if(r.cover){const u=await url('c:'+r.id);if(u){im.src=u;im.style.display='block'}}}
 const segs=(v,fn,cls)=>`<div class="sg ${cls||''}">${Array.from({length:10},(_,i)=>`<button class="s${v>=i+1?' on':''}" style="--h:${i}" onclick="${fn(i+1)}" aria-label="${i+1}"></button>`).join('')}</div>`;
@@ -1103,13 +1211,22 @@ function vizLoop(){
 let vzRun=false;
 function vzStart(){if(!vzRun){vzRun=true;vizLoop()}}
 function burst(){const m=$('md');for(let i=0;i<30;i++){const s=document.createElement('i');s.className='sp';const a=Math.random()*6.28,d=140+Math.random()*260;s.style.cssText=`--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;left:50%;top:38%;background:hsl(${185+Math.random()*45} 55% ${68+Math.random()*20}%);box-shadow:0 0 10px hsl(205 60% 80%)`;m.appendChild(s);setTimeout(()=>s.remove(),1200)}}
-pa.addEventListener('ended',()=>{if(ST.on){if(ST.list.length){ST.i=(ST.i+1)%ST.list.length;stPlay(ST.list[ST.i])}return}const r=S.releases.find(x=>x.id===curR);if(!r)return;const i=r.tracks.findIndex(x=>x.id===cur),n=r.tracks.slice(i+1).find(x=>x.audio);if(n){if(op&&op.t===cur){op.t=n.id;prevAvg=null;fresh=true}play(r.id,n.id)}});
+pa.addEventListener('ended',()=>{if(ST.on){if(ST.list.length){ST.i=(ST.i+1)%ST.list.length;stPlay(ST.list[ST.i])}return}if(PQ.mode!=='rel'){nextTrack();return}const r=S.releases.find(x=>x.id===curR);if(!r)return;const i=r.tracks.findIndex(x=>x.id===cur),n=r.tracks.slice(i+1).find(x=>x.audio);if(n){if(op&&op.t===cur){op.t=n.id;prevAvg=null;fresh=true}play(r.id,n.id)}});
 document.addEventListener('mousemove',e=>{if(LITE)return;const c=e.target.closest&&e.target.closest('.rel');document.querySelectorAll('.rel.tl').forEach(x=>{if(x!==c){x.classList.remove('tl');x.style.transform=''}});if(!c)return;const b=c.getBoundingClientRect(),px=(e.clientX-b.left)/b.width-.5,py=(e.clientY-b.top)/b.height-.5;c.classList.add('tl');c.style.transform=`perspective(900px) rotateY(${px*9}deg) rotateX(${-py*9}deg) translateY(-8px)`});
 document.addEventListener('keydown',e=>{if(!op)return;if(e.key==='Escape')closeT();const tg=(e.target.tagName||'');if(tg==='INPUT'||tg==='SELECT')return;if(e.key===' '){e.preventDefault();const r=S.releases.find(x=>x.id===op.r),t=r&&r.tracks.find(x=>x.id===op.t);if(t&&t.audio)togglePlay()}if(e.key==='ArrowRight')stepT(1);if(e.key==='ArrowLeft')stepT(-1);if(/^[0-9]$/.test(e.key)&&S.raters.length){const r=S.releases.find(x=>x.id===op.r);rateAt(op.r,op.t,Math.max(0,S.raters.indexOf(rater)),e.key==='0'?10:+e.key)}});
-(()=>{if(LITE||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.style.cssText='position:absolute;inset:0;width:100%;height:100%';document.querySelector('.amb').prepend(c);const x=c.getContext('2d');let W,H,P=[],mx=.5;
+(()=>{return;const c=document.createElement('canvas');c.style.cssText='position:absolute;inset:0;width:100%;height:100%';document.querySelector('.amb').prepend(c);const x=c.getContext('2d');let W,H,P=[],mx=.5;
 const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:Math.min(70,Math.floor(W*H/20000))},()=>({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.8,s:.15+Math.random()*.4,p:Math.random()*6.28,z:.3+Math.random()}))};rs();addEventListener('resize',rs);addEventListener('mousemove',e=>mx=e.clientX/W);
 (function f(t){x.clearRect(0,0,W,H);for(const p of P){p.y-=p.s*p.z;p.x+=Math.sin(t/2000+p.p)*.25+(mx-.5)*.3*p.z;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}x.beginPath();x.fillStyle=`rgba(${120+p.z*80|0},${190+p.z*40|0},255,${.15+p.z*.4})`;x.shadowBlur=12;x.shadowColor='#4a9bff';x.arc(p.x,p.y,p.r*p.z+.4,0,6.3);x.fill()}requestAnimationFrame(f)})(0)})();
 document.addEventListener('mousemove',e=>{if(LITE)return;const c=e.target.closest&&e.target.closest('.card,.rel');if(!c)return;const b=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-b.left)+'px');c.style.setProperty('--my',(e.clientY-b.top)+'px')});
+(()=>{const c=document.createElement('canvas'),g=document.createElement('div');c.id='mz';g.id='mzg';document.body.prepend(g);document.body.prepend(c);const x=c.getContext('2d');if(!x||!x.createImageData)return;
+const cols=LITE?48:90,P=[[0,2,3,14],[.22,5,10,44],[.45,24,48,138],[.68,78,128,222],[.86,178,220,255],[1,255,255,255]],LUT=new Uint8Array(768);
+for(let i=0;i<256;i++){const v=i/255;let k=1;while(k<5&&v>P[k][0])k++;const a=P[k-1],b=P[k],f=(v-a[0])/(b[0]-a[0]);for(let q=0;q<3;q++)LUT[i*3+q]=a[q+1]+(b[q+1]-a[q+1])*f}
+let rows,im,nz,t0=0,last=0;
+function size(){const t=innerWidth/cols;rows=Math.ceil(innerHeight/t);c.width=cols;c.height=rows;im=x.createImageData(cols,rows);nz=new Float32Array(cols*rows);for(let i=0;i<nz.length;i++)nz[i]=Math.random();g.style.setProperty('--t',t+'px')}
+function draw(tm){const d=im.data;let p=0;for(let j=0;j<rows;j++){const Y=j/cols*7.5,wx=Math.sin(Y*1.9+tm*.5)*.9+Math.sin(Y*4.1-tm*.35)*.35,sy=Math.sin(Y*1.3+tm*.3)*1.2;for(let i=0;i<cols;i++){const u=i/cols*3+wx,a=Math.sin(u*1.6+sy)+Math.sin(Y*2.4+Math.sin(u*1.1-tm*.25)*1.1)*.9+Math.sin(u*4.2+Y*3.1+tm*.4)*.35;let v=Math.max(0,((a+2.25)/4.5-.3)/.7);v=Math.pow(v,1.35)+(nz[j*cols+i]-.5)*.26*(.35+Math.sin(v*3.14));v=v<0?0:v>1?1:v;const k=(v*255|0)*3;d[p++]=LUT[k]*.85;d[p++]=LUT[k+1]*.85;d[p++]=LUT[k+2]*.9;d[p++]=255}}x.putImageData(im,0,0)}
+size();draw(0);addEventListener('resize',()=>{size();draw(t0)});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const FPS=LITE?3:12;(function f(ts){requestAnimationFrame(f);if(document.hidden||ts-last<1000/FPS)return;last=ts;t0=ts/1000;draw(t0)})(0)})();
 document.documentElement.lang=LANG;
 new MutationObserver(ms=>{if(LANG==='ru')return;ms.forEach(m=>{m.addedNodes.forEach(trNode);if(m.type==='characterData')trNode(m.target)})}).observe(document.body,{childList:true,subtree:true,characterData:true});
 render();trNode(document.body);
